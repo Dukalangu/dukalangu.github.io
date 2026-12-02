@@ -1,0 +1,1694 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>Subscription | SmartPOS Owner Portal</title>
+
+<style>
+:root {
+    --navy: #101827;
+    --primary: #635bff;
+    --primary-light: #eeedff;
+    --green: #16a36a;
+    --green-light: #e8f8f0;
+    --red: #e34d5b;
+    --red-light: #fff0f1;
+    --orange: #d78a22;
+    --orange-light: #fff5e7;
+    --bg: #f3f5fa;
+    --white: #fff;
+    --text: #172033;
+    --muted: #8992a5;
+    --border: #e8ebf2;
+    --shadow: 0 8px 28px rgba(20,31,56,.055);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ======================================================
+   SIDEBAR
+====================================================== */
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 100;
+    width: 235px;
+    display: flex;
+    flex-direction: column;
+    padding: 23px 15px;
+    color: white;
+    background: var(--navy);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 2px 8px 24px;
+    border-bottom: 1px solid rgba(255,255,255,.09);
+}
+
+.brand-mark {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    border-radius: 13px;
+    color: white;
+    background: linear-gradient(135deg, var(--primary), #8e5bea);
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.brand strong {
+    display: block;
+    font-size: 15px;
+}
+
+.brand small {
+    display: block;
+    margin-top: 3px;
+    color: #9da8bd;
+    font-size: 10px;
+}
+
+.nav-label {
+    margin: 24px 10px 10px;
+    color: #77849a;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+.nav-list {
+    display: grid;
+    gap: 6px;
+}
+
+.nav-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px;
+    border-radius: 11px;
+    color: #aeb8c9;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .18s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: white;
+    background: rgba(255,255,255,.1);
+}
+
+.nav-link.active {
+    box-shadow: inset 3px 0 0 #8177ff;
+}
+
+.nav-icon {
+    width: 21px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 13px;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 13px;
+    background: rgba(255,255,255,.045);
+}
+
+.connection {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #e1e7f1;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.connection-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #29cf8c;
+    box-shadow: 0 0 0 4px rgba(41,207,140,.12);
+}
+
+.sidebar-bottom p {
+    margin-top: 7px;
+    color: #8e9bb0;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* ======================================================
+   MAIN AND TOPBAR
+====================================================== */
+
+.main {
+    min-height: 100vh;
+    margin-left: 235px;
+}
+
+.topbar {
+    min-height: 69px;
+    position: sticky;
+    top: 0;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 11px 29px;
+    background: rgba(255,255,255,.94);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+}
+
+.topbar-title strong {
+    display: block;
+    font-size: 14px;
+}
+
+.topbar-title span {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.top-button {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: white;
+    color: #536078;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.top-button:hover {
+    background: #f7f8fc;
+}
+
+.top-button.logout {
+    color: #d34554;
+}
+
+.top-button:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+.content {
+    width: min(100%, 1300px);
+    margin: auto;
+    padding: 26px 29px 45px;
+}
+
+/* ======================================================
+   PAGE INTRO
+====================================================== */
+
+.page-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 25px 27px;
+    border-radius: 18px;
+    color: white;
+    background:
+        radial-gradient(circle at 90% 20%, rgba(255,255,255,.17), transparent 26%),
+        linear-gradient(115deg, #33318d, #5852e9 58%, #7555df);
+    box-shadow: 0 13px 30px rgba(75,70,190,.15);
+}
+
+.intro-tag {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.13);
+    color: #e9e7ff;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .7px;
+}
+
+.page-intro h1 {
+    font-size: clamp(22px, 3vw, 29px);
+    letter-spacing: -.7px;
+}
+
+.page-intro p {
+    margin-top: 7px;
+    color: #dedcff;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.intro-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.intro-button {
+    min-height: 41px;
+    padding: 0 14px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 10px;
+    color: white;
+    background: rgba(255,255,255,.12);
+    font-size: 10px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+/* ======================================================
+   STATUS OVERVIEW
+====================================================== */
+
+.status-panel {
+    position: relative;
+    overflow: hidden;
+    margin-top: 18px;
+    padding: 23px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+.status-panel::after {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    top: -105px;
+    right: -55px;
+    border: 1px solid #eeecff;
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 22px rgba(99,91,255,.025),
+        0 0 0 45px rgba(99,91,255,.02);
+    pointer-events: none;
+}
+
+.status-top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.status-caption {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+}
+
+.plan-name {
+    margin-top: 8px;
+    font-size: clamp(23px, 3vw, 32px);
+    font-weight: 900;
+    letter-spacing: -.8px;
+}
+
+.plan-price {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 900;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.status-badge.active {
+    color: #087e50;
+    background: var(--green-light);
+}
+
+.status-badge.expired {
+    color: #c33345;
+    background: var(--red-light);
+}
+
+.status-badge.pending {
+    color: #a86a09;
+    background: var(--orange-light);
+}
+
+.status-badge.unknown {
+    color: #596579;
+    background: #eef1f6;
+}
+
+.expiry-message {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: 22px;
+    padding: 14px 15px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fafbfe;
+}
+
+.expiry-icon {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    border-radius: 11px;
+    color: var(--primary);
+    background: var(--primary-light);
+    font-size: 17px;
+}
+
+.expiry-message strong {
+    display: block;
+    font-size: 11px;
+}
+
+.expiry-message p {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* ======================================================
+   SUMMARY CARDS
+====================================================== */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.summary-card {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+.summary-label {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.summary-value {
+    margin-top: 10px;
+    font-size: clamp(16px, 2vw, 21px);
+    font-weight: 900;
+    letter-spacing: -.4px;
+    overflow-wrap: anywhere;
+}
+
+.summary-note {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+/* ======================================================
+   DETAILS PANEL
+====================================================== */
+
+.details-grid {
+    display: grid;
+    grid-template-columns: minmax(0,1.1fr) minmax(260px,.9fr);
+    gap: 15px;
+    margin-top: 17px;
+}
+
+.panel {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+.panel-header {
+    min-height: 59px;
+    padding: 15px 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.panel-header h2 {
+    font-size: 13px;
+}
+
+.panel-header p {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.panel-body {
+    padding: 17px 18px;
+}
+
+.detail-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 13px 0;
+    border-bottom: 1px solid #f0f2f6;
+}
+
+.detail-row:first-child {
+    padding-top: 0;
+}
+
+.detail-row:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.detail-row span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.detail-row strong {
+    max-width: 65%;
+    text-align: right;
+    overflow-wrap: anywhere;
+    font-size: 10px;
+}
+
+.license-value {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.copy-button {
+    width: 27px;
+    height: 27px;
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #fafbfe;
+    color: var(--primary);
+    font-size: 13px;
+}
+
+.copy-button:hover {
+    background: var(--primary-light);
+}
+
+/* ======================================================
+   RENEWAL INFORMATION
+====================================================== */
+
+.renewal-box {
+    padding: 17px;
+}
+
+.renewal-icon {
+    width: 41px;
+    height: 41px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 12px;
+    border-radius: 13px;
+    color: var(--primary);
+    background: var(--primary-light);
+    font-size: 19px;
+}
+
+.renewal-box h3 {
+    font-size: 13px;
+}
+
+.renewal-box p {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.65;
+}
+
+.renewal-note {
+    margin-top: 14px;
+    padding: 11px 12px;
+    border: 1px solid #e5e3ff;
+    border-radius: 10px;
+    color: #615a9e;
+    background: #f8f7ff;
+    font-size: 10px;
+    line-height: 1.55;
+}
+
+/* ======================================================
+   FOOTER
+====================================================== */
+
+.page-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 22px 0 5px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+/* ======================================================
+   LOADING
+====================================================== */
+
+#loading {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(10,17,30,.52);
+    backdrop-filter: blur(5px);
+}
+
+.loading-card {
+    width: min(100%, 290px);
+    padding: 25px;
+    border-radius: 17px;
+    background: white;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,.2);
+}
+
+.spinner {
+    width: 36px;
+    height: 36px;
+    margin: 0 auto 13px;
+    border: 4px solid #e8e9f5;
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin .75s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-card strong {
+    font-size: 12px;
+}
+
+.loading-card p {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* ======================================================
+   MOBILE NAVIGATION
+====================================================== */
+
+.mobile-nav {
+    display: none;
+}
+
+/* ======================================================
+   RESPONSIVE
+====================================================== */
+
+@media (max-width: 1000px) {
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 850px) {
+    .sidebar {
+        display: none;
+    }
+
+    .main {
+        margin-left: 0;
+    }
+
+    .topbar {
+        padding: 10px 16px;
+    }
+
+    .content {
+        padding: 18px 17px 95px;
+    }
+
+    .mobile-nav {
+        position: fixed;
+        z-index: 200;
+        inset: auto 0 0;
+        min-height: calc(65px + env(safe-area-inset-bottom));
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        padding: 7px 5px calc(7px + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--border);
+        background: rgba(255,255,255,.97);
+        backdrop-filter: blur(15px);
+    }
+
+    .mobile-nav a {
+        width: 20%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        color: var(--muted);
+        font-size: 8px;
+        font-weight: 800;
+    }
+
+    .mobile-nav a.active {
+        color: var(--primary);
+    }
+
+    .mobile-nav span:first-child {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 560px) {
+    .topbar-title span {
+        display: none;
+    }
+
+    .top-button {
+        width: 38px;
+        min-width: 38px;
+        padding: 0;
+        font-size: 0;
+    }
+
+    .page-intro {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 21px;
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 9px;
+    }
+
+    .summary-card {
+        padding: 13px;
+    }
+
+    .status-panel {
+        padding: 18px;
+    }
+
+    .status-top {
+        flex-direction: column;
+    }
+
+    .status-badge {
+        align-self: flex-start;
+    }
+
+    .panel-header,
+    .panel-body {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .page-footer {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ======================================================
+     SIDEBAR
+====================================================== -->
+
+<aside class="sidebar">
+    <div class="brand">
+        <div class="brand-mark">S</div>
+        <div>
+            <strong>SmartPOS</strong>
+            <small>OWNER MANAGEMENT</small>
+        </div>
+    </div>
+
+    <div class="nav-label">Workspace</div>
+
+    <nav class="nav-list">
+        <a class="nav-link" href="index.html">
+            <span class="nav-icon">⌂</span>
+            Dashboard
+        </a>
+
+        <a class="nav-link" href="Myproducts.html">
+            <span class="nav-icon">▦</span>
+            My Products
+        </a>
+
+        <a class="nav-link" href="Myfinance.html">
+            <span class="nav-icon">↗</span>
+            Sales & Finance
+        </a>
+
+        <a class="nav-link" href="registercashier.html">
+            <span class="nav-icon">♙</span>
+            Cashier Management
+        </a>
+
+        <a class="nav-link active" href="monthlysubscription.html">
+            <span class="nav-icon">◷</span>
+            Subscription
+        </a>
+
+        <a class="nav-link" href="smartpos-ai.html">
+            <span class="nav-icon">✦</span>
+            SmartPOS AI
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="connection">
+            <span class="connection-dot"></span>
+            Owner Portal
+        </div>
+        <p>Monitor your SmartPOS subscription.</p>
+    </div>
+</aside>
+
+
+<!-- ======================================================
+     MAIN
+====================================================== -->
+
+<main class="main">
+
+    <header class="topbar">
+        <div class="topbar-title">
+            <strong>Monthly Subscription</strong>
+            <span id="businessName">Your SmartPOS license details</span>
+        </div>
+
+        <div class="top-actions">
+            <button id="refreshButton" class="top-button" type="button">
+                ↻ Refresh
+            </button>
+
+            <button id="logoutButton" class="top-button logout" type="button">
+                ⇥ Logout
+            </button>
+        </div>
+    </header>
+
+
+    <div class="content">
+
+        <!-- PAGE INTRO -->
+
+        <section class="page-intro">
+            <div>
+                <div class="intro-tag">LICENSE & SUBSCRIPTION</div>
+                <h1>My Subscription</h1>
+                <p>View your current SmartPOS plan, license and subscription validity.</p>
+            </div>
+
+            <div class="intro-actions">
+                <a href="index.html" class="intro-button">
+                    ← Dashboard
+                </a>
+            </div>
+        </section>
+
+
+        <!-- MAIN SUBSCRIPTION STATUS -->
+
+        <section class="status-panel">
+
+            <div class="status-top">
+                <div>
+                    <div class="status-caption">Current Subscription Plan</div>
+
+                    <div id="planName" class="plan-name">
+                        Loading...
+                    </div>
+
+                    <div id="planPrice" class="plan-price">
+                        Your monthly subscription amount
+                    </div>
+                </div>
+
+                <span id="subscriptionBadge" class="status-badge unknown">
+                    Checking Status
+                </span>
+            </div>
+
+
+            <div class="expiry-message">
+                <div class="expiry-icon">◷</div>
+
+                <div>
+                    <strong id="expiryTitle">Checking subscription validity</strong>
+
+                    <p id="expiryMessage">
+                        Your current subscription information will appear here.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- SUMMARY -->
+
+        <section class="summary-grid">
+
+            <article class="summary-card">
+                <div class="summary-label">Monthly Charge</div>
+                <div id="monthlyAmount" class="summary-value">—</div>
+                <div class="summary-note">Subscription amount</div>
+            </article>
+
+            <article class="summary-card">
+                <div class="summary-label">Valid Until</div>
+                <div id="expiryDate" class="summary-value">—</div>
+                <div class="summary-note">Recorded expiry date</div>
+            </article>
+
+            <article class="summary-card">
+                <div class="summary-label">Days Remaining</div>
+                <div id="daysRemaining" class="summary-value">—</div>
+                <div class="summary-note">Calculated from expiry date</div>
+            </article>
+
+        </section>
+
+
+        <!-- SUBSCRIPTION DETAILS -->
+
+        <section class="details-grid">
+
+            <article class="panel">
+                <div class="panel-header">
+                    <h2>Subscription Details</h2>
+                    <p>Information returned by your Owner Portal account</p>
+                </div>
+
+                <div class="panel-body">
+
+                    <div class="detail-row">
+                        <span>Business Name</span>
+                        <strong id="detailBusiness">—</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Subscription Plan</span>
+                        <strong id="detailPlan">—</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Account Status</span>
+                        <strong id="detailStatus">—</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Monthly Price</span>
+                        <strong id="detailPrice">—</strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>License Key</span>
+
+                        <strong class="license-value">
+                            <span id="detailLicense">—</span>
+
+                            <button
+                                id="copyLicenseButton"
+                                class="copy-button"
+                                type="button"
+                                title="Copy license key"
+                                aria-label="Copy license key"
+                            >▣</button>
+                        </strong>
+                    </div>
+
+                    <div class="detail-row">
+                        <span>Expiry Date</span>
+                        <strong id="detailExpiry">—</strong>
+                    </div>
+
+                </div>
+            </article>
+
+
+            <!-- RENEWAL INFORMATION -->
+
+            <article class="panel">
+                <div class="panel-header">
+                    <h2>Subscription Renewal</h2>
+                    <p>Keep your SmartPOS service active</p>
+                </div>
+
+                <div class="renewal-box">
+
+                    <div class="renewal-icon">◷</div>
+
+                    <h3 id="renewalTitle">
+                        Keep your subscription active
+                    </h3>
+
+                    <p id="renewalDescription">
+                        Check your subscription status and expiry date regularly.
+                    </p>
+
+                    <div class="renewal-note">
+                        Your subscription status displayed here is loaded from the Owner Website's dashboard service. Refresh the page after a confirmed payment to retrieve the latest status.
+                    </div>
+
+                </div>
+            </article>
+
+        </section>
+
+
+        <footer class="page-footer">
+            <span>SmartPOS Owner Portal</span>
+            <span>Powered by Joskev Developers</span>
+        </footer>
+
+    </div>
+
+</main>
+
+
+<!-- ======================================================
+     MOBILE NAVIGATION
+====================================================== -->
+
+<nav class="mobile-nav">
+    <a href="index.html">
+        <span>⌂</span>
+        Home
+    </a>
+
+    <a href="Myproducts.html">
+        <span>▦</span>
+        Products
+    </a>
+
+    <a href="Myfinance.html">
+        <span>↗</span>
+        Sales
+    </a>
+
+    <a href="registercashier.html">
+        <span>♙</span>
+        Cashiers
+    </a>
+
+    <a href="smartpos-ai.html">
+        <span>✦</span>
+        AI
+    </a>
+</nav>
+
+
+<!-- ======================================================
+     LOADING
+====================================================== -->
+
+<div id="loading" class="hidden">
+    <div class="loading-card">
+        <div class="spinner"></div>
+        <strong>Please wait</strong>
+        <p id="loadingText">Loading your subscription...</p>
+    </div>
+</div>
+
+
+<script>
+"use strict";
+
+/* ======================================================
+   OWNER WEBSITE CONFIGURATION
+====================================================== */
+
+const OWNER_FUNCTION_URL =
+    "https://gosgcgajdecgtceniveh.supabase.co/functions/v1/smartpos-owner-portal";
+
+const SESSION_KEY = "smartpos_owner_session";
+
+let session = null;
+let dashboardData = null;
+let subscriptionData = null;
+let requestInProgress = false;
+
+
+/* ======================================================
+   HELPERS
+====================================================== */
+
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value) {
+    if (value === null || value === undefined) return "";
+
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+function numberValue(value) {
+    const n = Number(value);
+    return Number.isFinite(n) ? n : 0;
+}
+
+function money(value) {
+    return "KSh " + numberValue(value).toLocaleString("en-KE", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+function formatDate(value) {
+    if (!value) return "Not available";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+        return String(value);
+    }
+
+    return date.toLocaleDateString("en-KE", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+    });
+}
+
+function getDaysRemaining(value) {
+    if (!value) return null;
+
+    const expiry = new Date(value);
+
+    if (Number.isNaN(expiry.getTime())) return null;
+
+    const now = new Date();
+
+    const today = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate()
+    );
+
+    const expiryDay = new Date(
+        expiry.getFullYear(),
+        expiry.getMonth(),
+        expiry.getDate()
+    );
+
+    return Math.ceil(
+        (expiryDay.getTime() - today.getTime()) /
+        (24 * 60 * 60 * 1000)
+    );
+}
+
+
+/* ======================================================
+   SESSION
+====================================================== */
+
+function loadSession() {
+    try {
+        const raw = localStorage.getItem(SESSION_KEY);
+
+        if (!raw) {
+            session = null;
+            return;
+        }
+
+        const parsed = JSON.parse(raw);
+
+        if (typeof parsed === "string") {
+            session = { token: parsed };
+        } else if (
+            parsed &&
+            typeof parsed.token === "string" &&
+            parsed.token.trim()
+        ) {
+            session = parsed;
+        } else {
+            session = null;
+            localStorage.removeItem(SESSION_KEY);
+        }
+    } catch {
+        session = null;
+        localStorage.removeItem(SESSION_KEY);
+    }
+}
+
+function clearSession() {
+    session = null;
+    localStorage.removeItem(SESSION_KEY);
+}
+
+
+/* ======================================================
+   LOADING
+====================================================== */
+
+function showLoading(message) {
+    $("loadingText").textContent = message || "Loading...";
+    $("loading").classList.remove("hidden");
+}
+
+function hideLoading() {
+    $("loading").classList.add("hidden");
+}
+
+
+/* ======================================================
+   API
+====================================================== */
+
+async function api(action, payload = {}) {
+    const response = await fetch(OWNER_FUNCTION_URL, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            action,
+            ...payload
+        }),
+        cache: "no-store"
+    });
+
+    const raw = await response.text();
+
+    let data;
+
+    try {
+        data = raw ? JSON.parse(raw) : {};
+    } catch {
+        const error = new Error(
+            "The server returned an invalid response (" +
+            response.status + ")."
+        );
+
+        error.status = response.status;
+        throw error;
+    }
+
+    if (!response.ok || data?.success === false) {
+        const error = new Error(
+            data?.error ||
+            data?.message ||
+            `Request failed (${response.status}).`
+        );
+
+        error.status = response.status;
+        throw error;
+    }
+
+    return data;
+}
+
+
+/* ======================================================
+   LOAD SUBSCRIPTION
+====================================================== */
+
+async function loadSubscription() {
+    if (requestInProgress) return;
+
+    if (!session?.token) {
+        window.location.replace("index.html");
+        return;
+    }
+
+    requestInProgress = true;
+
+    $("refreshButton").disabled = true;
+
+    showLoading("Checking your subscription details...");
+
+    try {
+        /*
+            This uses the confirmed Owner Website
+            dashboard action. It does not call the
+            Android app's M-Pesa or subscription API.
+        */
+
+        const data = await api("dashboard", {
+            session: session.token
+        });
+
+        dashboardData = data;
+
+        const business = data?.business || {};
+
+        subscriptionData = data?.subscription || {};
+
+        $("businessName").textContent =
+            business.name || "Your SmartPOS license details";
+
+        renderSubscription(
+            business,
+            subscriptionData
+        );
+
+    } catch (error) {
+        console.error("OWNER SUBSCRIPTION ERROR:", error);
+
+        if (error.status === 401) {
+            clearSession();
+
+            alert(
+                "Your Owner Portal session has expired. Please sign in again."
+            );
+
+            window.location.replace("index.html");
+        } else {
+            alert(
+                error.message ||
+                "Unable to load subscription details."
+            );
+        }
+
+    } finally {
+        requestInProgress = false;
+
+        $("refreshButton").disabled = false;
+
+        hideLoading();
+    }
+}
+
+
+/* ======================================================
+   STATUS HELPERS
+====================================================== */
+
+function getStatusClass(status) {
+    const value = String(status || "")
+        .trim()
+        .toUpperCase();
+
+    if (value === "ACTIVE") return "active";
+
+    if (
+        value === "EXPIRED" ||
+        value === "SUSPENDED" ||
+        value === "INACTIVE" ||
+        value === "BLOCKED"
+    ) {
+        return "expired";
+    }
+
+    if (
+        value === "PENDING" ||
+        value === "PROCESSING"
+    ) {
+        return "pending";
+    }
+
+    return "unknown";
+}
+
+
+/* ======================================================
+   RENDER SUBSCRIPTION
+====================================================== */
+
+function renderSubscription(business = {}, subscription = {}) {
+    const plan =
+        subscription.plan || "SmartPOS";
+
+    const status =
+        String(subscription.status || "UNKNOWN")
+            .toUpperCase();
+
+    const monthlyPrice =
+        subscription.monthlyPrice;
+
+    const licenseKey =
+        subscription.licenseKey || "";
+
+    const expiresAt =
+        subscription.expiresAt || null;
+
+    const days =
+        getDaysRemaining(expiresAt);
+
+    const statusClass =
+        getStatusClass(status);
+
+    /* Main plan */
+
+    $("planName").textContent = plan;
+
+    $("planPrice").textContent =
+        monthlyPrice !== undefined &&
+        monthlyPrice !== null
+            ? `${money(monthlyPrice)} per month`
+            : "Monthly price not available";
+
+    $("subscriptionBadge").textContent =
+        status;
+
+    $("subscriptionBadge").className =
+        `status-badge ${statusClass}`;
+
+
+    /* Expiry message */
+
+    if (!expiresAt) {
+        $("expiryTitle").textContent =
+            "Expiry date not available";
+
+        $("expiryMessage").textContent =
+            "Your Owner Portal has not returned a subscription expiry date.";
+
+        $("renewalTitle").textContent =
+            "Check your subscription details";
+
+        $("renewalDescription").textContent =
+            "The expiry date is not currently available. Refresh the page after checking your account details.";
+
+    } else if (days < 0) {
+        $("expiryTitle").textContent =
+            "Your subscription has expired";
+
+        $("expiryMessage").textContent =
+            `The recorded expiry date was ${formatDate(expiresAt)}.`;
+
+        $("renewalTitle").textContent =
+            "Renewal required";
+
+        $("renewalDescription").textContent =
+            "Your subscription expiry date has passed. Complete the approved renewal process for your Owner Website account and refresh this page after payment confirmation.";
+
+    } else if (days === 0) {
+        $("expiryTitle").textContent =
+            "Your subscription expires today";
+
+        $("expiryMessage").textContent =
+            "Your recorded expiry date is today. Check your renewal status.";
+
+        $("renewalTitle").textContent =
+            "Renewal due today";
+
+        $("renewalDescription").textContent =
+            "Please complete your renewal through your configured subscription payment process.";
+
+    } else if (days <= 7) {
+        $("expiryTitle").textContent =
+            `Your subscription expires in ${days} day${days === 1 ? "" : "s"}`;
+
+        $("expiryMessage").textContent =
+            `Valid until ${formatDate(expiresAt)}.`;
+
+        $("renewalTitle").textContent =
+            "Your renewal is approaching";
+
+        $("renewalDescription").textContent =
+            `Your subscription has ${days} day${days === 1 ? "" : "s"} remaining. Arrange renewal before the expiry date.`;
+
+    } else {
+        $("expiryTitle").textContent =
+            `Your subscription has ${days} days remaining`;
+
+        $("expiryMessage").textContent =
+            `Your SmartPOS plan is recorded as valid until ${formatDate(expiresAt)}.`;
+
+        $("renewalTitle").textContent =
+            "Your subscription is up to date";
+
+        $("renewalDescription").textContent =
+            "Your subscription is currently within its recorded validity period. You can return to this page to check the latest status.";
+    }
+
+
+    /* Summary cards */
+
+    $("monthlyAmount").textContent =
+        monthlyPrice !== undefined &&
+        monthlyPrice !== null
+            ? money(monthlyPrice)
+            : "—";
+
+    $("expiryDate").textContent =
+        expiresAt
+            ? formatDate(expiresAt)
+            : "—";
+
+    $("daysRemaining").textContent =
+        days === null
+            ? "—"
+            : days < 0
+                ? "Expired"
+                : integerText(days);
+
+
+    /* Details */
+
+    $("detailBusiness").textContent =
+        business.name || "—";
+
+    $("detailPlan").textContent =
+        plan;
+
+    $("detailStatus").textContent =
+        status;
+
+    $("detailPrice").textContent =
+        monthlyPrice !== undefined &&
+        monthlyPrice !== null
+            ? money(monthlyPrice)
+            : "—";
+
+    $("detailLicense").textContent =
+        licenseKey || "Not available";
+
+    $("detailExpiry").textContent =
+        expiresAt
+            ? formatDate(expiresAt)
+            : "Not available";
+
+    $("copyLicenseButton").disabled =
+        !licenseKey;
+
+    $("copyLicenseButton").style.opacity =
+        licenseKey ? "1" : ".4";
+}
+
+function integerText(value) {
+    return Number(value).toLocaleString("en-KE", {
+        maximumFractionDigits: 0
+    });
+}
+
+
+/* ======================================================
+   COPY LICENSE KEY
+====================================================== */
+
+async function copyLicenseKey() {
+    const licenseKey =
+        subscriptionData?.licenseKey;
+
+    if (!licenseKey) {
+        alert("No license key is available to copy.");
+        return;
+    }
+
+    try {
+        if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(
+                String(licenseKey)
+            );
+        } else {
+            const temp = document.createElement("textarea");
+
+            temp.value = String(licenseKey);
+            temp.style.position = "fixed";
+            temp.style.opacity = "0";
+
+            document.body.appendChild(temp);
+            temp.select();
+
+            const successful =
+                document.execCommand("copy");
+
+            temp.remove();
+
+            if (!successful) {
+                throw new Error("Copy command was not successful.");
+            }
+        }
+
+        $("copyLicenseButton").textContent = "✓";
+
+        setTimeout(() => {
+            $("copyLicenseButton").textContent = "▣";
+        }, 1500);
+
+    } catch (error) {
+        console.error("COPY LICENSE ERROR:", error);
+
+        alert(
+            "Unable to copy automatically. Select the license key and copy it manually."
+        );
+    }
+}
+
+
+/* ======================================================
+   LOGOUT
+====================================================== */
+
+function logout() {
+    const confirmed = confirm(
+        "Are you sure you want to log out of the Owner Portal?"
+    );
+
+    if (!confirmed) return;
+
+    clearSession();
+
+    window.location.replace("index.html");
+}
+
+
+/* ======================================================
+   EVENT LISTENERS
+====================================================== */
+
+$("refreshButton").addEventListener(
+    "click",
+    loadSubscription
+);
+
+$("logoutButton").addEventListener(
+    "click",
+    logout
+);
+
+$("copyLicenseButton").addEventListener(
+    "click",
+    copyLicenseKey
+);
+
+
+/* ======================================================
+   STARTUP
+====================================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+    loadSession();
+
+    if (!session?.token) {
+        window.location.replace("index.html");
+        return;
+    }
+
+    loadSubscription();
+});
+</script>
+
+</body>
+</html>

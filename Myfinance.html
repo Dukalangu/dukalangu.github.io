@@ -1,0 +1,2816 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>Sales & Finance | SmartPOS Owner Portal</title>
+
+<style>
+:root {
+    --navy: #101827;
+    --primary: #635bff;
+    --primary-light: #eeedff;
+    --cyan: #06b6d4;
+    --green: #16a36a;
+    --green-light: #e8f8f0;
+    --red: #e34d5b;
+    --orange: #d78a22;
+    --bg: #f3f5fa;
+    --white: #ffffff;
+    --text: #172033;
+    --muted: #8992a5;
+    --border: #e8ebf2;
+    --shadow: 0 8px 28px rgba(20,31,56,.055);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ======================================================
+   SIDEBAR
+====================================================== */
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 100;
+    width: 235px;
+    display: flex;
+    flex-direction: column;
+    padding: 23px 15px;
+    color: white;
+    background: var(--navy);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 2px 8px 24px;
+    border-bottom: 1px solid rgba(255,255,255,.09);
+}
+
+.brand-mark {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    border-radius: 13px;
+    color: white;
+    background: linear-gradient(135deg, var(--primary), #8e5bea);
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.brand strong {
+    display: block;
+    font-size: 15px;
+}
+
+.brand small {
+    display: block;
+    margin-top: 3px;
+    color: #9da8bd;
+    font-size: 10px;
+}
+
+.nav-label {
+    margin: 24px 10px 10px;
+    color: #77849a;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+.nav-list {
+    display: grid;
+    gap: 6px;
+}
+
+.nav-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px;
+    border-radius: 11px;
+    color: #aeb8c9;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .18s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: white;
+    background: rgba(255,255,255,.1);
+}
+
+.nav-link.active {
+    box-shadow: inset 3px 0 0 #8177ff;
+}
+
+.nav-icon {
+    width: 21px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 13px;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 13px;
+    background: rgba(255,255,255,.045);
+}
+
+.connection {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #e1e7f1;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.connection-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #29cf8c;
+    box-shadow: 0 0 0 4px rgba(41,207,140,.12);
+}
+
+.sidebar-bottom p {
+    margin-top: 7px;
+    color: #8e9bb0;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* ======================================================
+   MAIN AND TOPBAR
+====================================================== */
+
+.main {
+    min-height: 100vh;
+    margin-left: 235px;
+}
+
+.topbar {
+    min-height: 69px;
+    position: sticky;
+    top: 0;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 11px 29px;
+    background: rgba(255,255,255,.94);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+}
+
+.topbar-title strong {
+    display: block;
+    font-size: 14px;
+}
+
+.topbar-title span {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.top-button {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: white;
+    color: #536078;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.top-button:hover {
+    background: #f7f8fc;
+}
+
+.top-button.logout {
+    color: #d34554;
+}
+
+.top-button:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+.content {
+    width: min(100%, 1450px);
+    margin: auto;
+    padding: 26px 29px 45px;
+}
+
+/* ======================================================
+   PAGE INTRO
+====================================================== */
+
+.page-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 25px 27px;
+    border-radius: 18px;
+    color: white;
+    background:
+        radial-gradient(circle at 90% 20%, rgba(255,255,255,.17), transparent 26%),
+        linear-gradient(115deg, #33318d, #5852e9 58%, #7555df);
+    box-shadow: 0 13px 30px rgba(75,70,190,.15);
+}
+
+.intro-tag {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.13);
+    color: #e9e7ff;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .7px;
+}
+
+.page-intro h1 {
+    font-size: clamp(22px, 3vw, 29px);
+    letter-spacing: -.7px;
+}
+
+.page-intro p {
+    margin-top: 7px;
+    color: #dedcff;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.intro-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.intro-button {
+    min-height: 41px;
+    padding: 0 14px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 10px;
+    color: white;
+    background: rgba(255,255,255,.12);
+    font-size: 10px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.intro-button.download {
+    color: #4641b7;
+    border-color: white;
+    background: white;
+}
+
+.intro-button:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+/* ======================================================
+   SUMMARY CARDS
+====================================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 12px;
+    margin-top: 17px;
+}
+
+.stat-card {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+.stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.stat-icon {
+    width: 31px;
+    height: 31px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    border-radius: 9px;
+    color: var(--primary);
+    background: var(--primary-light);
+    font-size: 15px;
+}
+
+.stat-icon.green {
+    color: var(--green);
+    background: var(--green-light);
+}
+
+.stat-icon.cyan {
+    color: #078ba7;
+    background: #e6f8fc;
+}
+
+.stat-icon.orange {
+    color: var(--orange);
+    background: #fff5e7;
+}
+
+.stat-value {
+    margin-top: 12px;
+    font-size: clamp(18px, 2.2vw, 23px);
+    font-weight: 900;
+    letter-spacing: -.5px;
+    overflow-wrap: anywhere;
+}
+
+.stat-note {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+/* ======================================================
+   PANELS
+====================================================== */
+
+.panel {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+.panel-header {
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.panel-header h2 {
+    font-size: 13px;
+}
+
+.panel-header p {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.panel-body {
+    padding: 16px 18px;
+}
+
+/* ======================================================
+   CHART
+====================================================== */
+
+.chart-panel {
+    margin-top: 16px;
+}
+
+.chart-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    flex-wrap: wrap;
+}
+
+.legend {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--primary);
+}
+
+.legend-dot.profit {
+    background: var(--cyan);
+}
+
+.chart-controls {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.chart-controls select {
+    height: 34px;
+    padding: 0 9px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fafbfe;
+    color: #536078;
+    font-size: 10px;
+    outline: none;
+}
+
+.chart-wrap {
+    min-height: 245px;
+    width: 100%;
+}
+
+#financeChart {
+    width: 100%;
+    height: 245px;
+    display: block;
+    overflow: visible;
+}
+
+.chart-empty {
+    min-height: 245px;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+}
+
+.chart-note {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+/* ======================================================
+   PERIOD FILTERS AND TABLE
+====================================================== */
+
+.sales-panel {
+    margin-top: 16px;
+}
+
+.filters {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    padding: 13px 17px;
+    border-bottom: 1px solid var(--border);
+}
+
+.search-box {
+    position: relative;
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+.search-box span {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 15px;
+    pointer-events: none;
+}
+
+.search-box input {
+    width: 100%;
+    height: 39px;
+    padding: 0 12px 0 35px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    background: #fafbfe;
+    color: var(--text);
+    font-size: 10px;
+}
+
+.search-box input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(99,91,255,.08);
+}
+
+.filters select {
+    height: 39px;
+    min-width: 135px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #fafbfe;
+    color: #536078;
+    font-size: 10px;
+    outline: none;
+}
+
+.result-text {
+    padding: 11px 18px 0;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 13px 15px;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid #f0f2f6;
+    font-size: 10px;
+}
+
+th {
+    color: var(--muted);
+    background: #fafbfe;
+    font-size: 9px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+}
+
+td {
+    color: #536078;
+}
+
+td strong {
+    color: var(--text);
+}
+
+tr:last-child td {
+    border-bottom: 0;
+}
+
+.payment-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 8px;
+    border-radius: 20px;
+    color: #4f46b5;
+    background: var(--primary-light);
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.empty-state {
+    padding: 43px 18px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.empty-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 11px;
+    border-radius: 14px;
+    color: var(--primary);
+    background: var(--primary-light);
+    font-size: 20px;
+}
+
+.empty-state strong {
+    display: block;
+    color: var(--text);
+    font-size: 12px;
+}
+
+.empty-state p {
+    margin-top: 6px;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* ======================================================
+   REPORT NOTE / FOOTER
+====================================================== */
+
+.report-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 14px;
+    padding: 13px 15px;
+    border: 1px solid #dfe8ff;
+    border-radius: 12px;
+    color: #64718a;
+    background: #f7f9ff;
+    font-size: 10px;
+    line-height: 1.55;
+}
+
+.report-note strong {
+    color: #3f4c70;
+}
+
+.page-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 22px 0 5px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+/* ======================================================
+   LOADING
+====================================================== */
+
+#loading {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(10,17,30,.52);
+    backdrop-filter: blur(5px);
+}
+
+.loading-card {
+    width: min(100%, 290px);
+    padding: 25px;
+    border-radius: 17px;
+    background: white;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,.2);
+}
+
+.spinner {
+    width: 36px;
+    height: 36px;
+    margin: 0 auto 13px;
+    border: 4px solid #e8e9f5;
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin .75s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-card strong {
+    font-size: 12px;
+}
+
+.loading-card p {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* ======================================================
+   MOBILE NAVIGATION
+====================================================== */
+
+.mobile-nav {
+    display: none;
+}
+
+/* ======================================================
+   RESPONSIVE
+====================================================== */
+
+@media (max-width: 1050px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+    }
+}
+
+@media (max-width: 850px) {
+    .sidebar {
+        display: none;
+    }
+
+    .main {
+        margin-left: 0;
+    }
+
+    .topbar {
+        padding: 10px 16px;
+    }
+
+    .content {
+        padding: 18px 17px 95px;
+    }
+
+    .mobile-nav {
+        position: fixed;
+        z-index: 200;
+        inset: auto 0 0;
+        min-height: calc(65px + env(safe-area-inset-bottom));
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        padding: 7px 5px calc(7px + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--border);
+        background: rgba(255,255,255,.97);
+        backdrop-filter: blur(15px);
+    }
+
+    .mobile-nav a {
+        width: 20%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        color: var(--muted);
+        font-size: 8px;
+        font-weight: 800;
+    }
+
+    .mobile-nav a.active {
+        color: var(--primary);
+    }
+
+    .mobile-nav span:first-child {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 560px) {
+    .topbar-title span {
+        display: none;
+    }
+
+    .top-button {
+        width: 38px;
+        min-width: 38px;
+        padding: 0;
+        font-size: 0;
+    }
+
+    .page-intro {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 21px;
+    }
+
+    .intro-actions {
+        width: 100%;
+    }
+
+    .intro-button {
+        flex: 1;
+    }
+
+    .stats-grid {
+        gap: 9px;
+    }
+
+    .stat-card {
+        padding: 13px;
+    }
+
+    .stat-label {
+        font-size: 9px;
+    }
+
+    .stat-value {
+        font-size: 17px;
+    }
+
+    .panel-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 14px;
+    }
+
+    .filters {
+        padding: 12px;
+    }
+
+    .search-box {
+        flex-basis: 100%;
+    }
+
+    .filters select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .chart-wrap,
+    #financeChart {
+        min-height: 210px;
+        height: 210px;
+    }
+
+    .page-footer {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ======================================================
+     SIDEBAR
+====================================================== -->
+
+<aside class="sidebar">
+    <div class="brand">
+        <div class="brand-mark">S</div>
+        <div>
+            <strong>SmartPOS</strong>
+            <small>OWNER MANAGEMENT</small>
+        </div>
+    </div>
+
+    <div class="nav-label">Workspace</div>
+
+    <nav class="nav-list">
+        <a class="nav-link" href="index.html">
+            <span class="nav-icon">⌂</span>
+            Dashboard
+        </a>
+
+        <a class="nav-link" href="Myproducts.html">
+            <span class="nav-icon">▦</span>
+            My Products
+        </a>
+
+        <a class="nav-link active" href="Myfinance.html">
+            <span class="nav-icon">↗</span>
+            Sales & Finance
+        </a>
+
+        <a class="nav-link" href="registercashier.html">
+            <span class="nav-icon">♙</span>
+            Cashier Management
+        </a>
+
+        <a class="nav-link" href="monthlysubscription.html">
+            <span class="nav-icon">◷</span>
+            Subscription
+        </a>
+
+        <a class="nav-link" href="smartpos-ai.html">
+            <span class="nav-icon">✦</span>
+            SmartPOS AI
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="connection">
+            <span class="connection-dot"></span>
+            Owner Portal
+        </div>
+        <p>Monitor your sales, profit and expenses.</p>
+    </div>
+</aside>
+
+
+<!-- ======================================================
+     MAIN
+====================================================== -->
+
+<main class="main">
+
+    <header class="topbar">
+        <div class="topbar-title">
+            <strong>Sales & Finance</strong>
+            <span id="businessName">Owner financial overview</span>
+        </div>
+
+        <div class="top-actions">
+            <button id="refreshButton" class="top-button" type="button">
+                ↻ Refresh
+            </button>
+
+            <button id="logoutButton" class="top-button logout" type="button">
+                ⇥ Logout
+            </button>
+        </div>
+    </header>
+
+
+    <div class="content">
+
+        <!-- PAGE INTRO -->
+
+        <section class="page-intro">
+            <div>
+                <div class="intro-tag">BUSINESS FINANCIAL REPORT</div>
+                <h1>Sales & Finance</h1>
+                <p>Track business performance, monitor profit and review your recorded transactions.</p>
+            </div>
+
+            <div class="intro-actions">
+                <button id="downloadPdfButton" class="intro-button download" type="button">
+                    ↓ Download PDF Report
+                </button>
+
+                <button id="refreshTopButton" class="intro-button" type="button">
+                    ↻ Refresh
+                </button>
+            </div>
+        </section>
+
+
+        <!-- SUMMARY -->
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Today's Sales</span>
+                    <span class="stat-icon">↗</span>
+                </div>
+                <div id="todaySales" class="stat-value">—</div>
+                <div id="todaySalesNote" class="stat-note">Today's recorded sales</div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Today's Profit</span>
+                    <span class="stat-icon green">⌁</span>
+                </div>
+                <div id="todayProfit" class="stat-value">—</div>
+                <div class="stat-note">Profit reported by SmartPOS</div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Total Sales</span>
+                    <span class="stat-icon cyan">▤</span>
+                </div>
+                <div id="totalSales" class="stat-value">—</div>
+                <div class="stat-note">Total reported sales</div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Total Profit</span>
+                    <span class="stat-icon green">◈</span>
+                </div>
+                <div id="totalProfit" class="stat-value">—</div>
+                <div class="stat-note">Total reported profit</div>
+            </article>
+
+        </section>
+
+
+        <!-- PERFORMANCE GRAPH -->
+
+        <section class="panel chart-panel">
+
+            <div class="panel-header">
+                <div>
+                    <h2>Sales & Profit Performance</h2>
+                    <p>Actual recorded transactions grouped by date</p>
+                </div>
+
+                <div class="chart-heading">
+                    <div class="legend">
+                        <span class="legend-item">
+                            <span class="legend-dot"></span>
+                            Sales
+                        </span>
+
+                        <span class="legend-item">
+                            <span class="legend-dot profit"></span>
+                            Profit
+                        </span>
+                    </div>
+
+                    <div class="chart-controls">
+                        <select id="chartRange" aria-label="Graph date range">
+                            <option value="7">7 Days</option>
+                            <option value="30">30 Days</option>
+                            <option value="all">All Loaded</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-body">
+                <div id="chartContainer" class="chart-wrap">
+                    <div class="chart-empty">
+                        Your sales and profit graph will appear when transaction data is available.
+                    </div>
+                </div>
+
+                <p class="chart-note">
+                    Both lines use the same KSh scale. The graph uses actual transaction amounts and profits returned by your Owner Portal.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- TRANSACTION TABLE -->
+
+        <section class="panel sales-panel">
+
+            <div class="panel-header">
+                <div>
+                    <h2>Sales Transactions</h2>
+                    <p>Search and filter the transactions returned by your Owner Portal</p>
+                </div>
+
+                <div class="chart-controls">
+                    <select id="dateFilter" aria-label="Transaction date range">
+                        <option value="7">Last 7 Days</option>
+                        <option value="30">Last 30 Days</option>
+                        <option value="all">All Loaded Records</option>
+                    </select>
+                </div>
+            </div>
+
+
+            <div class="filters">
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input
+                        id="searchInput"
+                        type="search"
+                        placeholder="Search payment method or transaction..."
+                        autocomplete="off"
+                    >
+                </div>
+
+                <select id="paymentFilter">
+                    <option value="">All Payment Methods</option>
+                </select>
+
+            </div>
+
+
+            <div id="resultText" class="result-text">
+                Loading sales...
+            </div>
+
+
+            <div id="salesTable" class="table-wrap">
+                <div class="empty-state">
+                    <div class="empty-icon">↗</div>
+                    <strong>Loading transactions</strong>
+                    <p>Your recorded sales will appear here.</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <div class="report-note">
+            <span>ⓘ</span>
+            <div>
+                <strong>Report coverage:</strong>
+                The PDF report contains the transaction records currently returned by the Owner Portal dashboard service. The report does not invent or estimate missing transactions.
+            </div>
+        </div>
+
+
+        <footer class="page-footer">
+            <span>SmartPOS Owner Portal</span>
+            <span>Powered by Joskev Developers</span>
+        </footer>
+
+    </div>
+
+</main>
+
+
+<!-- ======================================================
+     MOBILE NAV
+====================================================== -->
+
+<nav class="mobile-nav">
+    <a href="index.html">
+        <span>⌂</span>
+        Home
+    </a>
+
+    <a href="Myproducts.html">
+        <span>▦</span>
+        Products
+    </a>
+
+    <a class="active" href="Myfinance.html">
+        <span>↗</span>
+        Sales
+    </a>
+
+    <a href="registercashier.html">
+        <span>♙</span>
+        Cashiers
+    </a>
+
+    <a href="smartpos-ai.html">
+        <span>✦</span>
+        AI
+    </a>
+</nav>
+
+
+<!-- ======================================================
+     LOADING
+====================================================== -->
+
+<div id="loading" class="hidden">
+    <div class="loading-card">
+        <div class="spinner"></div>
+        <strong>Please wait</strong>
+        <p id="loadingText">Loading your sales...</p>
+    </div>
+</div>
+
+
+<script>
+"use strict";
+
+/* ======================================================
+   OWNER WEBSITE CONFIGURATION
+====================================================== */
+
+const OWNER_FUNCTION_URL =
+    "https://gosgcgajdecgtceniveh.supabase.co/functions/v1/smartpos-owner-portal";
+
+const SESSION_KEY = "smartpos_owner_session";
+
+let session = null;
+let dashboardData = null;
+let allSales = [];
+let selectedSales = [];
+let requestInProgress = false;
+
+
+/* ======================================================
+   HELPERS
+====================================================== */
+
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value) {
+    if (value === null || value === undefined) return "";
+
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+function numberValue(value) {
+    const n = Number(value);
+    return Number.isFinite(n) ? n : 0;
+}
+
+function money(value) {
+    return "KSh " + numberValue(value).toLocaleString("en-KE", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+function formatDate(value) {
+    if (!value) return "—";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+        return String(value);
+    }
+
+    return date.toLocaleString("en-KE", {
+        dateStyle: "medium",
+        timeStyle: "short"
+    });
+}
+
+function localDateKey(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+function dateOnly(value) {
+    if (!value) return null;
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) return null;
+
+    date.setHours(0, 0, 0, 0);
+
+    return date;
+}
+
+function moneyNumber(value) {
+    return numberValue(value).toLocaleString("en-KE", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+
+/* ======================================================
+   SESSION
+====================================================== */
+
+function loadSession() {
+    try {
+        const raw = localStorage.getItem(SESSION_KEY);
+
+        if (!raw) {
+            session = null;
+            return;
+        }
+
+        const parsed = JSON.parse(raw);
+
+        if (typeof parsed === "string") {
+            session = { token: parsed };
+        } else if (
+            parsed &&
+            typeof parsed.token === "string" &&
+            parsed.token.trim()
+        ) {
+            session = parsed;
+        } else {
+            session = null;
+            localStorage.removeItem(SESSION_KEY);
+        }
+    } catch {
+        session = null;
+        localStorage.removeItem(SESSION_KEY);
+    }
+}
+
+function clearSession() {
+    session = null;
+    localStorage.removeItem(SESSION_KEY);
+}
+
+
+/* ======================================================
+   LOADING
+====================================================== */
+
+function showLoading(message) {
+    $("loadingText").textContent = message || "Loading...";
+    $("loading").classList.remove("hidden");
+}
+
+function hideLoading() {
+    $("loading").classList.add("hidden");
+}
+
+
+/* ======================================================
+   API
+====================================================== */
+
+async function api(action, payload = {}) {
+    const response = await fetch(OWNER_FUNCTION_URL, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            action,
+            ...payload
+        }),
+        cache: "no-store"
+    });
+
+    const raw = await response.text();
+
+    let data;
+
+    try {
+        data = raw ? JSON.parse(raw) : {};
+    } catch {
+        const error = new Error(
+            "The server returned an invalid response (" +
+            response.status + ")."
+        );
+
+        error.status = response.status;
+        throw error;
+    }
+
+    if (!response.ok || data?.success === false) {
+        const error = new Error(
+            data?.error ||
+            data?.message ||
+            `Request failed (${response.status}).`
+        );
+
+        error.status = response.status;
+        throw error;
+    }
+
+    return data;
+}
+
+
+/* ======================================================
+   LOAD FINANCE DATA
+====================================================== */
+
+async function loadFinance() {
+    if (requestInProgress) return;
+
+    if (!session?.token) {
+        window.location.replace("index.html");
+        return;
+    }
+
+    requestInProgress = true;
+
+    $("refreshButton").disabled = true;
+    $("refreshTopButton").disabled = true;
+
+    showLoading("Loading your business sales and finance...");
+
+    try {
+        /*
+            Uses the existing Owner Website dashboard
+            action. No new backend action is assumed.
+        */
+
+        const data = await api("dashboard", {
+            session: session.token
+        });
+
+        dashboardData = data;
+
+        const business = data?.business || {};
+
+        $("businessName").textContent =
+            business.name || "Owner financial overview";
+
+        allSales = Array.isArray(data?.recentSales)
+            ? [...data.recentSales]
+            : [];
+
+        allSales.sort((a, b) => {
+            const dateA = new Date(a?.date || 0).getTime();
+            const dateB = new Date(b?.date || 0).getTime();
+
+            return dateB - dateA;
+        });
+
+        renderSummary(data?.summary || {});
+        populatePaymentMethods();
+        applyFilters();
+
+    } catch (error) {
+        console.error("OWNER FINANCE ERROR:", error);
+
+        if (error.status === 401) {
+            clearSession();
+
+            alert(
+                "Your Owner Portal session has expired. Please sign in again."
+            );
+
+            window.location.replace("index.html");
+        } else {
+            $("salesTable").innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-icon">!</div>
+                    <strong>Unable to load sales</strong>
+                    <p>${escapeHTML(error.message || "Please try refreshing the page.")}</p>
+                </div>
+            `;
+
+            $("resultText").textContent =
+                "Could not retrieve sales records.";
+
+            alert(
+                error.message ||
+                "Unable to load your financial information."
+            );
+        }
+
+    } finally {
+        requestInProgress = false;
+
+        $("refreshButton").disabled = false;
+        $("refreshTopButton").disabled = false;
+
+        hideLoading();
+    }
+}
+
+
+/* ======================================================
+   SUMMARY CARDS
+====================================================== */
+
+function renderSummary(summary = {}) {
+    $("todaySales").textContent =
+        money(summary.todaySales);
+
+    $("todayProfit").textContent =
+        money(summary.todayProfit);
+
+    $("totalSales").textContent =
+        money(summary.totalSales);
+
+    $("totalProfit").textContent =
+        money(summary.totalProfit);
+
+    $("todaySalesNote").textContent =
+        `${numberValue(summary.todayTransactions).toLocaleString("en-KE")} transaction(s) today`;
+}
+
+
+/* ======================================================
+   PAYMENT METHODS
+====================================================== */
+
+function populatePaymentMethods() {
+    const select = $("paymentFilter");
+    const previous = select.value;
+
+    const methods = [
+        ...new Set(
+            allSales
+                .map(sale =>
+                    String(sale.paymentMethod || "").trim()
+                )
+                .filter(Boolean)
+        )
+    ].sort((a, b) => a.localeCompare(b));
+
+    select.innerHTML = `
+        <option value="">All Payment Methods</option>
+        ${methods.map(method => `
+            <option value="${escapeHTML(method)}">
+                ${escapeHTML(method)}
+            </option>
+        `).join("")}
+    `;
+
+    if (methods.includes(previous)) {
+        select.value = previous;
+    }
+}
+
+
+/* ======================================================
+   DATE FILTERING
+====================================================== */
+
+function filterByRange(sales, range) {
+    if (range === "all") return [...sales];
+
+    const days = Number(range);
+
+    if (!Number.isFinite(days) || days <= 0) {
+        return [...sales];
+    }
+
+    const start = new Date();
+    start.setHours(0, 0, 0, 0);
+    start.setDate(start.getDate() - (days - 1));
+
+    return sales.filter(sale => {
+        const date = dateOnly(sale.date);
+
+        return date &&
+            date >= start &&
+            date <= new Date(
+                new Date().setHours(23, 59, 59, 999)
+            );
+    });
+}
+
+
+/* ======================================================
+   FILTER SALES TABLE
+====================================================== */
+
+function applyFilters() {
+    const range = $("dateFilter").value;
+    const search = $("searchInput").value.trim().toLowerCase();
+    const payment = $("paymentFilter").value;
+
+    let result = filterByRange(allSales, range);
+
+    if (search) {
+        result = result.filter(sale => {
+            const method = String(
+                sale.paymentMethod || ""
+            ).toLowerCase();
+
+            const date = formatDate(sale.date).toLowerCase();
+
+            return method.includes(search) ||
+                   date.includes(search);
+        });
+    }
+
+    if (payment) {
+        result = result.filter(sale =>
+            String(sale.paymentMethod || "") === payment
+        );
+    }
+
+    selectedSales = result;
+
+    renderSalesTable();
+    renderChart();
+}
+
+
+/* ======================================================
+   SALES TABLE
+====================================================== */
+
+function renderSalesTable() {
+    const container = $("salesTable");
+
+    $("resultText").textContent =
+        `Showing ${selectedSales.length.toLocaleString("en-KE")} of ${allSales.length.toLocaleString("en-KE")} loaded transaction(s)`;
+
+    if (!selectedSales.length) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-icon">⌕</div>
+                <strong>No matching transactions</strong>
+                <p>Try changing the date range or search filters.</p>
+            </div>
+        `;
+
+        return;
+    }
+
+    container.innerHTML = `
+        <table>
+            <thead>
+                <tr>
+                    <th>Date & Time</th>
+                    <th>Sale Amount</th>
+                    <th>Profit</th>
+                    <th>Payment Method</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                ${selectedSales.map(sale => `
+                    <tr>
+                        <td>${formatDate(sale.date)}</td>
+
+                        <td>
+                            <strong>${money(sale.amount)}</strong>
+                        </td>
+
+                        <td>${money(sale.profit)}</td>
+
+                        <td>
+                            <span class="payment-badge">
+                                ${escapeHTML(sale.paymentMethod || "Not specified")}
+                            </span>
+                        </td>
+                    </tr>
+                `).join("")}
+            </tbody>
+        </table>
+    `;
+}
+
+
+/* ======================================================
+   GRAPH DATA
+====================================================== */
+
+function getChartSales() {
+    const range = $("chartRange").value;
+
+    return filterByRange(allSales, range);
+}
+
+function aggregateSalesByDate(sales) {
+    const map = new Map();
+
+    sales.forEach(sale => {
+        const date = dateOnly(sale.date);
+
+        if (!date) return;
+
+        const key = localDateKey(date);
+
+        if (!map.has(key)) {
+            map.set(key, {
+                key,
+                date,
+                sales: 0,
+                profit: 0
+            });
+        }
+
+        const entry = map.get(key);
+
+        entry.sales += numberValue(sale.amount);
+        entry.profit += numberValue(sale.profit);
+    });
+
+    return [...map.values()].sort(
+        (a, b) => a.date - b.date
+    );
+}
+
+
+/* ======================================================
+   RENDER SALES AND PROFIT GRAPH
+====================================================== */
+
+function renderChart() {
+    const container = $("chartContainer");
+    const sales = getChartSales();
+
+    const daily = aggregateSalesByDate(sales);
+
+    if (!daily.length) {
+        container.innerHTML = `
+            <div class="chart-empty">
+                No dated sales records are available for this graph.
+            </div>
+        `;
+
+        return;
+    }
+
+    /*
+        Keep the graph readable when the selected range
+        contains many dates. Adjacent dates are grouped
+        into a maximum of 14 chart points.
+    */
+
+    let points = daily;
+
+    if (daily.length > 14) {
+        const grouped = [];
+        const groupSize = Math.ceil(daily.length / 14);
+
+        for (let i = 0; i < daily.length; i += groupSize) {
+            const chunk = daily.slice(i, i + groupSize);
+
+            grouped.push({
+                key: chunk[0].key,
+                date: chunk[0].date,
+                endDate: chunk[chunk.length - 1].date,
+                sales: chunk.reduce(
+                    (sum, item) => sum + item.sales,
+                    0
+                ),
+                profit: chunk.reduce(
+                    (sum, item) => sum + item.profit,
+                    0
+                )
+            });
+        }
+
+        points = grouped;
+    }
+
+    const width = 760;
+    const height = 245;
+
+    const left = 66;
+    const right = 18;
+    const top = 20;
+    const bottom = 38;
+
+    const chartWidth = width - left - right;
+    const chartHeight = height - top - bottom;
+
+    const maxValue = Math.max(
+        1,
+        ...points.map(point =>
+            Math.max(point.sales, point.profit)
+        )
+    );
+
+    const scaleMax = maxValue * 1.12;
+
+    const x = index => {
+        if (points.length === 1) {
+            return left + chartWidth / 2;
+        }
+
+        return left +
+            chartWidth * index / (points.length - 1);
+    };
+
+    const y = value =>
+        top +
+        chartHeight -
+        (value / scaleMax) * chartHeight;
+
+    const salesPoints = points.map((point, index) =>
+        `${x(index)},${y(point.sales)}`
+    ).join(" ");
+
+    const profitPoints = points.map((point, index) =>
+        `${x(index)},${y(point.profit)}`
+    ).join(" ");
+
+    const grid = [0, 1, 2, 3, 4].map(index => {
+        const value = scaleMax * (4 - index) / 4;
+        const yPosition = top + chartHeight * index / 4;
+
+        return `
+            <line
+                x1="${left}"
+                y1="${yPosition}"
+                x2="${width - right}"
+                y2="${yPosition}"
+                stroke="#edf0f6"
+                stroke-width="1"
+                stroke-dasharray="4 5"
+            />
+
+            <text
+                x="${left - 9}"
+                y="${yPosition + 3}"
+                text-anchor="end"
+                font-size="9"
+                fill="#929bad"
+            >${compactMoney(value)}</text>
+        `;
+    }).join("");
+
+    const xLabels = points.map((point, index) => {
+        const showLabel =
+            points.length <= 8 ||
+            index === 0 ||
+            index === points.length - 1 ||
+            index % 2 === 0;
+
+        if (!showLabel) return "";
+
+        const label = point.date.toLocaleDateString(
+            "en-KE",
+            {
+                day: "2-digit",
+                month: "short"
+            }
+        );
+
+        return `
+            <text
+                x="${x(index)}"
+                y="${height - 10}"
+                text-anchor="middle"
+                font-size="9"
+                fill="#929bad"
+            >${escapeHTML(label)}</text>
+        `;
+    }).join("");
+
+    const dots = points.map((point, index) => `
+        <circle
+            cx="${x(index)}"
+            cy="${y(point.sales)}"
+            r="4"
+            fill="#635bff"
+            stroke="white"
+            stroke-width="2"
+        >
+            <title>
+                Sales: ${escapeHTML(money(point.sales))}
+            </title>
+        </circle>
+
+        <circle
+            cx="${x(index)}"
+            cy="${y(point.profit)}"
+            r="4"
+            fill="#06b6d4"
+            stroke="white"
+            stroke-width="2"
+        >
+            <title>
+                Profit: ${escapeHTML(money(point.profit))}
+            </title>
+        </circle>
+    `).join("");
+
+    container.innerHTML = `
+        <svg
+            id="financeChart"
+            viewBox="0 0 ${width} ${height}"
+            role="img"
+            aria-label="Sales and profit performance graph"
+        >
+            <defs>
+                <linearGradient id="salesArea" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#635bff" stop-opacity=".17"/>
+                    <stop offset="100%" stop-color="#635bff" stop-opacity="0"/>
+                </linearGradient>
+            </defs>
+
+            ${grid}
+
+            <polygon
+                points="${left},${top + chartHeight} ${salesPoints} ${x(points.length - 1)},${top + chartHeight}"
+                fill="url(#salesArea)"
+            />
+
+            <polyline
+                points="${salesPoints}"
+                fill="none"
+                stroke="#635bff"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            />
+
+            <polyline
+                points="${profitPoints}"
+                fill="none"
+                stroke="#06b6d4"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            />
+
+            ${dots}
+            ${xLabels}
+        </svg>
+    `;
+}
+
+function compactMoney(value) {
+    const n = numberValue(value);
+
+    if (n >= 1000000) {
+        return "M" + (n / 1000000).toFixed(1);
+    }
+
+    if (n >= 1000) {
+        return "K" + (n / 1000).toFixed(1);
+    }
+
+    return Math.round(n).toLocaleString("en-KE");
+}
+
+
+/* =========================================================
+   SMARTPOS PROFESSIONAL SALES PDF
+   A4 PORTRAIT + SHOP NAME WATERMARK
+   MULTI-PAGE REPORT
+========================================================= */
+
+
+/* =========================================================
+   1. PDF TEXT HELPERS
+========================================================= */
+
+function pdfSafeText(value) {
+    let text = String(value ?? "");
+
+    if (typeof text.normalize === "function") {
+        text = text.normalize("NFKD");
+    }
+
+    return text
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^\x20-\x7E]/g, "?")
+        .replace(/\\/g, "\\\\")
+        .replace(/\(/g, "\\(")
+        .replace(/\)/g, "\\)");
+}
+
+
+function pdfMoney(value) {
+    return "KSh " + numberValue(value).toLocaleString("en-KE", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+
+function pdfText(
+    text,
+    x,
+    y,
+    size = 9,
+    color = [0.20, 0.24, 0.32],
+    bold = false
+) {
+    const font = bold ? "F2" : "F1";
+
+    return (
+        `BT /${font} ${size} Tf ` +
+        `${color[0]} ${color[1]} ${color[2]} rg ` +
+        `${x} ${y} Td ` +
+        `(${pdfSafeText(text)}) Tj ET\n`
+    );
+}
+
+
+function pdfRightText(
+    text,
+    rightX,
+    y,
+    size = 9,
+    color = [0.20, 0.24, 0.32],
+    bold = false
+) {
+    const value = String(text ?? "");
+
+    const estimatedWidth =
+        value.length * size * 0.51;
+
+    return pdfText(
+        value,
+        rightX - estimatedWidth,
+        y,
+        size,
+        color,
+        bold
+    );
+}
+
+
+function pdfRectangle(
+    x,
+    y,
+    width,
+    height,
+    color
+) {
+    return (
+        `q ${color[0]} ${color[1]} ${color[2]} rg ` +
+        `${x} ${y} ${width} ${height} re f Q\n`
+    );
+}
+
+
+function pdfLine(
+    x1,
+    y1,
+    x2,
+    y2,
+    color = [0.90, 0.92, 0.95]
+) {
+    return (
+        `q ${color[0]} ${color[1]} ${color[2]} RG ` +
+        `0.5 w ${x1} ${y1} m ${x2} ${y2} l S Q\n`
+    );
+}
+
+
+/* =========================================================
+   2. REPORT INFORMATION
+========================================================= */
+
+function getReportPeriodLabel() {
+    const selectedRange =
+        $("dateFilter")?.value || "all";
+
+    if (selectedRange === "7") {
+        return "Last 7 days";
+    }
+
+    if (selectedRange === "30") {
+        return "Last 30 days";
+    }
+
+    return "All loaded transaction records";
+}
+
+
+/* =========================================================
+   3. SHOP WATERMARK
+========================================================= */
+
+function createShopWatermark(shopName) {
+    const name = String(
+        shopName || "SMARTPOS BUSINESS"
+    )
+        .toUpperCase()
+        .slice(0, 45);
+
+    /*
+       Light grey, semi-transparent watermark.
+       It is rotated diagonally across the page.
+    */
+
+    let fontSize = 34;
+
+    if (name.length > 15) fontSize = 29;
+    if (name.length > 23) fontSize = 24;
+    if (name.length > 32) fontSize = 19;
+
+    return (
+        "q\n" +
+        "/GS1 gs\n" +
+        `BT /F2 ${fontSize} Tf ` +
+        "0.75 0.76 0.80 rg " +
+        "0.819 0.574 -0.574 0.819 65 310 Tm " +
+        `(${pdfSafeText(name)}) Tj ET\n` +
+        "Q\n"
+    );
+}
+
+
+/* =========================================================
+   4. ONE A4 PORTRAIT REPORT PAGE
+========================================================= */
+
+function createSalesPdfPage(
+    pageSales,
+    pageIndex,
+    totalPages,
+    reportTotals
+) {
+    const W = 595;
+    const H = 842;
+
+    let stream = "";
+
+    const navy = [0.063, 0.094, 0.153];
+    const primary = [0.31, 0.29, 0.85];
+    const white = [1, 1, 1];
+    const dark = [0.12, 0.16, 0.23];
+    const muted = [0.43, 0.48, 0.57];
+    const pale = [0.96, 0.97, 0.99];
+    const border = [0.89, 0.91, 0.95];
+    const green = [0.08, 0.52, 0.34];
+
+    const shopName =
+        dashboardData?.business?.name ||
+        "SMARTPOS BUSINESS";
+
+
+    /* -----------------------------------------------------
+       HEADER
+    ----------------------------------------------------- */
+
+    stream += pdfRectangle(
+        0, 770, W, 72, navy
+    );
+
+    stream += pdfText(
+        "SMARTPOS",
+        35, 818, 9,
+        [0.76, 0.76, 1],
+        true
+    );
+
+    stream += pdfText(
+        "SALES & FINANCE REPORT",
+        35, 795, 16,
+        white,
+        true
+    );
+
+    stream += pdfRightText(
+        `PAGE ${pageIndex + 1} OF ${totalPages}`,
+        560, 798, 8,
+        [0.88, 0.89, 0.96],
+        true
+    );
+
+
+    /* -----------------------------------------------------
+       BUSINESS INFORMATION
+    ----------------------------------------------------- */
+
+    stream += pdfText(
+        `SHOP: ${shopName}`,
+        35, 748, 9,
+        dark,
+        true
+    );
+
+    stream += pdfText(
+        "REPORT GENERATED: " +
+        new Date().toLocaleString("en-KE"),
+        35, 731, 7,
+        muted
+    );
+
+    stream += pdfText(
+        "REPORT PERIOD: " +
+        getReportPeriodLabel(),
+        35, 716, 7,
+        muted
+    );
+
+
+    /* -----------------------------------------------------
+       SUMMARY CARDS
+    ----------------------------------------------------- */
+
+    const cards = [
+        {
+            x: 35,
+            label: "TOTAL SALES",
+            value: pdfMoney(reportTotals.sales),
+            color: primary
+        },
+        {
+            x: 215,
+            label: "TOTAL PROFIT",
+            value: pdfMoney(reportTotals.profit),
+            color: green
+        },
+        {
+            x: 395,
+            label: "TRANSACTIONS",
+            value: String(reportTotals.count),
+            color: dark
+        }
+    ];
+
+    cards.forEach(card => {
+        stream += pdfRectangle(
+            card.x, 646, 165, 48, pale
+        );
+
+        stream += pdfRectangle(
+            card.x, 646, 3, 48, card.color
+        );
+
+        stream += pdfText(
+            card.label,
+            card.x + 10,
+            679,
+            6.5,
+            muted,
+            true
+        );
+
+        const valueSize =
+            card.value.length > 18 ? 7 : 8.5;
+
+        stream += pdfText(
+            card.value,
+            card.x + 10,
+            661,
+            valueSize,
+            card.color,
+            true
+        );
+    });
+
+
+    /* -----------------------------------------------------
+       TRANSACTION TABLE TITLE
+    ----------------------------------------------------- */
+
+    stream += pdfText(
+        "DETAILED SALES TRANSACTIONS",
+        35, 619, 9,
+        dark,
+        true
+    );
+
+    stream += pdfText(
+        "Amounts shown in Kenya Shillings (KSh)",
+        35, 607, 6.5,
+        muted
+    );
+
+
+    /* -----------------------------------------------------
+       TABLE HEADER
+    ----------------------------------------------------- */
+
+    const tableTop = 590;
+    const tableLeft = 35;
+    const tableWidth = 525;
+
+    stream += pdfRectangle(
+        tableLeft,
+        tableTop - 24,
+        tableWidth,
+        24,
+        navy
+    );
+
+    stream += pdfText(
+        "DATE & TIME",
+        43, tableTop - 15,
+        7,
+        white,
+        true
+    );
+
+    stream += pdfRightText(
+        "SALE AMOUNT",
+        353,
+        tableTop - 15,
+        7,
+        white,
+        true
+    );
+
+    stream += pdfRightText(
+        "PROFIT",
+        455,
+        tableTop - 15,
+        7,
+        white,
+        true
+    );
+
+    stream += pdfText(
+        "PAYMENT",
+        467,
+        tableTop - 15,
+        7,
+        white,
+        true
+    );
+
+
+    /* -----------------------------------------------------
+       ROW BACKGROUNDS
+       Draw backgrounds before the watermark so that
+       the shop name appears behind the transaction text.
+    ----------------------------------------------------- */
+
+    const rowHeight = 16;
+    const maximumRows = 25;
+
+    let rowTop = tableTop - 24;
+
+    pageSales.forEach((sale, index) => {
+        const rowBottom = rowTop - rowHeight;
+
+        if (index % 2 === 0) {
+            stream += pdfRectangle(
+                tableLeft,
+                rowBottom,
+                tableWidth,
+                rowHeight,
+                pale
+            );
+        }
+
+        stream += pdfLine(
+            tableLeft,
+            rowBottom,
+            tableLeft + tableWidth,
+            rowBottom,
+            border
+        );
+
+        rowTop = rowBottom;
+    });
+
+
+    /* -----------------------------------------------------
+       SHOP NAME WATERMARK
+       Repeated on every page.
+    ----------------------------------------------------- */
+
+    stream += createShopWatermark(shopName);
+
+
+    /* -----------------------------------------------------
+       TRANSACTION TEXT
+    ----------------------------------------------------- */
+
+    rowTop = tableTop - 24;
+
+    pageSales.forEach(sale => {
+        const rowBottom = rowTop - rowHeight;
+        const textY = rowBottom + 5;
+
+        const dateText = formatDate(sale.date);
+
+        const amountText = pdfMoney(sale.amount);
+        const profitText = pdfMoney(sale.profit);
+
+        const paymentText = String(
+            sale.paymentMethod || "Not specified"
+        ).slice(0, 14);
+
+        stream += pdfText(
+            dateText,
+            43,
+            textY,
+            6.1,
+            dark
+        );
+
+        stream += pdfRightText(
+            amountText,
+            353,
+            textY,
+            6.1,
+            dark,
+            true
+        );
+
+        stream += pdfRightText(
+            profitText,
+            455,
+            textY,
+            6.1,
+            green,
+            true
+        );
+
+        stream += pdfText(
+            paymentText,
+            467,
+            textY,
+            6.1,
+            muted
+        );
+
+        rowTop = rowBottom;
+    });
+
+
+    /* -----------------------------------------------------
+       EMPTY REPORT MESSAGE
+    ----------------------------------------------------- */
+
+    if (!pageSales.length) {
+        stream += pdfText(
+            "No sales transactions available for this report.",
+            43,
+            tableTop - 48,
+            8,
+            muted
+        );
+    }
+
+
+    /* -----------------------------------------------------
+       FOOTER
+    ----------------------------------------------------- */
+
+    stream += pdfLine(
+        35, 51, 560, 51, border
+    );
+
+    stream += pdfText(
+        "SMARTPOS OWNER PORTAL",
+        35, 35, 7,
+        muted,
+        true
+    );
+
+    stream += pdfRightText(
+        `PAGE ${pageIndex + 1} OF ${totalPages}`,
+        560, 35, 7,
+        muted,
+        true
+    );
+
+    return stream;
+}
+
+
+/* =========================================================
+   5. BUILD COMPLETE A4 PORTRAIT PDF
+========================================================= */
+
+function buildProfessionalSalesPDF(sales) {
+    const rowsPerPage = 25;
+
+    const pages = [];
+
+    for (
+        let i = 0;
+        i < sales.length;
+        i += rowsPerPage
+    ) {
+        pages.push(
+            sales.slice(i, i + rowsPerPage)
+        );
+    }
+
+    if (!pages.length) {
+        pages.push([]);
+    }
+
+
+    /* Calculate report totals */
+
+    const totalSales = sales.reduce(
+        (sum, sale) =>
+            sum + numberValue(sale.amount),
+        0
+    );
+
+    const totalProfit = sales.reduce(
+        (sum, sale) =>
+            sum + numberValue(sale.profit),
+        0
+    );
+
+    const reportTotals = {
+        sales: totalSales,
+        profit: totalProfit,
+        count: sales.length
+    };
+
+
+    /* PDF object definitions */
+
+    const objects = [];
+
+    const pageIds = pages.map(
+        (_, index) => 6 + index * 2
+    );
+
+    objects.push({
+        id: 1,
+        body:
+            "<< /Type /Catalog /Pages 2 0 R >>"
+    });
+
+    objects.push({
+        id: 2,
+        body:
+            `<< /Type /Pages /Kids [` +
+            pageIds.map(id => `${id} 0 R`).join(" ") +
+            `] /Count ${pages.length} >>`
+    });
+
+    objects.push({
+        id: 3,
+        body:
+            "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"
+    });
+
+    objects.push({
+        id: 4,
+        body:
+            "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>"
+    });
+
+    /*
+       Transparent graphics state for watermark.
+       The watermark remains faint behind report details.
+    */
+
+    objects.push({
+        id: 5,
+        body:
+            "<< /Type /ExtGState /ca 0.15 /CA 0.15 >>"
+    });
+
+
+    /* Create each page */
+
+    pages.forEach((pageSales, index) => {
+        const pageId = 6 + index * 2;
+        const contentId = pageId + 1;
+
+        const stream = createSalesPdfPage(
+            pageSales,
+            index,
+            pages.length,
+            reportTotals
+        );
+
+        objects.push({
+            id: pageId,
+            body:
+                `<< /Type /Page /Parent 2 0 R ` +
+                `/MediaBox [0 0 595 842] ` +
+                `/Resources << ` +
+                `/Font << /F1 3 0 R /F2 4 0 R >> ` +
+                `/ExtGState << /GS1 5 0 R >> ` +
+                `>> ` +
+                `/Contents ${contentId} 0 R >>`
+        });
+
+        objects.push({
+            id: contentId,
+            body:
+                `<< /Length ${stream.length} >>\n` +
+                `stream\n${stream}endstream`
+        });
+    });
+
+
+    /* Build PDF */
+
+    objects.sort((a, b) => a.id - b.id);
+
+    let pdf = "%PDF-1.4\n";
+
+    const offsets = [];
+
+    for (const object of objects) {
+        offsets[object.id] = pdf.length;
+
+        pdf += `${object.id} 0 obj\n`;
+        pdf += `${object.body}\n`;
+        pdf += "endobj\n";
+    }
+
+
+    /* Cross-reference table */
+
+    const xrefOffset = pdf.length;
+
+    const objectCount = objects.length + 1;
+
+    pdf += `xref\n0 ${objectCount}\n`;
+    pdf += "0000000000 65535 f \n";
+
+    for (
+        let id = 1;
+        id < objectCount;
+        id++
+    ) {
+        pdf +=
+            String(offsets[id]).padStart(10, "0") +
+            " 00000 n \n";
+    }
+
+    pdf += "trailer\n";
+
+    pdf +=
+        `<< /Size ${objectCount} /Root 1 0 R >>\n`;
+
+    pdf += "startxref\n";
+    pdf += `${xrefOffset}\n`;
+    pdf += "%%EOF";
+
+    return new Blob(
+        [pdf],
+        {
+            type: "application/pdf"
+        }
+    );
+}
+
+
+/* =========================================================
+   6. DOWNLOAD PDF REPORT
+========================================================= */
+
+function downloadPdfReport() {
+    if (!dashboardData) {
+        alert(
+            "Please load your financial data before downloading the report."
+        );
+
+        return;
+    }
+
+    const button = $("downloadPdfButton");
+
+    button.disabled = true;
+    button.textContent = "Preparing PDF...";
+
+    try {
+        /*
+           Report includes the records currently selected
+           by the table's date and payment filters.
+        */
+
+        const reportSales = [...selectedSales];
+
+        const blob = buildProfessionalSalesPDF(
+            reportSales
+        );
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        const date = new Date()
+            .toISOString()
+            .slice(0, 10);
+
+        const shopName =
+            dashboardData?.business?.name ||
+            "SmartPOS";
+
+        const safeShopName = String(shopName)
+            .replace(/[^a-z0-9_-]/gi, "_")
+            .slice(0, 35);
+
+        link.href = url;
+
+        link.download =
+            `${safeShopName}_Sales_Finance_Report_${date}.pdf`;
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        link.remove();
+
+        setTimeout(() => {
+            URL.revokeObjectURL(url);
+        }, 2000);
+
+    } catch (error) {
+        console.error(
+            "SALES PDF GENERATION ERROR:",
+            error
+        );
+
+        alert(
+            "Unable to generate the sales PDF. Please try again."
+        );
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "↓ Download PDF Report";
+    }
+}
+
+
+
+/* ======================================================
+   LOGOUT
+====================================================== */
+
+function logout() {
+    const confirmed = confirm(
+        "Are you sure you want to log out of the Owner Portal?"
+    );
+
+    if (!confirmed) return;
+
+    clearSession();
+
+    window.location.replace("index.html");
+}
+
+
+/* ======================================================
+   EVENT LISTENERS
+====================================================== */
+
+$("refreshButton").addEventListener(
+    "click",
+    loadFinance
+);
+
+$("refreshTopButton").addEventListener(
+    "click",
+    loadFinance
+);
+
+$("logoutButton").addEventListener(
+    "click",
+    logout
+);
+
+$("downloadPdfButton").addEventListener(
+    "click",
+    downloadPdfReport
+);
+
+$("dateFilter").addEventListener(
+    "change",
+    applyFilters
+);
+
+$("paymentFilter").addEventListener(
+    "change",
+    applyFilters
+);
+
+$("searchInput").addEventListener(
+    "input",
+    applyFilters
+);
+
+$("chartRange").addEventListener(
+    "change",
+    renderChart
+);
+
+
+/* ======================================================
+   STARTUP
+====================================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+    loadSession();
+
+    if (!session?.token) {
+        window.location.replace("index.html");
+        return;
+    }
+
+    loadFinance();
+});
+</script>
+
+</body>
+</html>

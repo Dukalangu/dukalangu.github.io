@@ -1,0 +1,1767 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>Cashier Management | SmartPOS Owner Portal</title>
+
+<style>
+:root {
+    --navy: #101827;
+    --primary: #635bff;
+    --primary-light: #eeedff;
+    --green: #16a36a;
+    --green-light: #e8f8f0;
+    --red: #e34d5b;
+    --red-light: #fff0f1;
+    --orange: #d78a22;
+    --orange-light: #fff5e7;
+    --bg: #f3f5fa;
+    --text: #172033;
+    --muted: #8992a5;
+    --border: #e8ebf2;
+    --shadow: 0 8px 28px rgba(20,31,56,.055);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+button, input {
+    font: inherit;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ======================================================
+   SIDEBAR
+====================================================== */
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 100;
+    width: 235px;
+    display: flex;
+    flex-direction: column;
+    padding: 23px 15px;
+    color: white;
+    background: var(--navy);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 2px 8px 24px;
+    border-bottom: 1px solid rgba(255,255,255,.09);
+}
+
+.brand-mark {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    border-radius: 13px;
+    color: white;
+    background: linear-gradient(135deg, var(--primary), #8e5bea);
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.brand strong {
+    display: block;
+    font-size: 15px;
+}
+
+.brand small {
+    display: block;
+    margin-top: 3px;
+    color: #9da8bd;
+    font-size: 10px;
+}
+
+.nav-label {
+    margin: 24px 10px 10px;
+    color: #77849a;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+.nav-list {
+    display: grid;
+    gap: 6px;
+}
+
+.nav-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px;
+    border-radius: 11px;
+    color: #aeb8c9;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .18s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: white;
+    background: rgba(255,255,255,.1);
+}
+
+.nav-link.active {
+    box-shadow: inset 3px 0 0 #8177ff;
+}
+
+.nav-icon {
+    width: 21px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 13px;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 13px;
+    background: rgba(255,255,255,.045);
+}
+
+.connection {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #e1e7f1;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.connection-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #29cf8c;
+    box-shadow: 0 0 0 4px rgba(41,207,140,.12);
+}
+
+.sidebar-bottom p {
+    margin-top: 7px;
+    color: #8e9bb0;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* ======================================================
+   MAIN AND TOPBAR
+====================================================== */
+
+.main {
+    min-height: 100vh;
+    margin-left: 235px;
+}
+
+.topbar {
+    min-height: 69px;
+    position: sticky;
+    top: 0;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 11px 29px;
+    background: rgba(255,255,255,.94);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+}
+
+.topbar-title strong {
+    display: block;
+    font-size: 14px;
+}
+
+.topbar-title span {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.top-button {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: white;
+    color: #536078;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.top-button:hover {
+    background: #f7f8fc;
+}
+
+.top-button.logout {
+    color: #d34554;
+}
+
+.top-button:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+.content {
+    width: min(100%, 1450px);
+    margin: auto;
+    padding: 26px 29px 45px;
+}
+
+/* ======================================================
+   PAGE INTRO
+====================================================== */
+
+.page-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 25px 27px;
+    border-radius: 18px;
+    color: white;
+    background:
+        radial-gradient(circle at 90% 20%, rgba(255,255,255,.17), transparent 26%),
+        linear-gradient(115deg, #33318d, #5852e9 58%, #7555df);
+    box-shadow: 0 13px 30px rgba(75,70,190,.15);
+}
+
+.intro-tag {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.13);
+    color: #e9e7ff;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .7px;
+}
+
+.page-intro h1 {
+    font-size: clamp(22px, 3vw, 29px);
+    letter-spacing: -.7px;
+}
+
+.page-intro p {
+    margin-top: 7px;
+    color: #dedcff;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.intro-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.intro-button {
+    min-height: 41px;
+    padding: 0 14px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 10px;
+    color: white;
+    background: rgba(255,255,255,.12);
+    font-size: 10px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.intro-button.light {
+    color: #4641b7;
+    border-color: white;
+    background: white;
+}
+
+/* ======================================================
+   SUMMARY
+====================================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 12px;
+    margin-top: 17px;
+}
+
+.stat-card {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+.stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.stat-icon {
+    width: 31px;
+    height: 31px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    border-radius: 9px;
+    color: var(--primary);
+    background: var(--primary-light);
+    font-size: 15px;
+}
+
+.stat-icon.green {
+    color: var(--green);
+    background: var(--green-light);
+}
+
+.stat-icon.red {
+    color: var(--red);
+    background: var(--red-light);
+}
+
+.stat-value {
+    margin-top: 12px;
+    font-size: clamp(19px, 2.2vw, 24px);
+    font-weight: 900;
+    letter-spacing: -.5px;
+    overflow-wrap: anywhere;
+}
+
+.stat-note {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+/* ======================================================
+   STAFF PANEL
+====================================================== */
+
+.staff-panel {
+    margin-top: 17px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+.panel-header {
+    min-height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.panel-header h2 {
+    font-size: 13px;
+}
+
+.panel-header p {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.staff-count {
+    padding: 6px 10px;
+    border-radius: 20px;
+    color: var(--primary);
+    background: var(--primary-light);
+    font-size: 9px;
+    font-weight: 900;
+}
+
+/* ======================================================
+   SEARCH
+====================================================== */
+
+.filters {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 17px;
+    border-bottom: 1px solid var(--border);
+}
+
+.search-box {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.search-box span {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 15px;
+    pointer-events: none;
+}
+
+.search-box input {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px 0 36px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    background: #fafbfe;
+    color: var(--text);
+    font-size: 11px;
+}
+
+.search-box input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(99,91,255,.08);
+}
+
+/* ======================================================
+   TABLE
+====================================================== */
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 14px 15px;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid #f0f2f6;
+    font-size: 10px;
+}
+
+th {
+    color: var(--muted);
+    background: #fafbfe;
+    font-size: 9px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+}
+
+td {
+    color: #536078;
+}
+
+td strong {
+    color: var(--text);
+}
+
+tr:last-child td {
+    border-bottom: 0;
+}
+
+.staff-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    border-radius: 11px;
+    color: var(--primary);
+    background: var(--primary-light);
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.staff-name-text strong {
+    display: block;
+    font-size: 10px;
+}
+
+.staff-name-text small {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 8px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 900;
+}
+
+.status-badge.active {
+    color: #087e50;
+    background: var(--green-light);
+}
+
+.status-badge.blocked {
+    color: #c33345;
+    background: var(--red-light);
+}
+
+.status-badge.unknown {
+    color: #8b650e;
+    background: var(--orange-light);
+}
+
+/* ACTION BUTTONS */
+
+.staff-action {
+    min-height: 32px;
+    min-width: 78px;
+    padding: 0 10px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 9px;
+    font-weight: 900;
+}
+
+.staff-action.block {
+    color: #c33345;
+    background: var(--red-light);
+    border-color: #ffd9dd;
+}
+
+.staff-action.unblock {
+    color: #087e50;
+    background: var(--green-light);
+    border-color: #c6f0dc;
+}
+
+.staff-action:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.empty-state {
+    padding: 45px 18px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.empty-icon {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 12px;
+    border-radius: 14px;
+    color: var(--primary);
+    background: var(--primary-light);
+    font-size: 21px;
+}
+
+.empty-state strong {
+    display: block;
+    color: var(--text);
+    font-size: 12px;
+}
+
+.empty-state p {
+    margin-top: 6px;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* INFO NOTE */
+
+.info-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 14px;
+    padding: 13px 15px;
+    border: 1px solid #dfe8ff;
+    border-radius: 12px;
+    color: #64718a;
+    background: #f7f9ff;
+    font-size: 10px;
+    line-height: 1.55;
+}
+
+.info-note strong {
+    color: #3f4c70;
+}
+
+.page-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 22px 0 5px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+/* ======================================================
+   LOADING
+====================================================== */
+
+#loading {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(10,17,30,.52);
+    backdrop-filter: blur(5px);
+}
+
+.loading-card {
+    width: min(100%, 290px);
+    padding: 25px;
+    border-radius: 17px;
+    background: white;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,.2);
+}
+
+.spinner {
+    width: 36px;
+    height: 36px;
+    margin: 0 auto 13px;
+    border: 4px solid #e8e9f5;
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin .75s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-card strong {
+    font-size: 12px;
+}
+
+.loading-card p {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* ======================================================
+   MOBILE NAVIGATION
+====================================================== */
+
+.mobile-nav {
+    display: none;
+}
+
+/* ======================================================
+   RESPONSIVE
+====================================================== */
+
+@media (max-width: 1050px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+    }
+}
+
+@media (max-width: 850px) {
+    .sidebar {
+        display: none;
+    }
+
+    .main {
+        margin-left: 0;
+    }
+
+    .topbar {
+        padding: 10px 16px;
+    }
+
+    .content {
+        padding: 18px 17px 95px;
+    }
+
+    .mobile-nav {
+        position: fixed;
+        z-index: 200;
+        inset: auto 0 0;
+        min-height: calc(65px + env(safe-area-inset-bottom));
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        padding: 7px 5px calc(7px + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--border);
+        background: rgba(255,255,255,.97);
+        backdrop-filter: blur(15px);
+    }
+
+    .mobile-nav a {
+        width: 20%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        color: var(--muted);
+        font-size: 8px;
+        font-weight: 800;
+    }
+
+    .mobile-nav a.active {
+        color: var(--primary);
+    }
+
+    .mobile-nav span:first-child {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 560px) {
+    .topbar-title span {
+        display: none;
+    }
+
+    .top-button {
+        width: 38px;
+        min-width: 38px;
+        padding: 0;
+        font-size: 0;
+    }
+
+    .page-intro {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 21px;
+    }
+
+    .intro-actions {
+        width: 100%;
+    }
+
+    .intro-button {
+        flex: 1;
+    }
+
+    .stats-grid {
+        gap: 9px;
+    }
+
+    .stat-card {
+        padding: 13px;
+    }
+
+    .stat-label {
+        font-size: 9px;
+    }
+
+    .stat-value {
+        font-size: 18px;
+    }
+
+    .filters {
+        padding: 12px;
+    }
+
+    .search-box {
+        flex-basis: 100%;
+    }
+
+    .panel-header {
+        padding: 14px;
+    }
+
+    .page-footer {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ======================================================
+     SIDEBAR
+====================================================== -->
+
+<aside class="sidebar">
+    <div class="brand">
+        <div class="brand-mark">S</div>
+        <div>
+            <strong>SmartPOS</strong>
+            <small>OWNER MANAGEMENT</small>
+        </div>
+    </div>
+
+    <div class="nav-label">Workspace</div>
+
+    <nav class="nav-list">
+        <a class="nav-link" href="index.html">
+            <span class="nav-icon">⌂</span>
+            Dashboard
+        </a>
+
+        <a class="nav-link" href="Myproducts.html">
+            <span class="nav-icon">▦</span>
+            My Products
+        </a>
+
+        <a class="nav-link" href="Myfinance.html">
+            <span class="nav-icon">↗</span>
+            Sales & Finance
+        </a>
+
+        <a class="nav-link active" href="registercashier.html">
+            <span class="nav-icon">♙</span>
+            Cashier Management
+        </a>
+
+        <a class="nav-link" href="monthlysubscription.html">
+            <span class="nav-icon">◷</span>
+            Subscription
+        </a>
+
+        <a class="nav-link" href="smartpos-ai.html">
+            <span class="nav-icon">✦</span>
+            SmartPOS AI
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="connection">
+            <span class="connection-dot"></span>
+            Owner Portal
+        </div>
+        <p>Manage access to your business.</p>
+    </div>
+</aside>
+
+
+<!-- ======================================================
+     MAIN
+====================================================== -->
+
+<main class="main">
+
+    <header class="topbar">
+        <div class="topbar-title">
+            <strong>Cashier Management</strong>
+            <span id="businessName">Manage your SmartPOS staff</span>
+        </div>
+
+        <div class="top-actions">
+            <button id="refreshButton" class="top-button" type="button">
+                ↻ Refresh
+            </button>
+
+            <button id="logoutButton" class="top-button logout" type="button">
+                ⇥ Logout
+            </button>
+        </div>
+    </header>
+
+
+    <div class="content">
+
+        <!-- PAGE INTRO -->
+
+        <section class="page-intro">
+            <div>
+                <div class="intro-tag">STAFF ACCESS CONTROL</div>
+                <h1>Cashier Management</h1>
+                <p>View your registered staff and manage who can access your SmartPOS business.</p>
+            </div>
+
+            <div class="intro-actions">
+                <a href="index.html" class="intro-button light">
+                    ← Dashboard
+                </a>
+
+                <button id="refreshTopButton" class="intro-button" type="button">
+                    ↻ Refresh Staff
+                </button>
+            </div>
+        </section>
+
+
+        <!-- SUMMARY -->
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Total Staff</span>
+                    <span class="stat-icon">♙</span>
+                </div>
+                <div id="totalStaff" class="stat-value">—</div>
+                <div class="stat-note">Staff returned by SmartPOS</div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Active Accounts</span>
+                    <span class="stat-icon green">✓</span>
+                </div>
+                <div id="activeStaff" class="stat-value">—</div>
+                <div class="stat-note">Accounts currently active</div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Blocked Accounts</span>
+                    <span class="stat-icon red">⊘</span>
+                </div>
+                <div id="blockedStaff" class="stat-value">—</div>
+                <div class="stat-note">Accounts marked blocked</div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Other Statuses</span>
+                    <span class="stat-icon">!</span>
+                </div>
+                <div id="otherStaff" class="stat-value">—</div>
+                <div class="stat-note">Statuses needing review</div>
+            </article>
+
+        </section>
+
+
+        <!-- STAFF LIST -->
+
+        <section class="staff-panel">
+
+            <div class="panel-header">
+                <div>
+                    <h2>Registered Staff</h2>
+                    <p>Staff accounts associated with your SmartPOS business</p>
+                </div>
+
+                <span id="staffCount" class="staff-count">
+                    0 Staff
+                </span>
+            </div>
+
+
+            <div class="filters">
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input
+                        id="searchInput"
+                        type="search"
+                        placeholder="Search by name, phone or role..."
+                        autocomplete="off"
+                    >
+                </div>
+            </div>
+
+
+            <div id="resultText" style="padding:11px 18px 0;color:#8992a5;font-size:10px;">
+                Loading staff...
+            </div>
+
+
+            <div id="staffTable" class="table-wrap">
+                <div class="empty-state">
+                    <div class="empty-icon">♙</div>
+                    <strong>Loading staff accounts</strong>
+                    <p>Your registered staff will appear here.</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <div class="info-note">
+            <span>ⓘ</span>
+            <div>
+                <strong>Account access:</strong>
+                Blocking or unblocking must be confirmed by the Owner Website's Supabase service. A button click alone does not change a cashier's account. If the update action is not implemented on the server, this page will display the server error and leave the displayed status unchanged.
+            </div>
+        </div>
+
+
+        <footer class="page-footer">
+            <span>SmartPOS Owner Portal</span>
+            <span>Powered by Joskev Developers</span>
+        </footer>
+
+    </div>
+
+</main>
+
+
+<!-- ======================================================
+     MOBILE NAVIGATION
+====================================================== -->
+
+<nav class="mobile-nav">
+    <a href="index.html">
+        <span>⌂</span>
+        Home
+    </a>
+
+    <a href="Myproducts.html">
+        <span>▦</span>
+        Products
+    </a>
+
+    <a href="Myfinance.html">
+        <span>↗</span>
+        Sales
+    </a>
+
+    <a class="active" href="registercashier.html">
+        <span>♙</span>
+        Cashiers
+    </a>
+
+    <a href="smartpos-ai.html">
+        <span>✦</span>
+        AI
+    </a>
+</nav>
+
+
+<!-- ======================================================
+     LOADING
+====================================================== -->
+
+<div id="loading" class="hidden">
+    <div class="loading-card">
+        <div class="spinner"></div>
+        <strong>Please wait</strong>
+        <p id="loadingText">Loading staff accounts...</p>
+    </div>
+</div>
+
+
+<script>
+"use strict";
+
+/* ======================================================
+   OWNER WEBSITE CONFIGURATION
+====================================================== */
+
+const OWNER_FUNCTION_URL =
+    "https://gosgcgajdecgtceniveh.supabase.co/functions/v1/smartpos-owner-portal";
+
+const SESSION_KEY = "smartpos_owner_session";
+
+let session = null;
+let allStaff = [];
+let visibleStaff = [];
+let requestInProgress = false;
+let updatingStaffIds = new Set();
+
+
+/* ======================================================
+   HELPERS
+====================================================== */
+
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value) {
+    if (value === null || value === undefined) return "";
+
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+function integer(value) {
+    return Number(value || 0).toLocaleString("en-KE", {
+        maximumFractionDigits: 0
+    });
+}
+
+
+/* ======================================================
+   SESSION
+====================================================== */
+
+function loadSession() {
+    try {
+        const raw = localStorage.getItem(SESSION_KEY);
+
+        if (!raw) {
+            session = null;
+            return;
+        }
+
+        const parsed = JSON.parse(raw);
+
+        if (typeof parsed === "string") {
+            session = { token: parsed };
+        } else if (
+            parsed &&
+            typeof parsed.token === "string" &&
+            parsed.token.trim()
+        ) {
+            session = parsed;
+        } else {
+            session = null;
+            localStorage.removeItem(SESSION_KEY);
+        }
+    } catch {
+        session = null;
+        localStorage.removeItem(SESSION_KEY);
+    }
+}
+
+function clearSession() {
+    session = null;
+    localStorage.removeItem(SESSION_KEY);
+}
+
+
+/* ======================================================
+   LOADING
+====================================================== */
+
+function showLoading(message) {
+    $("loadingText").textContent = message || "Loading...";
+    $("loading").classList.remove("hidden");
+}
+
+function hideLoading() {
+    $("loading").classList.add("hidden");
+}
+
+
+/* ======================================================
+   OWNER WEBSITE API
+====================================================== */
+
+async function api(action, payload = {}) {
+    const response = await fetch(OWNER_FUNCTION_URL, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            action,
+            ...payload
+        }),
+        cache: "no-store"
+    });
+
+    const raw = await response.text();
+
+    let data;
+
+    try {
+        data = raw ? JSON.parse(raw) : {};
+    } catch {
+        const error = new Error(
+            "The server returned an invalid response (" +
+            response.status + ")."
+        );
+
+        error.status = response.status;
+        throw error;
+    }
+
+    if (!response.ok || data?.success === false) {
+        const error = new Error(
+            data?.error ||
+            data?.message ||
+            `Request failed (${response.status}).`
+        );
+
+        error.status = response.status;
+        throw error;
+    }
+
+    return data;
+}
+
+
+/* ======================================================
+   STAFF IDENTIFIERS AND STATUS
+====================================================== */
+
+function getStaffId(member) {
+    return (
+        member.id ??
+        member.cashierId ??
+        member.userId ??
+        member.staffId ??
+        null
+    );
+}
+
+function getStatus(member) {
+    return String(member.status || "")
+        .trim()
+        .toUpperCase();
+}
+
+function getStatusType(member) {
+    const status = getStatus(member);
+
+    if (["ACTIVE", "ENABLED"].includes(status)) {
+        return "active";
+    }
+
+    if (["BLOCKED", "SUSPENDED", "DISABLED"].includes(status)) {
+        return "blocked";
+    }
+
+    return "unknown";
+}
+
+function getStatusLabel(member) {
+    const status = getStatus(member);
+
+    if (!status) return "Unknown";
+
+    return status.replace(/_/g, " ");
+}
+
+
+/* ======================================================
+   LOAD STAFF
+====================================================== */
+
+async function loadStaff() {
+    if (requestInProgress) return;
+
+    if (!session?.token) {
+        window.location.replace("index.html");
+        return;
+    }
+
+    requestInProgress = true;
+
+    $("refreshButton").disabled = true;
+    $("refreshTopButton").disabled = true;
+
+    showLoading("Loading your staff accounts...");
+
+    try {
+        /*
+            Staff are retrieved from the existing
+            dashboard action in the Owner Website.
+        */
+
+        const data = await api("dashboard", {
+            session: session.token
+        });
+
+        const business = data?.business || {};
+
+        $("businessName").textContent =
+            business.name || "Manage your SmartPOS staff";
+
+        allStaff = Array.isArray(data?.staff)
+            ? data.staff
+            : [];
+
+        renderStatistics();
+        applySearch();
+
+    } catch (error) {
+        console.error("OWNER STAFF ERROR:", error);
+
+        if (error.status === 401) {
+            clearSession();
+
+            alert(
+                "Your Owner Portal session has expired. Please sign in again."
+            );
+
+            window.location.replace("index.html");
+        } else {
+            $("staffTable").innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-icon">!</div>
+                    <strong>Unable to load staff accounts</strong>
+                    <p>${escapeHTML(error.message || "Please try refreshing the page.")}</p>
+                </div>
+            `;
+
+            $("resultText").textContent =
+                "Could not retrieve staff records.";
+
+            alert(
+                error.message ||
+                "Unable to load staff accounts."
+            );
+        }
+
+    } finally {
+        requestInProgress = false;
+
+        $("refreshButton").disabled = false;
+        $("refreshTopButton").disabled = false;
+
+        hideLoading();
+    }
+}
+
+
+/* ======================================================
+   STATISTICS
+====================================================== */
+
+function renderStatistics() {
+    const active = allStaff.filter(
+        member => getStatusType(member) === "active"
+    ).length;
+
+    const blocked = allStaff.filter(
+        member => getStatusType(member) === "blocked"
+    ).length;
+
+    const unknown = allStaff.length - active - blocked;
+
+    $("totalStaff").textContent =
+        integer(allStaff.length);
+
+    $("activeStaff").textContent =
+        integer(active);
+
+    $("blockedStaff").textContent =
+        integer(blocked);
+
+    $("otherStaff").textContent =
+        integer(unknown);
+
+    $("staffCount").textContent =
+        `${integer(allStaff.length)} Staff`;
+}
+
+
+/* ======================================================
+   SEARCH
+====================================================== */
+
+function applySearch() {
+    const search = $("searchInput")
+        .value
+        .trim()
+        .toLowerCase();
+
+    visibleStaff = allStaff.filter(member => {
+        const name = String(member.name || "").toLowerCase();
+        const phone = String(member.phone || "").toLowerCase();
+        const role = String(member.role || "").toLowerCase();
+        const email = String(member.email || "").toLowerCase();
+
+        return (
+            !search ||
+            name.includes(search) ||
+            phone.includes(search) ||
+            role.includes(search) ||
+            email.includes(search)
+        );
+    });
+
+    renderStaffTable();
+}
+
+
+/* ======================================================
+   STAFF TABLE
+====================================================== */
+
+function renderStaffTable() {
+    const container = $("staffTable");
+
+    $("resultText").textContent =
+        `Showing ${integer(visibleStaff.length)} of ${integer(allStaff.length)} staff member(s)`;
+
+    if (!visibleStaff.length) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-icon">♙</div>
+                <strong>No staff accounts found</strong>
+                <p>Try another search term or check your registered staff in SmartPOS.</p>
+            </div>
+        `;
+
+        return;
+    }
+
+    container.innerHTML = `
+        <table>
+            <thead>
+                <tr>
+                    <th>Staff Member</th>
+                    <th>Phone Number</th>
+                    <th>Role</th>
+                    <th>Account Status</th>
+                    <th>Access Control</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                ${visibleStaff.map((member, index) => {
+                    const statusType = getStatusType(member);
+                    const statusLabel = getStatusLabel(member);
+                    const id = getStaffId(member);
+
+                    const isUpdating =
+                        id !== null &&
+                        updatingStaffIds.has(String(id));
+
+                    let actionButton = `
+                        <button class="staff-action" disabled>
+                            Unavailable
+                        </button>
+                    `;
+
+                    if (id !== null && statusType === "active") {
+                        actionButton = `
+                            <button
+                                class="staff-action block"
+                                data-staff-index="${index}"
+                                data-action="block"
+                                ${isUpdating ? "disabled" : ""}
+                            >
+                                ${isUpdating ? "Updating..." : "Block Access"}
+                            </button>
+                        `;
+                    } else if (
+                        id !== null &&
+                        statusType === "blocked"
+                    ) {
+                        actionButton = `
+                            <button
+                                class="staff-action unblock"
+                                data-staff-index="${index}"
+                                data-action="unblock"
+                                ${isUpdating ? "disabled" : ""}
+                            >
+                                ${isUpdating ? "Updating..." : "Unblock"}
+                            </button>
+                        `;
+                    }
+
+                    const name =
+                        member.name ||
+                        member.fullName ||
+                        "Unnamed Staff Member";
+
+                    const initial =
+                        String(name).trim().charAt(0).toUpperCase() || "?";
+
+                    return `
+                        <tr>
+                            <td>
+                                <div class="staff-name">
+                                    <div class="avatar">
+                                        ${escapeHTML(initial)}
+                                    </div>
+
+                                    <div class="staff-name-text">
+                                        <strong>
+                                            ${escapeHTML(name)}
+                                        </strong>
+
+                                        <small>
+                                            ${escapeHTML(member.email || "Registered staff")}
+                                        </small>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td>
+                                ${escapeHTML(member.phone || "—")}
+                            </td>
+
+                            <td>
+                                ${escapeHTML(member.role || "Staff")}
+                            </td>
+
+                            <td>
+                                <span class="status-badge ${statusType}">
+                                    ${escapeHTML(statusLabel)}
+                                </span>
+                            </td>
+
+                            <td>
+                                ${actionButton}
+                            </td>
+                        </tr>
+                    `;
+                }).join("")}
+            </tbody>
+        </table>
+    `;
+}
+
+
+/* ======================================================
+   BLOCK / UNBLOCK STAFF
+
+   EXPECTED OWNER EDGE FUNCTION ACTION:
+
+   action: "update_cashier_status"
+
+   payload:
+   {
+       session: "...",
+       cashierId: "...",
+       status: "BLOCKED" or "ACTIVE"
+   }
+
+   This is a proposed backend contract. The
+   existing dashboard code supplied by the user
+   does not confirm that the update action exists.
+====================================================== */
+
+async function changeStaffStatus(index, action) {
+    const member = visibleStaff[index];
+
+    if (!member) return;
+
+    const staffId = getStaffId(member);
+
+    if (staffId === null || staffId === undefined) {
+        alert(
+            "This staff record does not include an ID. The account cannot safely be updated."
+        );
+        return;
+    }
+
+    const desiredStatus =
+        action === "block"
+            ? "BLOCKED"
+            : "ACTIVE";
+
+    const staffName =
+        member.name ||
+        member.fullName ||
+        member.phone ||
+        "this staff member";
+
+    const confirmMessage =
+        action === "block"
+            ? `Block ${staffName} from accessing the business?`
+            : `Restore access for ${staffName}?`;
+
+    if (!confirm(confirmMessage)) return;
+
+    const idKey = String(staffId);
+
+    if (updatingStaffIds.has(idKey)) return;
+
+    updatingStaffIds.add(idKey);
+    renderStaffTable();
+
+    showLoading(
+        action === "block"
+            ? "Sending block request..."
+            : "Restoring cashier access..."
+    );
+
+    try {
+        /*
+            This action must be implemented by the
+            Owner Website Edge Function. No local-only
+            status change is presented as a successful
+            account update.
+        */
+
+        await api("update_cashier_status", {
+            session: session.token,
+            cashierId: staffId,
+            status: desiredStatus
+        });
+
+        alert(
+            action === "block"
+                ? `${staffName} has been blocked.`
+                : `${staffName}'s access has been restored.`
+        );
+
+        /*
+            Reload from server so displayed account
+            status reflects the backend's actual state.
+        */
+
+        await loadStaff();
+
+    } catch (error) {
+        console.error("CASHIER STATUS UPDATE ERROR:", error);
+
+        alert(
+            "The cashier status was not changed.\n\n" +
+            (error.message || "The server rejected the request.") +
+            "\n\nYour Supabase Owner Portal function must support the update_cashier_status action."
+        );
+
+        updatingStaffIds.delete(idKey);
+        renderStaffTable();
+
+    } finally {
+        hideLoading();
+    }
+}
+
+
+/* ======================================================
+   TABLE EVENT DELEGATION
+====================================================== */
+
+$("staffTable").addEventListener("click", event => {
+    const button = event.target.closest(
+        "button[data-staff-index]"
+    );
+
+    if (!button) return;
+
+    const index = Number(button.dataset.staffIndex);
+    const action = button.dataset.action;
+
+    if (!Number.isInteger(index)) return;
+
+    if (!["block", "unblock"].includes(action)) return;
+
+    changeStaffStatus(index, action);
+});
+
+
+/* ======================================================
+   LOGOUT
+====================================================== */
+
+function logout() {
+    const confirmed = confirm(
+        "Are you sure you want to log out of the Owner Portal?"
+    );
+
+    if (!confirmed) return;
+
+    clearSession();
+
+    window.location.replace("index.html");
+}
+
+
+/* ======================================================
+   EVENT LISTENERS
+====================================================== */
+
+$("refreshButton").addEventListener(
+    "click",
+    loadStaff
+);
+
+$("refreshTopButton").addEventListener(
+    "click",
+    loadStaff
+);
+
+$("logoutButton").addEventListener(
+    "click",
+    logout
+);
+
+$("searchInput").addEventListener(
+    "input",
+    applySearch
+);
+
+
+/* ======================================================
+   STARTUP
+====================================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+    loadSession();
+
+    if (!session?.token) {
+        window.location.replace("index.html");
+        return;
+    }
+
+    loadStaff();
+});
+</script>
+
+</body>
+</html>

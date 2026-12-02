@@ -1,70 +1,30 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-
-<meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
->
-
-<meta name="theme-color" content="#4f46e5">
-
-<title>SmartPOS Owner Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>SmartPOS | Owner Portal</title>
 
 <style>
-
-/* =========================================================
-   SMARTPOS OWNER PORTAL
-   RESPONSIVE / LAPTOP / TABLET / PHONE
-========================================================= */
-
 :root {
-    --primary: #4f46e5;
-    --primary-dark: #3730a3;
-    --primary-light: #eef2ff;
-
-    --purple: #7c3aed;
-    --purple-light: #f5f3ff;
-
-    --blue: #2563eb;
-    --blue-light: #eff6ff;
-
-    --green: #15803d;
-    --green-light: #ecfdf3;
-
-    --orange: #b45309;
-    --orange-light: #fffbeb;
-
-    --red: #dc2626;
-    --red-light: #fef2f2;
-
-    --bg: #f5f7fb;
-    --card: #ffffff;
-
-    --text: #111827;
-    --text-soft: #374151;
-    --muted: #6b7280;
-
-    --border: #e5e7eb;
-
-    --shadow-sm:
-        0 4px 14px rgba(15, 23, 42, .05);
-
-    --shadow:
-        0 12px 35px rgba(15, 23, 42, .08);
-
-    --shadow-lg:
-        0 25px 65px rgba(15, 23, 42, .15);
-
-    --radius: 18px;
-
-    --sidebar-width: 250px;
+    --navy: #101827;
+    --navy2: #172338;
+    --primary: #635bff;
+    --primary-light: #eeedff;
+    --cyan: #06b6d4;
+    --green: #16a36a;
+    --red: #e34d5b;
+    --orange: #d78a22;
+    --bg: #f3f5fa;
+    --white: #ffffff;
+    --text: #172033;
+    --muted: #8992a5;
+    --border: #e8ebf2;
+    --radius: 17px;
+    --shadow: 0 8px 28px rgba(20, 31, 56, .055);
 }
-
-/* =========================================================
-   RESET
-========================================================= */
 
 * {
     box-sizing: border-box;
@@ -72,127 +32,87 @@
     padding: 0;
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
 body {
     min-height: 100vh;
-
-    font-family:
-        Inter,
-        ui-sans-serif,
-        system-ui,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
-
     background: var(--bg);
     color: var(--text);
-
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
 }
 
-button,
-input,
-textarea {
+button, input {
     font: inherit;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
 }
 
 button {
     cursor: pointer;
 }
 
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
-    outline: 3px solid rgba(79, 70, 229, .22);
-    outline-offset: 2px;
-}
-
 .hidden {
     display: none !important;
 }
 
-/* =========================================================
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ======================================================
    LOGIN
-========================================================= */
+====================================================== */
 
 #loginPage {
     min-height: 100vh;
-
+    min-height: 100dvh;
     display: flex;
     align-items: center;
     justify-content: center;
-
+    padding: 22px;
     position: relative;
     overflow: hidden;
-
-    padding:
-        24px
-        max(24px, env(safe-area-inset-right))
-        24px
-        max(24px, env(safe-area-inset-left));
-
     background:
-        radial-gradient(
-            circle at 10% 10%,
-            rgba(99, 102, 241, .32),
-            transparent 30%
-        ),
-        radial-gradient(
-            circle at 90% 90%,
-            rgba(124, 58, 237, .30),
-            transparent 32%
-        ),
-        linear-gradient(
-            135deg,
-            #0f172a,
-            #1e1b4b 50%,
-            #312e81
-        );
+        radial-gradient(circle at 15% 15%, rgba(99,91,255,.25), transparent 30%),
+        radial-gradient(circle at 85% 85%, rgba(6,182,212,.16), transparent 30%),
+        linear-gradient(135deg, #0c1422, #172338 55%, #202b46);
 }
 
-.login-decoration {
+.login-orb {
     position: absolute;
     border-radius: 50%;
+    filter: blur(1px);
     pointer-events: none;
-    opacity: .18;
+    opacity: .12;
 }
 
-.login-decoration.one {
-    width: 350px;
-    height: 350px;
-    background: #818cf8;
+.login-orb.one {
+    width: 330px;
+    height: 330px;
+    border: 1px solid white;
     top: -150px;
-    left: -100px;
+    right: -90px;
 }
 
-.login-decoration.two {
-    width: 420px;
-    height: 420px;
-    background: #a78bfa;
-    right: -180px;
-    bottom: -180px;
+.login-orb.two {
+    width: 240px;
+    height: 240px;
+    background: #635bff;
+    bottom: -130px;
+    left: -80px;
 }
 
 .login-card {
     position: relative;
-    z-index: 2;
-
-    width: min(100%, 450px);
-
-    padding: clamp(25px, 5vw, 36px);
-
+    z-index: 1;
+    width: min(100%, 420px);
+    padding: 34px;
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: 25px;
     background: rgba(255,255,255,.97);
-
-    border:
-        1px solid rgba(255,255,255,.6);
-
-    border-radius: 28px;
-
-    box-shadow: var(--shadow-lg);
+    box-shadow: 0 25px 80px rgba(0,0,0,.25);
 }
 
 .login-brand {
@@ -200,45 +120,29 @@ textarea:focus-visible {
     margin-bottom: 28px;
 }
 
-.brand-logo {
-    width: 68px;
-    height: 68px;
-
-    margin: 0 auto 17px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 20px;
-
-    background:
-        linear-gradient(
-            135deg,
-            var(--primary),
-            var(--purple)
-        );
-
+.login-logo {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 16px;
+    display: grid;
+    place-items: center;
+    border-radius: 19px;
+    background: linear-gradient(135deg, var(--primary), #8d55ed);
     color: white;
-
-    box-shadow:
-        0 12px 30px rgba(79,70,229,.30);
-}
-
-.brand-logo svg {
-    width: 36px;
-    height: 36px;
+    font-size: 27px;
+    font-weight: 900;
+    box-shadow: 0 12px 25px rgba(99,91,255,.3);
 }
 
 .login-brand h1 {
-    font-size: clamp(24px, 6vw, 31px);
-    letter-spacing: -.8px;
-    margin-bottom: 7px;
+    font-size: 24px;
+    letter-spacing: -.7px;
 }
 
 .login-brand p {
+    margin-top: 7px;
     color: var(--muted);
-    font-size: 14px;
+    font-size: 13px;
 }
 
 .login-form {
@@ -246,419 +150,230 @@ textarea:focus-visible {
     gap: 17px;
 }
 
-.form-group {
-    display: grid;
-    gap: 8px;
-}
-
-.form-group label {
-    font-size: 13px;
+.field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #465066;
+    font-size: 12px;
     font-weight: 800;
-    color: var(--text-soft);
 }
 
-.input-wrap {
-    position: relative;
-}
-
-.input-wrap svg {
-    position: absolute;
-    left: 14px;
-    top: 50%;
-    transform: translateY(-50%);
-
-    width: 18px;
-    height: 18px;
-
-    color: #9ca3af;
-
-    pointer-events: none;
-}
-
-.form-group input {
+.field input {
     width: 100%;
-    height: 52px;
-
-    padding:
-        0
-        15px
-        0
-        44px;
-
-    border:
-        1px solid var(--border);
-
-    border-radius: 13px;
-
-    background: white;
-    color: var(--text);
-
+    height: 51px;
+    padding: 0 15px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
     outline: none;
-
-    transition:
-        border-color .2s,
-        box-shadow .2s;
+    background: #fbfcff;
+    color: var(--text);
+    transition: .2s;
 }
 
-.form-group input:focus {
+.field input:focus {
     border-color: var(--primary);
-
-    box-shadow:
-        0 0 0 4px rgba(79,70,229,.10);
+    box-shadow: 0 0 0 4px rgba(99,91,255,.1);
+    background: white;
 }
 
 .login-button {
-    width: 100%;
-    min-height: 53px;
-
+    height: 52px;
     border: 0;
-    border-radius: 14px;
-
-    background:
-        linear-gradient(
-            135deg,
-            var(--primary),
-            var(--purple)
-        );
-
+    border-radius: 12px;
     color: white;
-
+    background: linear-gradient(110deg, var(--primary), #8157e9);
+    font-size: 14px;
     font-weight: 800;
-
-    box-shadow:
-        0 10px 25px rgba(79,70,229,.25);
-
-    transition:
-        transform .2s,
-        opacity .2s;
-}
-
-.login-button:hover {
-    transform: translateY(-1px);
+    box-shadow: 0 9px 22px rgba(99,91,255,.2);
 }
 
 .login-button:disabled {
-    opacity: .65;
+    opacity: .6;
     cursor: not-allowed;
-    transform: none;
 }
 
 .login-error {
     display: none;
-
-    padding: 12px 14px;
-
-    border-radius: 12px;
-
-    background: var(--red-light);
-    border: 1px solid #fecaca;
-
-    color: var(--red);
-
-    font-size: 13px;
+    padding: 11px 13px;
+    border: 1px solid #ffd0d3;
+    border-radius: 10px;
+    color: #c52e40;
+    background: #fff2f3;
+    font-size: 12px;
     line-height: 1.5;
 }
 
-.login-note {
-    margin-top: 20px;
-
-    padding: 13px;
-
-    border-radius: 13px;
-
-    background: #f8fafc;
-    border: 1px solid var(--border);
-
-    color: var(--muted);
-
-    font-size: 12px;
-    line-height: 1.55;
-
+.login-footer {
+    margin-top: 21px;
     text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
 }
 
-/* =========================================================
-   DASHBOARD
-========================================================= */
+/* ======================================================
+   APPLICATION LAYOUT
+====================================================== */
 
 #dashboardPage {
     min-height: 100vh;
-    background: var(--bg);
+    min-height: 100dvh;
 }
-
-.dashboard-layout {
-    min-height: 100vh;
-}
-
-/* =========================================================
-   SIDEBAR
-========================================================= */
 
 .sidebar {
+    width: 235px;
     position: fixed;
-
-    left: 0;
-    top: 0;
-    bottom: 0;
-
-    width: var(--sidebar-width);
-
+    inset: 0 auto 0 0;
     z-index: 100;
-
     display: flex;
     flex-direction: column;
-
-    padding: 22px 15px;
-
+    padding: 23px 15px;
     color: white;
-
-    background:
-        linear-gradient(
-            180deg,
-            #111827,
-            #171b32
-        );
-
-    border-right:
-        1px solid rgba(255,255,255,.06);
+    background: var(--navy);
 }
 
-.sidebar-brand {
+.brand {
     display: flex;
     align-items: center;
     gap: 11px;
-
-    padding:
-        4px 9px
-        24px;
-
-    border-bottom:
-        1px solid rgba(255,255,255,.08);
+    padding: 2px 8px 24px;
+    border-bottom: 1px solid rgba(255,255,255,.09);
 }
 
-.sidebar-logo {
-    width: 43px;
-    height: 43px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
+.brand-mark {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
     border-radius: 13px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #6366f1,
-            #8b5cf6
-        );
+    color: white;
+    background: linear-gradient(135deg, var(--primary), #8e5bea);
+    font-weight: 900;
+    font-size: 20px;
 }
 
-.sidebar-logo svg {
-    width: 24px;
-    height: 24px;
-}
-
-.sidebar-brand strong {
+.brand strong {
     display: block;
     font-size: 15px;
 }
 
-.sidebar-brand span {
+.brand small {
     display: block;
-
-    margin-top: 2px;
-
-    color: #9ca3af;
-    font-size: 11px;
+    margin-top: 3px;
+    color: #9da8bd;
+    font-size: 10px;
 }
 
-.sidebar-nav {
+.nav-label {
+    margin: 24px 10px 10px;
+    color: #77849a;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+.nav-list {
     display: grid;
-    gap: 7px;
-
-    margin-top: 22px;
+    gap: 6px;
 }
 
-.sidebar-link {
-    width: 100%;
-
+.nav-link {
+    min-height: 44px;
     display: flex;
     align-items: center;
     gap: 12px;
-
-    padding: 12px 13px;
-
-    border: 0;
-    border-radius: 12px;
-
-    background: transparent;
-    color: #cbd5e1;
-
-    font-size: 13px;
+    padding: 0 12px;
+    border-radius: 11px;
+    color: #aeb8c9;
+    font-size: 12px;
     font-weight: 700;
-
-    text-align: left;
-
-    transition:
-        background .2s,
-        color .2s;
+    transition: .18s;
 }
 
-.sidebar-link:hover,
-.sidebar-link.active {
-    background: rgba(255,255,255,.09);
+.nav-link:hover,
+.nav-link.active {
     color: white;
+    background: rgba(255,255,255,.1);
 }
 
-.sidebar-link svg {
-    width: 18px;
-    height: 18px;
-    flex: 0 0 auto;
+.nav-link.active {
+    box-shadow: inset 3px 0 0 #8177ff;
+}
+
+.nav-icon {
+    width: 21px;
+    text-align: center;
+    font-size: 17px;
 }
 
 .sidebar-bottom {
     margin-top: auto;
+    padding: 13px;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 13px;
+    background: rgba(255,255,255,.045);
 }
 
-.sidebar-status {
-    padding: 14px;
-
-    border-radius: 14px;
-
-    background: rgba(255,255,255,.055);
-
-    border:
-        1px solid rgba(255,255,255,.07);
-}
-
-.sidebar-status-title {
+.connection {
     display: flex;
     align-items: center;
-    gap: 7px;
-
-    font-size: 12px;
+    gap: 8px;
+    color: #e1e7f1;
+    font-size: 11px;
     font-weight: 800;
 }
 
-.status-dot {
+.connection-dot {
     width: 8px;
     height: 8px;
-
     border-radius: 50%;
-
-    background: #22c55e;
-
-    box-shadow:
-        0 0 0 4px rgba(34,197,94,.10);
+    background: #29cf8c;
+    box-shadow: 0 0 0 4px rgba(41,207,140,.12);
 }
 
-.sidebar-status p {
+.sidebar-bottom p {
     margin-top: 7px;
-
-    color: #9ca3af;
-
-    font-size: 11px;
+    color: #8e9bb0;
+    font-size: 10px;
     line-height: 1.5;
 }
 
-/* =========================================================
-   MAIN
-========================================================= */
-
-.main-content {
-    margin-left: var(--sidebar-width);
-
-    min-width: 0;
-
-    padding-bottom:
-        calc(30px + env(safe-area-inset-bottom));
+.main {
+    min-height: 100vh;
+    margin-left: 235px;
 }
 
-/* =========================================================
-   TOPBAR
-========================================================= */
-
 .topbar {
+    min-height: 69px;
     position: sticky;
     top: 0;
-
-    z-index: 90;
-
-    min-height: 70px;
-
+    z-index: 80;
     display: flex;
     align-items: center;
     justify-content: space-between;
-
-    gap: 15px;
-
-    padding:
-        12px
-        max(25px, env(safe-area-inset-right))
-        12px
-        max(25px, env(safe-area-inset-left));
-
-    background:
-        rgba(255,255,255,.92);
-
-    border-bottom:
-        1px solid var(--border);
-
-    backdrop-filter: blur(16px);
+    gap: 14px;
+    padding: 11px 29px;
+    background: rgba(255,255,255,.94);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(14px);
 }
 
-.mobile-brand {
-    display: none;
-}
-
-.owner-area {
-    min-width: 0;
-
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.owner-avatar {
-    width: 40px;
-    height: 40px;
-
-    flex: 0 0 auto;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 12px;
-
-    background: var(--primary-light);
-
-    color: var(--primary);
-}
-
-.owner-info {
+.topbar-title {
     min-width: 0;
 }
 
-.owner-info strong {
+.topbar-title strong {
     display: block;
-
-    font-size: 13px;
-
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-size: 14px;
 }
 
-.owner-info span {
+.topbar-title span {
     display: block;
-
-    margin-top: 2px;
-
+    margin-top: 3px;
     color: var(--muted);
-
-    font-size: 11px;
+    font-size: 10px;
 }
 
 .top-actions {
@@ -667,2398 +382,1158 @@ textarea:focus-visible {
     gap: 8px;
 }
 
-.icon-button,
-.action-button {
-    min-height: 40px;
-
+.top-button {
+    min-height: 38px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-
-    padding:
-        0
-        13px;
-
-    border-radius: 11px;
-
+    gap: 7px;
+    padding: 0 12px;
     border: 1px solid var(--border);
-
+    border-radius: 10px;
     background: white;
-
-    color: var(--text-soft);
-
-    font-size: 12px;
+    color: #536078;
+    font-size: 11px;
     font-weight: 800;
-
-    transition:
-        background .2s,
-        border-color .2s,
-        transform .2s;
 }
 
-.icon-button {
-    width: 40px;
-    padding: 0;
+.top-button:hover {
+    background: #f7f8fc;
 }
 
-.icon-button:hover,
-.action-button:hover {
-    background: #f8fafc;
-    border-color: #d1d5db;
+.top-button.logout {
+    color: #d34554;
 }
 
-.action-button.primary {
-    background: var(--primary);
-    color: white;
-    border-color: var(--primary);
+.top-button:disabled {
+    opacity: .55;
+    cursor: wait;
 }
 
-.action-button.primary:hover {
-    background: var(--primary-dark);
+.content {
+    width: min(100%, 1450px);
+    margin: auto;
+    padding: 25px 29px 40px;
 }
 
-.action-button.danger {
-    color: var(--red);
-}
+/* ======================================================
+   WELCOME PANEL
+====================================================== */
 
-/* =========================================================
-   CONTENT CONTAINER
-========================================================= */
-
-.container {
-    width: min(100%, 1440px);
-
-    margin: 0 auto;
-
-    padding:
-        clamp(18px, 3vw, 34px);
-}
-
-/* =========================================================
-   HERO
-========================================================= */
-
-.hero {
+.welcome {
+    min-height: 155px;
+    position: relative;
+    overflow: hidden;
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
-
-    gap: 22px;
-
-    margin-bottom: 24px;
-
-    padding:
-        clamp(22px, 4vw, 34px);
-
-    border-radius: 22px;
-
+    gap: 20px;
+    padding: 27px 30px;
+    border-radius: 19px;
     color: white;
-
     background:
-        radial-gradient(
-            circle at 90% 20%,
-            rgba(255,255,255,.16),
-            transparent 25%
-        ),
-        linear-gradient(
-            135deg,
-            #3730a3,
-            #4f46e5 55%,
-            #6d28d9
-        );
-
-    box-shadow:
-        0 18px 45px rgba(79,70,229,.20);
+        radial-gradient(circle at 85% 20%, rgba(255,255,255,.16), transparent 25%),
+        linear-gradient(115deg, #33318d, #5852e9 58%, #7555df);
+    box-shadow: 0 13px 30px rgba(75,70,190,.16);
 }
 
-.hero-copy {
+.welcome::after {
+    content: "";
+    width: 230px;
+    height: 230px;
+    position: absolute;
+    right: 10%;
+    top: -145px;
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 50%;
+    box-shadow: 0 0 0 28px rgba(255,255,255,.035),
+                0 0 0 58px rgba(255,255,255,.025);
+    pointer-events: none;
+}
+
+.welcome-copy {
+    position: relative;
+    z-index: 1;
     min-width: 0;
 }
 
-.hero-label {
+.welcome-tag {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-
+    margin-bottom: 11px;
     padding: 6px 10px;
-
-    border-radius: 999px;
-
-    background: rgba(255,255,255,.12);
-
-    color: #e0e7ff;
-
-    font-size: 11px;
-    font-weight: 800;
-
-    margin-bottom: 12px;
-}
-
-.hero h1 {
-    font-size:
-        clamp(24px, 4vw, 36px);
-
-    letter-spacing: -.8px;
-
-    line-height: 1.1;
-
-    word-break: break-word;
-}
-
-.hero p {
-    margin-top: 9px;
-
-    color: #c7d2fe;
-
-    font-size:
-        clamp(12px, 1.5vw, 14px);
-
-    line-height: 1.6;
-}
-
-.hero-actions {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.hero-actions button {
-    min-height: 42px;
-
-    padding:
-        0 14px;
-
-    border-radius: 11px;
-
-    border: 1px solid rgba(255,255,255,.18);
-
-    background: rgba(255,255,255,.12);
-
-    color: white;
-
-    font-weight: 800;
-    font-size: 12px;
-
-    backdrop-filter: blur(10px);
-}
-
-.hero-actions button:hover {
-    background: rgba(255,255,255,.18);
-}
-
-.hero-actions .hero-refresh {
-    background: white;
-    color: var(--primary);
-}
-
-/* =========================================================
-   SUMMARY
-========================================================= */
-
-.section-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 15px;
-
-    margin:
-        28px 0
-        14px;
-}
-
-.section-heading h2 {
-    font-size: 17px;
-    letter-spacing: -.25px;
-}
-
-.section-heading p {
-    color: var(--muted);
-    font-size: 12px;
-}
-
-.summary-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(
-            auto-fit,
-            minmax(205px, 1fr)
-        );
-
-    gap: 14px;
-}
-
-.summary-card {
-    min-width: 0;
-
-    padding: 19px;
-
-    background: var(--card);
-
-    border:
-        1px solid var(--border);
-
-    border-radius: var(--radius);
-
-    box-shadow: var(--shadow-sm);
-
-    transition:
-        transform .2s,
-        box-shadow .2s;
-}
-
-.summary-card:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow);
-}
-
-.summary-card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 10px;
-}
-
-.summary-card-label {
-    color: var(--muted);
-
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.summary-icon {
-    width: 37px;
-    height: 37px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 11px;
-
-    background: var(--primary-light);
-    color: var(--primary);
-}
-
-.summary-icon svg {
-    width: 19px;
-    height: 19px;
-}
-
-.summary-card-value {
-    margin-top: 13px;
-
-    font-size:
-        clamp(19px, 2.5vw, 25px);
-
+    border-radius: 30px;
+    background: rgba(255,255,255,.13);
+    color: #e4e4ff;
+    font-size: 9px;
     font-weight: 900;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+}
 
-    letter-spacing: -.5px;
-
+.welcome h1 {
+    font-size: clamp(23px, 3vw, 31px);
+    letter-spacing: -.9px;
     overflow-wrap: anywhere;
 }
 
-.summary-card-meta {
-    margin-top: 5px;
-
-    color: var(--muted);
-
-    font-size: 11px;
+.welcome p {
+    margin-top: 8px;
+    color: #d8d8ff;
+    font-size: 12px;
+    line-height: 1.5;
 }
 
-/* =========================================================
-   TWO COLUMN
-========================================================= */
+.welcome-actions {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 8px;
+}
 
-.grid-2 {
+.welcome-button {
+    min-height: 40px;
+    padding: 0 13px;
+    border: 1px solid rgba(255,255,255,.24);
+    border-radius: 10px;
+    color: white;
+    background: rgba(255,255,255,.12);
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.welcome-button.light {
+    color: #4641b7;
+    background: white;
+    border-color: white;
+}
+
+/* ======================================================
+   SECTION HEADINGS AND STATS
+====================================================== */
+
+.section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 25px 0 13px;
+}
+
+.section-heading h2 {
+    font-size: 15px;
+    letter-spacing: -.3px;
+}
+
+.section-heading p {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.updated-label {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.stats-grid {
     display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
 
-    grid-template-columns:
-        minmax(0, 1.1fr)
-        minmax(0, .9fr);
+.stat-card {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: white;
+    box-shadow: var(--shadow);
+}
 
-    gap: 18px;
+.stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
 
-    margin-top: 18px;
+.stat-label {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.stat-icon {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 15px;
+}
+
+.stat-icon.green {
+    color: var(--green);
+    background: #e8f8f0;
+}
+
+.stat-icon.cyan {
+    color: #078ba7;
+    background: #e6f8fc;
+}
+
+.stat-icon.orange {
+    color: var(--orange);
+    background: #fff5e7;
+}
+
+.stat-value {
+    margin-top: 12px;
+    font-size: clamp(17px, 2vw, 22px);
+    font-weight: 900;
+    letter-spacing: -.6px;
+    overflow-wrap: anywhere;
+}
+
+.stat-note {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+/* ======================================================
+   DASHBOARD GRID
+====================================================== */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(260px, .8fr);
+    gap: 14px;
+    margin-top: 15px;
 }
 
 .panel {
     min-width: 0;
-
-    background: var(--card);
-
-    border:
-        1px solid var(--border);
-
-    border-radius: var(--radius);
-
-    box-shadow: var(--shadow-sm);
-
     overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: white;
+    box-shadow: var(--shadow);
 }
 
 .panel-header {
-    min-height: 62px;
-
+    min-height: 59px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-
-    gap: 15px;
-
-    padding:
-        15px 19px;
-
-    border-bottom:
-        1px solid var(--border);
+    gap: 10px;
+    padding: 13px 17px;
+    border-bottom: 1px solid var(--border);
 }
 
-.panel-title {
-    min-width: 0;
+.panel-header h3 {
+    font-size: 12px;
 }
 
-.panel-title h3 {
-    font-size: 14px;
-}
-
-.panel-title p {
-    margin-top: 3px;
-
+.panel-header p {
+    margin-top: 4px;
     color: var(--muted);
-
-    font-size: 11px;
+    font-size: 9px;
 }
 
 .panel-body {
-    padding: 19px;
+    padding: 15px 17px;
 }
 
-/* =========================================================
-   INFO GRID
-========================================================= */
+/* ======================================================
+   SALES CHART
+====================================================== */
 
-.info-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(
-            auto-fit,
-            minmax(180px, 1fr)
-        );
-
-    gap: 12px;
-}
-
-.info-item {
-    min-width: 0;
-
-    padding: 13px;
-
-    border-radius: 13px;
-
-    background: #f8fafc;
-
-    border:
-        1px solid #eef0f3;
-}
-
-.info-item .label {
-    display: block;
-
+.chart-legend {
+    display: flex;
+    gap: 13px;
+    flex-wrap: wrap;
     color: var(--muted);
-
-    font-size: 10px;
-    font-weight: 700;
-
-    text-transform: uppercase;
-
-    letter-spacing: .4px;
+    font-size: 9px;
 }
 
-.info-item .value {
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.legend-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--primary);
+}
+
+.legend-dot.profit {
+    background: var(--cyan);
+}
+
+.chart-wrap {
+    width: 100%;
+    min-height: 220px;
+}
+
+#performanceChart {
     display: block;
-
-    margin-top: 6px;
-
-    color: var(--text);
-
-    font-size: 13px;
-    font-weight: 800;
-
-    overflow-wrap: anywhere;
+    width: 100%;
+    height: 220px;
+    overflow: visible;
 }
 
-/* =========================================================
-   TABLES
-========================================================= */
+.chart-empty {
+    min-height: 220px;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+}
+
+.chart-footnote {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+/* ======================================================
+   SUBSCRIPTION CARD
+====================================================== */
+
+.subscription-box {
+    padding: 16px;
+}
+
+.plan-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.plan-name {
+    font-size: 19px;
+    font-weight: 900;
+}
+
+.plan-price {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 9px;
+    border-radius: 30px;
+    font-size: 9px;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.status-badge.success {
+    color: #087e50;
+    background: #e6f8ef;
+}
+
+.status-badge.warning {
+    color: #a86a09;
+    background: #fff4df;
+}
+
+.status-badge.danger {
+    color: #c33345;
+    background: #fff0f1;
+}
+
+.subscription-detail {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f1f5;
+}
+
+.subscription-detail:last-of-type {
+    border-bottom: 0;
+}
+
+.subscription-detail span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.subscription-detail strong {
+    max-width: 60%;
+    text-align: right;
+    overflow-wrap: anywhere;
+    font-size: 10px;
+}
+
+.subscription-link {
+    min-height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+    border-radius: 10px;
+    color: white;
+    background: var(--primary);
+    font-size: 10px;
+    font-weight: 900;
+}
+
+/* ======================================================
+   RECENT SALES
+====================================================== */
+
+.sales-panel {
+    margin-top: 15px;
+}
 
 .table-wrap {
     width: 100%;
-
     overflow-x: auto;
-
     -webkit-overflow-scrolling: touch;
 }
 
 table {
     width: 100%;
-
+    min-width: 460px;
     border-collapse: collapse;
-
-    min-width: 620px;
 }
 
-th,
-td {
-    padding:
-        13px 17px;
-
+th, td {
+    padding: 12px 16px;
     text-align: left;
-
-    border-bottom:
-        1px solid #f0f1f3;
-
-    font-size: 12px;
-
     white-space: nowrap;
+    border-bottom: 1px solid #f0f2f6;
+    font-size: 10px;
 }
 
 th {
     color: var(--muted);
-
-    background: #fafafa;
-
-    font-size: 10px;
-
+    background: #fafbfe;
+    font-size: 9px;
     text-transform: uppercase;
-
     letter-spacing: .4px;
 }
 
 td {
-    color: var(--text-soft);
+    color: #536078;
+}
+
+td strong {
+    color: var(--text);
 }
 
 tr:last-child td {
     border-bottom: 0;
 }
 
-.badge {
-    display: inline-flex;
-    align-items: center;
-
-    padding:
-        5px 8px;
-
-    border-radius: 999px;
-
-    font-size: 10px;
-    font-weight: 800;
-}
-
-.badge.success {
-    background: var(--green-light);
-    color: var(--green);
-}
-
-.badge.warning {
-    background: var(--orange-light);
-    color: var(--orange);
-}
-
-.badge.danger {
-    background: var(--red-light);
-    color: var(--red);
-}
-
-.badge.blue {
-    background: var(--blue-light);
-    color: var(--blue);
-}
-
-.badge.purple {
-    background: var(--purple-light);
-    color: var(--purple);
-}
-
-/* =========================================================
-   SUBSCRIPTION
-========================================================= */
-
-.subscription-card {
-    display: grid;
-    gap: 13px;
-}
-
-.subscription-main {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 15px;
-}
-
-.subscription-plan {
-    font-size: 18px;
-    font-weight: 900;
-}
-
-.subscription-price {
+.empty-row {
+    padding: 25px;
     color: var(--muted);
-    font-size: 12px;
-    margin-top: 3px;
-}
-
-.subscription-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 15px;
-
-    padding: 11px 0;
-
-    border-bottom:
-        1px solid #f0f1f3;
-}
-
-.subscription-row:last-child {
-    border-bottom: 0;
-}
-
-.subscription-row span:first-child {
-    color: var(--muted);
-    font-size: 11px;
-}
-
-.subscription-row strong {
-    font-size: 12px;
-    text-align: right;
-}
-
-/* =========================================================
-   BACKUP FOOTER
-========================================================= */
-
-.backup-footer {
-    margin-top: 18px;
-
-    padding: 14px 17px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 15px;
-
-    border-radius: 14px;
-
-    background: var(--green-light);
-
-    border:
-        1px solid #bbf7d0;
-
-    color: var(--green);
-
-    font-size: 12px;
-}
-
-.backup-footer strong {
-    font-weight: 900;
-}
-
-/* =========================================================
-   AI ASSISTANT
-========================================================= */
-
-.ai-fab {
-    position: fixed;
-
-    right:
-        max(22px, env(safe-area-inset-right));
-
-    bottom:
-        max(22px, env(safe-area-inset-bottom));
-
-    z-index: 400;
-
-    width: 60px;
-    height: 60px;
-
-    border: 0;
-    border-radius: 19px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    color: white;
-
-    background:
-        linear-gradient(
-            135deg,
-            #4f46e5,
-            #7c3aed
-        );
-
-    box-shadow:
-        0 16px 35px rgba(79,70,229,.35);
-
-    transition:
-        transform .2s,
-        box-shadow .2s;
-}
-
-.ai-fab:hover {
-    transform: translateY(-3px) scale(1.02);
-
-    box-shadow:
-        0 20px 42px rgba(79,70,229,.42);
-}
-
-.ai-fab svg {
-    width: 27px;
-    height: 27px;
-}
-
-.ai-fab-label {
-    position: absolute;
-
-    right: 70px;
-
-    white-space: nowrap;
-
-    padding:
-        8px 11px;
-
-    border-radius: 9px;
-
-    background: #111827;
-    color: white;
-
-    font-size: 11px;
-    font-weight: 800;
-
-    box-shadow: var(--shadow);
-}
-
-.ai-panel {
-    position: fixed;
-
-    right:
-        max(22px, env(safe-area-inset-right));
-
-    bottom:
-        calc(
-            max(22px, env(safe-area-inset-bottom))
-            + 74px
-        );
-
-    z-index: 399;
-
-    width: min(
-        calc(100vw - 30px),
-        390px
-    );
-
-    height: min(
-        620px,
-        calc(100vh - 120px)
-    );
-
-    display: flex;
-    flex-direction: column;
-
-    background: white;
-
-    border:
-        1px solid var(--border);
-
-    border-radius: 22px;
-
-    box-shadow: var(--shadow-lg);
-
-    overflow: hidden;
-}
-
-.ai-header {
-    flex: 0 0 auto;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 12px;
-
-    padding: 15px 16px;
-
-    color: white;
-
-    background:
-        linear-gradient(
-            135deg,
-            #3730a3,
-            #4f46e5,
-            #7c3aed
-        );
-}
-
-.ai-header-left {
-    min-width: 0;
-
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.ai-header-icon {
-    width: 39px;
-    height: 39px;
-
-    flex: 0 0 auto;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 12px;
-
-    background: rgba(255,255,255,.14);
-}
-
-.ai-header-icon svg {
-    width: 22px;
-    height: 22px;
-}
-
-.ai-header h3 {
-    font-size: 14px;
-}
-
-.ai-header p {
-    margin-top: 2px;
-
-    color: #c7d2fe;
-
-    font-size: 10px;
-}
-
-.ai-close {
-    width: 35px;
-    height: 35px;
-
-    flex: 0 0 auto;
-
-    border: 0;
-    border-radius: 10px;
-
-    background: rgba(255,255,255,.1);
-
-    color: white;
-}
-
-.ai-messages {
-    flex: 1;
-
-    overflow-y: auto;
-
-    padding: 16px;
-
-    background:
-        linear-gradient(
-            180deg,
-            #f8fafc,
-            #ffffff
-        );
-
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-}
-
-.ai-message {
-    max-width: 87%;
-
-    padding:
-        10px 12px;
-
-    border-radius: 14px;
-
-    font-size: 12px;
-
-    line-height: 1.55;
-
-    white-space: pre-wrap;
-
-    overflow-wrap: anywhere;
-}
-
-.ai-message.bot {
-    align-self: flex-start;
-
-    background: white;
-
-    border:
-        1px solid var(--border);
-
-    color: var(--text-soft);
-
-    border-bottom-left-radius: 5px;
-}
-
-.ai-message.user {
-    align-self: flex-end;
-
-    background: var(--primary);
-
-    color: white;
-
-    border-bottom-right-radius: 5px;
-}
-
-.ai-message.typing {
-    color: var(--muted);
-    font-style: italic;
-}
-
-.ai-input-area {
-    flex: 0 0 auto;
-
-    display: flex;
-    align-items: flex-end;
-
-    gap: 8px;
-
-    padding: 11px;
-
-    border-top:
-        1px solid var(--border);
-
-    background: white;
-}
-
-.ai-input {
-    flex: 1;
-
-    min-width: 0;
-
-    max-height: 100px;
-
-    resize: none;
-
-    padding:
-        11px 12px;
-
-    border:
-        1px solid var(--border);
-
-    border-radius: 12px;
-
-    outline: none;
-
-    color: var(--text);
-
-    font-size: 12px;
-
-    line-height: 1.4;
-}
-
-.ai-input:focus {
-    border-color: var(--primary);
-
-    box-shadow:
-        0 0 0 3px rgba(79,70,229,.08);
-}
-
-.ai-send {
-    width: 42px;
-    height: 42px;
-
-    flex: 0 0 auto;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border: 0;
-
-    border-radius: 12px;
-
-    background: var(--primary);
-
-    color: white;
-}
-
-.ai-send:disabled {
-    opacity: .5;
-    cursor: not-allowed;
-}
-
-.ai-send svg {
-    width: 18px;
-    height: 18px;
-}
-
-.ai-footer {
-    padding:
-        5px 12px 9px;
-
-    color: #9ca3af;
-
-    background: white;
-
-    font-size: 9px;
-
     text-align: center;
+    font-size: 11px;
 }
 
-/* =========================================================
-   LOADING
-========================================================= */
+/* ======================================================
+   QUICK LINKS
+====================================================== */
+
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 11px;
+    margin-top: 15px;
+}
+
+.quick-card {
+    min-width: 0;
+    min-height: 91px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: white;
+    box-shadow: var(--shadow);
+    transition: .18s;
+}
+
+.quick-card:hover {
+    transform: translateY(-2px);
+    border-color: #d8d5ff;
+}
+
+.quick-icon {
+    width: 31px;
+    height: 31px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 15px;
+}
+
+.quick-card strong {
+    font-size: 10px;
+}
+
+/* ======================================================
+   FOOTER
+====================================================== */
+
+.footer {
+    padding: 24px 0 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+/* ======================================================
+   LOADING OVERLAY
+====================================================== */
 
 #loading {
     position: fixed;
-
     inset: 0;
-
-    z-index: 9999;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background:
-        rgba(15,23,42,.55);
-
-    backdrop-filter: blur(7px);
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(10,17,30,.52);
+    backdrop-filter: blur(5px);
 }
 
 .loading-card {
-    width: min(
-        calc(100% - 35px),
-        330px
-    );
-
-    padding: 27px;
-
-    text-align: center;
-
-    border-radius: 20px;
-
+    width: min(100%, 290px);
+    padding: 25px;
+    border-radius: 17px;
     background: white;
-
-    box-shadow: var(--shadow-lg);
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,.2);
 }
 
 .spinner {
-    width: 42px;
-    height: 42px;
-
-    margin: 0 auto 15px;
-
-    border:
-        4px solid #e5e7eb;
-
-    border-top-color:
-        var(--primary);
-
+    width: 36px;
+    height: 36px;
+    margin: 0 auto 13px;
+    border: 4px solid #e8e9f5;
+    border-top-color: var(--primary);
     border-radius: 50%;
-
-    animation:
-        spin .8s linear infinite;
+    animation: spin .75s linear infinite;
 }
 
 @keyframes spin {
-    to {
-        transform: rotate(360deg);
-    }
+    to { transform: rotate(360deg); }
 }
 
 .loading-card strong {
-    display: block;
-
-    font-size: 14px;
+    font-size: 12px;
 }
 
 .loading-card p {
     margin-top: 5px;
-
     color: var(--muted);
-
-    font-size: 11px;
+    font-size: 10px;
 }
 
-/* =========================================================
-   MOBILE NAV
-========================================================= */
+/* ======================================================
+   MOBILE NAVIGATION
+====================================================== */
 
 .mobile-nav {
     display: none;
 }
 
-/* =========================================================
+/* ======================================================
    RESPONSIVE
-========================================================= */
+====================================================== */
 
-@media (max-width: 1050px) {
-
-    :root {
-        --sidebar-width: 215px;
+@media (max-width: 1100px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .summary-grid {
-        grid-template-columns:
-            repeat(
-                2,
-                minmax(0, 1fr)
-            );
-    }
-
-    .grid-2 {
-        grid-template-columns: 1fr;
+    .quick-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
-@media (max-width: 800px) {
-
+@media (max-width: 850px) {
     .sidebar {
         display: none;
     }
 
-    .main-content {
+    .main {
         margin-left: 0;
     }
 
-    .mobile-brand {
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        min-width: 0;
-    }
-
-    .mobile-brand-icon {
-        width: 37px;
-        height: 37px;
-
-        display: flex;
-        align-items: center;
-        justify-content: center;
-
-        flex: 0 0 auto;
-
-        border-radius: 11px;
-
-        background:
-            linear-gradient(
-                135deg,
-                var(--primary),
-                var(--purple)
-            );
-
-        color: white;
-    }
-
-    .mobile-brand-icon svg {
-        width: 20px;
-        height: 20px;
-    }
-
-    .mobile-brand strong {
-        font-size: 13px;
-    }
-
-    .mobile-brand span {
-        display: block;
-
-        color: var(--muted);
-
-        font-size: 9px;
-    }
-
     .topbar {
-        padding:
-            10px
-            max(14px, env(safe-area-inset-right))
-            10px
-            max(14px, env(safe-area-inset-left));
+        padding: 10px 16px;
     }
 
-    .owner-area {
-        display: none;
+    .content {
+        padding: 18px 17px 95px;
     }
 
-    .top-actions .logout-label {
-        display: none;
-    }
-
-    .top-actions .action-button {
-        width: 40px;
-        padding: 0;
-    }
-
-    .container {
-        padding:
-            17px
-            max(17px, env(safe-area-inset-right))
-            90px
-            max(17px, env(safe-area-inset-left));
-    }
-
-    .hero {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .hero-actions {
-        width: 100%;
-    }
-
-    .hero-actions button {
-        flex: 1;
+    .dashboard-grid {
+        grid-template-columns: 1fr;
     }
 
     .mobile-nav {
         position: fixed;
-
-        left: 0;
-        right: 0;
-
-        bottom: 0;
-
-        z-index: 300;
-
+        z-index: 200;
+        inset: auto 0 0;
+        min-height: calc(65px + env(safe-area-inset-bottom));
         display: flex;
         align-items: center;
         justify-content: space-around;
-
-        min-height:
-            calc(
-                63px +
-                env(safe-area-inset-bottom)
-            );
-
-        padding:
-            7px
-            7px
-            calc(
-                7px +
-                env(safe-area-inset-bottom)
-            );
-
-        background:
-            rgba(255,255,255,.95);
-
-        border-top:
-            1px solid var(--border);
-
-        backdrop-filter: blur(18px);
+        padding: 7px 5px calc(7px + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--border);
+        background: rgba(255,255,255,.97);
+        backdrop-filter: blur(15px);
     }
 
-    .mobile-nav button {
-        width: 25%;
-
-        border: 0;
-
-        background: transparent;
-
-        color: var(--muted);
-
+    .mobile-nav a {
+        width: 20%;
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 3px;
-
-        font-size: 9px;
-        font-weight: 700;
+        gap: 4px;
+        color: var(--muted);
+        font-size: 8px;
+        font-weight: 800;
     }
 
-    .mobile-nav button.active {
+    .mobile-nav a.active {
         color: var(--primary);
     }
 
-    .mobile-nav svg {
-        width: 19px;
-        height: 19px;
-    }
-
-    .ai-fab {
-        bottom:
-            calc(
-                76px +
-                env(safe-area-inset-bottom)
-            );
-    }
-
-    .ai-panel {
-        bottom:
-            calc(
-                143px +
-                env(safe-area-inset-bottom)
-            );
+    .mobile-nav span:first-child {
+        font-size: 18px;
     }
 }
 
-@media (max-width: 600px) {
-
-    #loginPage {
-        padding: 17px;
-    }
-
+@media (max-width: 560px) {
     .login-card {
-        border-radius: 23px;
-        padding: 24px 20px;
+        padding: 27px 21px;
+        border-radius: 21px;
     }
 
-    .summary-grid {
-        grid-template-columns:
-            repeat(
-                2,
-                minmax(0, 1fr)
-            );
-
-        gap: 10px;
+    .topbar-title span {
+        display: none;
     }
 
-    .summary-card {
-        padding: 14px;
-        border-radius: 15px;
+    .top-button {
+        width: 38px;
+        min-width: 38px;
+        padding: 0;
+        font-size: 0;
     }
 
-    .summary-icon {
-        width: 32px;
-        height: 32px;
+    .welcome {
+        min-height: 0;
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 22px;
     }
 
-    .summary-card-value {
-        font-size: 17px;
+    .welcome-actions {
+        width: 100%;
     }
 
-    .summary-card-label {
-        font-size: 10px;
+    .welcome-button {
+        flex: 1;
     }
 
-    .summary-card-meta {
+    .stats-grid {
+        gap: 9px;
+    }
+
+    .stat-card {
+        padding: 13px;
+        border-radius: 14px;
+    }
+
+    .stat-label {
         font-size: 9px;
     }
 
-    .section-heading {
-        margin-top: 22px;
+    .stat-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 13px;
     }
 
-    .panel-header {
-        padding:
-            13px 14px;
+    .stat-value {
+        font-size: 17px;
     }
 
-    .panel-body {
-        padding: 14px;
+    .quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
     }
 
-    .info-grid {
-        grid-template-columns: 1fr;
+    .quick-card {
+        min-height: 75px;
+        flex-direction: row;
+        align-items: center;
     }
 
-    .backup-footer {
+    .footer {
         flex-direction: column;
         align-items: flex-start;
     }
-
-    .ai-panel {
-        width:
-            calc(
-                100vw - 22px
-            );
-
-        right: 11px;
-
-        height:
-            calc(
-                100vh - 155px
-            );
-
-        border-radius: 18px;
-    }
-
-    .ai-fab-label {
-        display: none;
-    }
 }
-
-@media (max-width: 390px) {
-
-    .summary-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .hero-actions {
-        flex-direction: column;
-    }
-
-    .hero-actions button {
-        width: 100%;
-    }
-}
-
-/* =========================================================
-   REDUCED MOTION
-========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
+    *, *::before, *::after {
         animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
         transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
     }
 }
-
 </style>
 </head>
 
 <body>
 
-<!-- =======================================================
-     LOGIN
-======================================================== -->
+<!-- ======================================================
+     OWNER LOGIN
+====================================================== -->
 
 <section id="loginPage">
-
-    <div class="login-decoration one"></div>
-    <div class="login-decoration two"></div>
+    <div class="login-orb one"></div>
+    <div class="login-orb two"></div>
 
     <div class="login-card">
-
         <div class="login-brand">
-
-            <div class="brand-logo">
-
-                <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                >
-                    <rect
-                        x="3"
-                        y="3"
-                        width="18"
-                        height="18"
-                        rx="4"
-                    ></rect>
-
-                    <path d="M7 16V12"></path>
-                    <path d="M12 16V8"></path>
-                    <path d="M17 16V10"></path>
-                </svg>
-
-            </div>
-
-            <h1>SmartPOS Owner Portal</h1>
-
-            <p>
-                Secure remote access to your business
-            </p>
-
+            <div class="login-logo">S</div>
+            <h1>SmartPOS Owner</h1>
+            <p>Manage your business from anywhere</p>
         </div>
 
-        <form
-            id="loginForm"
-            class="login-form"
-        >
-
-            <div class="form-group">
-
-                <label for="phone">
-                    SmartPOS Admin Phone
-                </label>
-
-                <div class="input-wrap">
-
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                    >
-                        <path
-                            d="M22 16.92v3a2 2 0 0 1-2.18 2
-                            19.79 19.79 0 0 1-8.63-3.07
-                            19.5 19.5 0 0 1-6-6
-                            19.79 19.79 0 0 1-3.07-8.67
-                            A2 2 0 0 1 4.11 2h3a2 2 0 0 1
-                            2 1.72 12.84 12.84 0 0 0 .7 2.81
-                            2 2 0 0 1-.45 2.11L8.09 9.91
-                            a16 16 0 0 0 6 6l1.27-1.27
-                            a2 2 0 0 1 2.11-.45
-                            12.84 12.84 0 0 0 2.81.7
-                            A2 2 0 0 1 22 16.92z"
-                        ></path>
-                    </svg>
-
-                    <input
-                        id="phone"
-                        type="tel"
-                        inputmode="tel"
-                        autocomplete="username"
-                        placeholder="0725880306"
-                        required
-                    >
-
-                </div>
-
+        <form id="loginForm" class="login-form">
+            <div class="field">
+                <label for="phone">Administrator Phone Number</label>
+                <input
+                    id="phone"
+                    type="tel"
+                    inputmode="tel"
+                    autocomplete="username"
+                    placeholder="Enter your registered phone"
+                    required
+                >
             </div>
 
-            <div class="form-group">
-
-                <label for="password">
-                    SmartPOS Admin Password
-                </label>
-
-                <div class="input-wrap">
-
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                    >
-                        <rect
-                            x="3"
-                            y="11"
-                            width="18"
-                            height="10"
-                            rx="2"
-                        ></rect>
-
-                        <path
-                            d="M7 11V7a5 5 0 0 1 10 0v4"
-                        ></path>
-
-                    </svg>
-
-                    <input
-                        id="password"
-                        type="password"
-                        autocomplete="current-password"
-                        placeholder="Enter your password"
-                        required
-                    >
-
-                </div>
-
+            <div class="field">
+                <label for="password">Administrator Password</label>
+                <input
+                    id="password"
+                    type="password"
+                    autocomplete="current-password"
+                    placeholder="Enter your password"
+                    required
+                >
             </div>
 
-            <div
-                id="loginError"
-                class="login-error"
-            ></div>
+            <div id="loginError" class="login-error"></div>
 
-            <button
-                id="loginButton"
-                class="login-button"
-                type="submit"
-            >
-                Sign In Securely
+            <button id="loginButton" class="login-button" type="submit">
+                Sign In to Owner Portal
             </button>
-
         </form>
 
-        <div class="login-note">
-            Use the same administrator phone number and password
-            used to access SmartPOS on your business device.
+        <div class="login-footer">
+            Secure access for registered SmartPOS business owners.
         </div>
-
     </div>
-
 </section>
 
 
-<!-- =======================================================
-     DASHBOARD
-======================================================== -->
+<!-- ======================================================
+     OWNER DASHBOARD
+====================================================== -->
 
-<section
-    id="dashboardPage"
-    class="hidden"
->
+<section id="dashboardPage" class="hidden">
 
-    <div class="dashboard-layout">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">S</div>
+            <div>
+                <strong>SmartPOS</strong>
+                <small>OWNER MANAGEMENT</small>
+            </div>
+        </div>
 
-        <!-- SIDEBAR -->
+        <div class="nav-label">Workspace</div>
 
-        <aside class="sidebar">
+        <nav class="nav-list">
+            <a class="nav-link active" href="index.html">
+                <span class="nav-icon">⌂</span>
+                Dashboard
+            </a>
 
-            <div class="sidebar-brand">
+            <a class="nav-link" href="Myproducts.html">
+                <span class="nav-icon">▦</span>
+                My Products
+            </a>
 
-                <div class="sidebar-logo">
+            <a class="nav-link" href="Myfinance.html">
+                <span class="nav-icon">↗</span>
+                Sales & Finance
+            </a>
 
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                    >
-                        <rect
-                            x="3"
-                            y="3"
-                            width="18"
-                            height="18"
-                            rx="4"
-                        ></rect>
+            <a class="nav-link" href="registercashier.html">
+                <span class="nav-icon">♙</span>
+                Cashier Management
+            </a>
 
-                        <path d="M7 16V12"></path>
-                        <path d="M12 16V8"></path>
-                        <path d="M17 16V10"></path>
-                    </svg>
+            <a class="nav-link" href="monthlysubscription.html">
+                <span class="nav-icon">◷</span>
+                Subscription
+            </a>
 
-                </div>
+            <a class="nav-link" href="smartpos-ai.html">
+                <span class="nav-icon">✦</span>
+                SmartPOS AI
+            </a>
+        </nav>
 
-                <div>
-                    <strong>SmartPOS</strong>
-                    <span>Owner Portal</span>
-                </div>
+        <div class="sidebar-bottom">
+            <div class="connection">
+                <span class="connection-dot"></span>
+                Owner Portal
+            </div>
+            <p>Your business management workspace.</p>
+        </div>
+    </aside>
 
+
+    <main class="main">
+
+        <header class="topbar">
+            <div class="topbar-title">
+                <strong>Owner Dashboard</strong>
+                <span id="topBusinessName">Your business overview</span>
             </div>
 
-            <nav class="sidebar-nav">
-
-                <button
-                    class="sidebar-link active"
-                    onclick="scrollToSection('dashboardTop')"
-                >
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                    >
-                        <rect x="3" y="3" width="7" height="7"></rect>
-                        <rect x="14" y="3" width="7" height="7"></rect>
-                        <rect x="3" y="14" width="7" height="7"></rect>
-                        <rect x="14" y="14" width="7" height="7"></rect>
-                    </svg>
-
-                    Dashboard
+            <div class="top-actions">
+                <button id="refreshButton" class="top-button" type="button" title="Refresh data">
+                    ↻ Refresh
                 </button>
 
-                <button
-                    class="sidebar-link"
-                    onclick="scrollToSection('salesSection')"
-                >
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                    >
-                        <path d="M3 3v18h18"></path>
-                        <path d="M7 16l4-5 3 3 5-7"></path>
-                    </svg>
-
-                    Sales
+                <button id="logoutButton" class="top-button logout" type="button">
+                    ⇥ Logout
                 </button>
+            </div>
+        </header>
 
-                <button
-                    class="sidebar-link"
-                    onclick="scrollToSection('inventorySection')"
-                >
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                    >
-                        <path
-                            d="M21 16V8a2 2 0 0 0-1-1.73
-                            l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8
-                            a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
-                        ></path>
 
-                        <polyline points="3.27,6.96 12,12.01 20.73,6.96"></polyline>
-                        <line x1="12" y1="22.08" x2="12" y2="12"></line>
-                    </svg>
+        <div class="content">
 
-                    Inventory
-                </button>
+            <!-- WELCOME -->
 
-                <button
-                    class="sidebar-link"
-                    onclick="scrollToSection('expensesSection')"
-                >
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                    >
-                        <path d="M12 1v22"></path>
-                        <path
-                            d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"
-                        ></path>
-                    </svg>
-
-                    Expenses
-                </button>
-
-                <button
-                    class="sidebar-link"
-                    onclick="openAI()"
-                >
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                    >
-                        <path
-                            d="M12 3a4 4 0 0 1 4 4v1h1a4 4 0 0 1 0 8h-1v1a4 4 0 0 1-8 0v-1H7a4 4 0 0 1 0-8h1V7a4 4 0 0 1 4-4z"
-                        ></path>
-
-                        <circle cx="9" cy="12" r="1"></circle>
-                        <circle cx="15" cy="12" r="1"></circle>
-                    </svg>
-
-                    SmartPOS AI
-                </button>
-
-            </nav>
-
-            <div class="sidebar-bottom">
-
-                <div class="sidebar-status">
-
-                    <div class="sidebar-status-title">
-
-                        <span class="status-dot"></span>
-
-                        Secure Connection
-
+            <section class="welcome">
+                <div class="welcome-copy">
+                    <div class="welcome-tag">
+                        <span class="connection-dot"></span>
+                        OWNER OVERVIEW
                     </div>
 
-                    <p>
-                        Your Owner Portal is connected
-                        securely to SmartPOS services.
+                    <h1 id="businessTitle">Welcome back</h1>
+
+                    <p id="businessSubtitle">
+                        Here is the latest performance of your business.
                     </p>
-
                 </div>
 
+                <div class="welcome-actions">
+                    <button class="welcome-button light" id="heroRefreshButton" type="button">
+                        ↻ Refresh Data
+                    </button>
+
+                    <a class="welcome-button" href="smartpos-ai.html">
+                        ✦ Ask SmartPOS AI
+                    </a>
+                </div>
+            </section>
+
+
+            <!-- BUSINESS PERFORMANCE -->
+
+            <div class="section-heading">
+                <div>
+                    <h2>Business Performance</h2>
+                    <p>Your latest figures from SmartPOS</p>
+                </div>
+
+                <span id="lastUpdated" class="updated-label">
+                    Awaiting data
+                </span>
             </div>
 
-        </aside>
+            <section id="summaryCards" class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-label">Today's Sales</div>
+                    <div class="stat-value">—</div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-label">Today's Profit</div>
+                    <div class="stat-value">—</div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-label">Total Sales</div>
+                    <div class="stat-value">—</div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-label">Stock Value</div>
+                    <div class="stat-value">—</div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-label">Total Expenses</div>
+                    <div class="stat-value">—</div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-label">Total Profit</div>
+                    <div class="stat-value">—</div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-label">Products</div>
+                    <div class="stat-value">—</div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-label">Cashiers & Staff</div>
+                    <div class="stat-value">—</div>
+                </article>
+
+            </section>
 
 
-        <!-- MAIN -->
+            <!-- GRAPH AND SUBSCRIPTION -->
 
-        <main class="main-content">
+            <section class="dashboard-grid">
 
-            <!-- TOPBAR -->
-
-            <header class="topbar">
-
-                <div class="mobile-brand">
-
-                    <div class="mobile-brand-icon">
-
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                        >
-                            <rect
-                                x="3"
-                                y="3"
-                                width="18"
-                                height="18"
-                                rx="4"
-                            ></rect>
-
-                            <path d="M7 16V12"></path>
-                            <path d="M12 16V8"></path>
-                            <path d="M17 16V10"></path>
-                        </svg>
-
-                    </div>
-
-                    <div>
-                        <strong>SmartPOS</strong>
-                        <span>Owner Portal</span>
-                    </div>
-
-                </div>
-
-                <div class="owner-area">
-
-                    <div class="owner-avatar">
-
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                        >
-                            <path d="M20 21a8 8 0 0 0-16 0"></path>
-                            <circle cx="12" cy="7" r="4"></circle>
-                        </svg>
-
-                    </div>
-
-                    <div class="owner-info">
-
-                        <strong id="ownerLabel">
-                            Owner
-                        </strong>
-
-                        <span>
-                            SmartPOS Administrator
-                        </span>
-
-                    </div>
-
-                </div>
-
-                <div class="top-actions">
-
-                    <button
-                        class="icon-button"
-                        title="Open SmartPOS AI"
-                        onclick="openAI()"
-                    >
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                        >
-                            <path
-                                d="M12 3a4 4 0 0 1 4 4v1h1a4 4 0 0 1 0 8h-1v1a4 4 0 0 1-8 0v-1H7a4 4 0 0 1 0-8h1V7a4 4 0 0 1 4-4z"
-                            ></path>
-
-                            <circle cx="9" cy="12" r="1"></circle>
-                            <circle cx="15" cy="12" r="1"></circle>
-                        </svg>
-                    </button>
-
-                    <button
-                        class="icon-button"
-                        title="Refresh"
-                        onclick="loadDashboard()"
-                    >
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                        >
-                            <polyline
-                                points="23 4 23 10 17 10"
-                            ></polyline>
-
-                            <polyline
-                                points="1 20 1 14 7 14"
-                            ></polyline>
-
-                            <path
-                                d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"
-                            ></path>
-
-                            <path
-                                d="M20.49 15a9 9 0 0 1-14.85 3.36L1 14"
-                            ></path>
-                        </svg>
-                    </button>
-
-                    <button
-                        id="logoutButton"
-                        class="action-button danger"
-                    >
-                        <svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            width="16"
-                            height="16"
-                        >
-                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-                            <polyline points="16 17 21 12 16 7"></polyline>
-                            <line x1="21" y1="12" x2="9" y2="12"></line>
-                        </svg>
-
-                        <span class="logout-label">
-                            Logout
-                        </span>
-                    </button>
-
-                </div>
-
-            </header>
-
-
-            <!-- CONTENT -->
-
-            <div class="container">
-
-                <div id="dashboardTop"></div>
-
-                <!-- HERO -->
-
-                <section class="hero">
-
-                    <div class="hero-copy">
-
-                        <div class="hero-label">
-
-                            <span class="status-dot"></span>
-
-                            Live Owner Dashboard
-
+                <article class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Sales & Profit Performance</h3>
+                            <p>Daily performance from available recent sales records</p>
                         </div>
 
-                        <h1 id="businessTitle">
-                            Your Business
-                        </h1>
+                        <div class="chart-legend">
+                            <span class="legend-item">
+                                <span class="legend-dot"></span>
+                                Sales
+                            </span>
 
-                        <p id="businessSubtitle">
-                            Your SmartPOS business overview
-                        </p>
-
+                            <span class="legend-item">
+                                <span class="legend-dot profit"></span>
+                                Profit
+                            </span>
+                        </div>
                     </div>
 
-                    <div class="hero-actions">
-
-                        <button
-                            class="hero-refresh"
-                            id="refreshButton"
-                        >
-                            ↻ Refresh Data
-                        </button>
-
-                        <button
-                            onclick="openAI()"
-                        >
-                            ✦ Ask SmartPOS AI
-                        </button>
-
-                    </div>
-
-                </section>
-
-
-                <!-- SUMMARY -->
-
-                <div class="section-heading">
-
-                    <div>
-                        <h2>Business Overview</h2>
-
-                        <p>
-                            Your latest SmartPOS performance
-                        </p>
-                    </div>
-
-                </div>
-
-                <section
-                    id="summaryCards"
-                    class="summary-grid"
-                ></section>
-
-
-                <!-- BUSINESS + SUBSCRIPTION -->
-
-                <div class="grid-2">
-
-                    <section class="panel">
-
-                        <div class="panel-header">
-
-                            <div class="panel-title">
-
-                                <h3>
-                                    Business Information
-                                </h3>
-
-                                <p>
-                                    Your registered SmartPOS business
-                                </p>
-
-                            </div>
-
+                    <div class="panel-body">
+                        <div id="chartContainer" class="chart-wrap">
+                            <div class="chart-empty">Your business graph will appear when sales data is available.</div>
                         </div>
 
-                        <div
-                            id="businessInfo"
-                            class="panel-body"
-                        ></div>
+                        <p class="chart-footnote">
+                            The graph uses actual sales records returned by your Owner Portal. It does not generate sample figures.
+                        </p>
+                    </div>
+                </article>
 
-                    </section>
 
-
-                    <section class="panel">
-
-                        <div class="panel-header">
-
-                            <div class="panel-title">
-
-                                <h3>
-                                    Subscription
-                                </h3>
-
-                                <p>
-                                    License and subscription status
-                                </p>
-
-                            </div>
-
+                <article class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Subscription Status</h3>
+                            <p>Your SmartPOS license</p>
                         </div>
-
-                        <div
-                            id="subscriptionInfo"
-                            class="panel-body"
-                        ></div>
-
-                    </section>
-
-                </div>
-
-
-                <!-- SALES -->
-
-                <div
-                    id="salesSection"
-                    class="section-heading"
-                >
-
-                    <div>
-
-                        <h2>
-                            Recent Sales
-                        </h2>
-
-                        <p>
-                            Latest transactions from SmartPOS
-                        </p>
-
                     </div>
 
-                </div>
+                    <div id="subscriptionInfo" class="subscription-box">
+                        <p style="color:#8992a5;font-size:11px;">Subscription information will appear here.</p>
+                    </div>
+                </article>
 
-                <section class="panel">
-
-                    <div
-                        id="salesTable"
-                        class="table-wrap"
-                    ></div>
-
-                </section>
+            </section>
 
 
-                <!-- INVENTORY -->
+            <!-- RECENT SALES -->
 
-                <div
-                    id="inventorySection"
-                    class="section-heading"
-                >
-
+            <section class="panel sales-panel">
+                <div class="panel-header">
                     <div>
-
-                        <h2>
-                            Inventory
-                        </h2>
-
-                        <p>
-                            Current products and stock levels
-                        </p>
-
+                        <h3>Recent Transactions</h3>
+                        <p>Latest sales recorded by your business</p>
                     </div>
 
+                    <a href="Myfinance.html" style="font-size:10px;color:#635bff;font-weight:900;">
+                        View Sales →
+                    </a>
                 </div>
 
-                <section class="panel">
-
-                    <div
-                        id="inventoryTable"
-                        class="table-wrap"
-                    ></div>
-
-                </section>
-
-
-                <!-- EXPENSES -->
-
-                <div
-                    id="expensesSection"
-                    class="section-heading"
-                >
-
-                    <div>
-
-                        <h2>
-                            Expenses
-                        </h2>
-
-                        <p>
-                            Recent business expenses
-                        </p>
-
-                    </div>
-
+                <div id="salesTable" class="table-wrap">
+                    <div class="empty-row">Sales records will appear here.</div>
                 </div>
-
-                <section class="panel">
-
-                    <div
-                        id="expensesTable"
-                        class="table-wrap"
-                    ></div>
-
-                </section>
+            </section>
 
 
-                <!-- STAFF -->
+            <!-- QUICK ACCESS -->
 
-                <div class="section-heading">
-
-                    <div>
-
-                        <h2>
-                            Cashiers & Staff
-                        </h2>
-
-                        <p>
-                            Staff connected to this SmartPOS business
-                        </p>
-
-                    </div>
-
+            <div class="section-heading">
+                <div>
+                    <h2>Manage Your Business</h2>
+                    <p>Open a section of your Owner Portal</p>
                 </div>
-
-                <section class="panel">
-
-                    <div
-                        id="staffTable"
-                        class="table-wrap"
-                    ></div>
-
-                </section>
-
-
-                <!-- BACKUP -->
-
-                <div
-                    id="backupFooter"
-                    class="backup-footer"
-                >
-                    <span>
-                        Backup information will appear here.
-                    </span>
-                </div>
-
             </div>
 
-        </main>
+            <section class="quick-grid">
 
-    </div>
+                <a class="quick-card" href="Myproducts.html">
+                    <span class="quick-icon">▦</span>
+                    <strong>My Products</strong>
+                </a>
+
+                <a class="quick-card" href="Myfinance.html">
+                    <span class="quick-icon">↗</span>
+                    <strong>Sales & Finance</strong>
+                </a>
+
+                <a class="quick-card" href="registercashier.html">
+                    <span class="quick-icon">♙</span>
+                    <strong>Cashiers</strong>
+                </a>
+
+                <a class="quick-card" href="monthlysubscription.html">
+                    <span class="quick-icon">◷</span>
+                    <strong>Subscription</strong>
+                </a>
+
+                <a class="quick-card" href="smartpos-ai.html">
+                    <span class="quick-icon">✦</span>
+                    <strong>SmartPOS AI</strong>
+                </a>
+
+            </section>
+
+
+            <footer class="footer">
+                <span>SmartPOS Owner Portal</span>
+                <span>Powered by Joskev Developers</span>
+            </footer>
+
+        </div>
+    </main>
 
 
     <!-- MOBILE NAV -->
 
     <nav class="mobile-nav">
-
-        <button
-            class="active"
-            onclick="scrollToSection('dashboardTop')"
-        >
-            <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-            >
-                <rect x="3" y="3" width="7" height="7"></rect>
-                <rect x="14" y="3" width="7" height="7"></rect>
-                <rect x="3" y="14" width="7" height="7"></rect>
-                <rect x="14" y="14" width="7" height="7"></rect>
-            </svg>
-
+        <a class="active" href="index.html">
+            <span>⌂</span>
             Home
-        </button>
+        </a>
 
-        <button
-            onclick="scrollToSection('salesSection')"
-        >
-            <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-            >
-                <path d="M3 3v18h18"></path>
-                <path d="M7 16l4-5 3 3 5-7"></path>
-            </svg>
+        <a href="Myproducts.html">
+            <span>▦</span>
+            Products
+        </a>
 
+        <a href="Myfinance.html">
+            <span>↗</span>
             Sales
-        </button>
+        </a>
 
-        <button
-            onclick="scrollToSection('inventorySection')"
-        >
-            <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-            >
-                <path d="M3 9l9-5 9 5-9 5-9-5z"></path>
-                <path d="M3 15l9 5 9-5"></path>
-            </svg>
+        <a href="registercashier.html">
+            <span>♙</span>
+            Cashiers
+        </a>
 
-            Stock
-        </button>
-
-        <button
-            onclick="openAI()"
-        >
-            <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-            >
-                <path
-                    d="M12 3a4 4 0 0 1 4 4v1h1a4 4 0 0 1 0 8h-1v1a4 4 0 0 1-8 0v-1H7a4 4 0 0 1 0-8h1V7a4 4 0 0 1 4-4z"
-                ></path>
-
-                <circle cx="9" cy="12" r="1"></circle>
-                <circle cx="15" cy="12" r="1"></circle>
-            </svg>
-
+        <a href="smartpos-ai.html">
+            <span>✦</span>
             AI
-        </button>
-
+        </a>
     </nav>
 
 </section>
 
 
-<!-- =======================================================
-     SMARTPOS AI
-======================================================== -->
-
-<button
-    id="aiFab"
-    class="ai-fab hidden"
-    onclick="toggleAI()"
-    aria-label="Open SmartPOS AI"
->
-
-    <span class="ai-fab-label">
-        SmartPOS AI
-    </span>
-
-    <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-    >
-        <path
-            d="M12 3a4 4 0 0 1 4 4v1h1a4 4 0 0 1 0 8h-1v1a4 4 0 0 1-8 0v-1H7a4 4 0 0 1 0-8h1V7a4 4 0 0 1 4-4z"
-        ></path>
-
-        <circle cx="9" cy="12" r="1"></circle>
-        <circle cx="15" cy="12" r="1"></circle>
-    </svg>
-
-</button>
-
-
-<div
-    id="aiPanel"
-    class="ai-panel hidden"
->
-
-    <div class="ai-header">
-
-        <div class="ai-header-left">
-
-            <div class="ai-header-icon">
-
-                <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                >
-                    <path
-                        d="M12 3a4 4 0 0 1 4 4v1h1a4 4 0 0 1 0 8h-1v1a4 4 0 0 1-8 0v-1H7a4 4 0 0 1 0-8h1V7a4 4 0 0 1 4-4z"
-                    ></path>
-
-                    <circle cx="9" cy="12" r="1"></circle>
-                    <circle cx="15" cy="12" r="1"></circle>
-                </svg>
-
-            </div>
-
-            <div>
-
-                <h3>
-                    SmartPOS AI
-                </h3>
-
-                <p>
-                    Your SmartPOS business assistant
-                </p>
-
-            </div>
-
-        </div>
-
-        <button
-            class="ai-close"
-            onclick="closeAI()"
-            aria-label="Close AI"
-        >
-            ×
-        </button>
-
-    </div>
-
-
-    <div
-        id="aiMessages"
-        class="ai-messages"
-    >
-
-        <div class="ai-message bot">
-            Hello! I'm SmartPOS AI. Ask me about your business, sales, inventory, expenses, products, staff, or SmartPOS.
-        </div>
-
-    </div>
-
-
-    <div class="ai-input-area">
-
-        <textarea
-            id="aiInput"
-            class="ai-input"
-            rows="1"
-            maxlength="2000"
-            placeholder="Ask SmartPOS AI..."
-        ></textarea>
-
-        <button
-            id="aiSend"
-            class="ai-send"
-            onclick="sendAIMessage()"
-            aria-label="Send message"
-        >
-
-            <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-            >
-                <line
-                    x1="22"
-                    y1="2"
-                    x2="11"
-                    y2="13"
-                ></line>
-
-                <polygon
-                    points="22 2 15 22 11 13 2 9 22 2"
-                ></polygon>
-            </svg>
-
-        </button>
-
-    </div>
-
-    <div class="ai-footer">
-        SmartPOS AI • Joskev Developers
-    </div>
-
-</div>
-
-
-<!-- =======================================================
+<!-- ======================================================
      LOADING
-======================================================== -->
+====================================================== -->
 
-<div
-    id="loading"
-    class="hidden"
->
-
+<div id="loading" class="hidden">
     <div class="loading-card">
-
         <div class="spinner"></div>
-
-        <strong>
-            Please wait
-        </strong>
-
-        <p id="loadingText">
-            Loading...
-        </p>
-
+        <strong>Please wait</strong>
+        <p id="loadingText">Loading your Owner Portal...</p>
     </div>
-
 </div>
 
 
 <script>
+"use strict";
 
-/* =========================================================
-   CONFIGURATION
-========================================================= */
+/* ======================================================
+   OWNER PORTAL CONFIGURATION
+   These endpoints and session key are retained from
+   the Owner Website code supplied by the user.
+====================================================== */
 
 const OWNER_FUNCTION_URL =
     "https://gosgcgajdecgtceniveh.supabase.co/functions/v1/smartpos-owner-portal";
 
-const SMARTPOS_AI_URL =
-    "https://gosgcgajdecgtceniveh.supabase.co/functions/v1/smartpos-ai";
-
-const SESSION_KEY =
-    "smartpos_owner_session";
-
+const SESSION_KEY = "smartpos_owner_session";
 
 let session = null;
 let dashboardData = null;
-let aiBusy = false;
+let requestInProgress = false;
 
 
-/* =========================================================
-   DOM HELPERS
-========================================================= */
+/* ======================================================
+   HELPERS
+====================================================== */
 
-const $ = id =>
-    document.getElementById(id);
-
-
-/* =========================================================
-   ESCAPE HTML
-========================================================= */
+const $ = id => document.getElementById(id);
 
 function escapeHTML(value) {
-
-    if (
-        value === null ||
-        value === undefined
-    ) {
-        return "";
-    }
+    if (value === null || value === undefined) return "";
 
     return String(value)
         .replace(/&/g, "&amp;")
@@ -3068,82 +1543,51 @@ function escapeHTML(value) {
         .replace(/'/g, "&#039;");
 }
 
-
-/* =========================================================
-   NUMBER / CURRENCY
-========================================================= */
-
 function numberValue(value) {
-
     const n = Number(value);
-
-    return Number.isFinite(n)
-        ? n
-        : 0;
+    return Number.isFinite(n) ? n : 0;
 }
-
 
 function money(value) {
-
-    return (
-        "KSh " +
-        numberValue(value).toLocaleString(
-            "en-KE",
-            {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
-            }
-        )
-    );
+    return "KSh " + numberValue(value).toLocaleString("en-KE", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
 }
-
 
 function integer(value) {
-
-    return numberValue(value).toLocaleString(
-        "en-KE",
-        {
-            maximumFractionDigits: 0
-        }
-    );
+    return numberValue(value).toLocaleString("en-KE", {
+        maximumFractionDigits: 0
+    });
 }
-
-
-/* =========================================================
-   DATE
-========================================================= */
 
 function formatDate(value) {
-
-    if (!value) {
-        return "—";
-    }
+    if (!value) return "—";
 
     const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return escapeHTML(value);
 
-    if (Number.isNaN(date.getTime())) {
-        return escapeHTML(value);
-    }
+    return date.toLocaleString("en-KE", {
+        dateStyle: "medium",
+        timeStyle: "short"
+    });
+}
 
-    return date.toLocaleString(
-        "en-KE",
-        {
-            dateStyle: "medium",
-            timeStyle: "short"
-        }
-    );
+function localDateKey(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
 }
 
 
-/* =========================================================
-   SESSION
-========================================================= */
+/* ======================================================
+   SESSION MANAGEMENT
+====================================================== */
 
 function saveSession(token) {
-
-    session = {
-        token: token
-    };
+    session = { token };
 
     localStorage.setItem(
         SESSION_KEY,
@@ -3151,229 +1595,116 @@ function saveSession(token) {
     );
 }
 
-
 function loadSession() {
-
     try {
-
-        const raw =
-            localStorage.getItem(
-                SESSION_KEY
-            );
+        const raw = localStorage.getItem(SESSION_KEY);
 
         if (!raw) {
-
             session = null;
-
             return;
         }
 
-        const parsed =
-            JSON.parse(raw);
+        const parsed = JSON.parse(raw);
 
-        if (
-            typeof parsed === "string"
-        ) {
-
-            session = {
-                token: parsed
-            };
-
+        if (typeof parsed === "string") {
+            session = { token: parsed };
         } else if (
             parsed &&
-            typeof parsed.token === "string"
+            typeof parsed.token === "string" &&
+            parsed.token.trim()
         ) {
-
             session = parsed;
-
         } else {
-
             session = null;
-
-            localStorage.removeItem(
-                SESSION_KEY
-            );
+            localStorage.removeItem(SESSION_KEY);
         }
-
     } catch {
-
         session = null;
-
-        localStorage.removeItem(
-            SESSION_KEY
-        );
+        localStorage.removeItem(SESSION_KEY);
     }
 }
 
-
 function clearSession() {
-
     session = null;
-
-    localStorage.removeItem(
-        SESSION_KEY
-    );
+    localStorage.removeItem(SESSION_KEY);
 }
 
 
-/* =========================================================
+/* ======================================================
    PAGE STATE
-========================================================= */
+====================================================== */
 
 function showLogin() {
-
-    $("loginPage")
-        .classList.remove("hidden");
-
-    $("dashboardPage")
-        .classList.add("hidden");
-
-    $("aiFab")
-        .classList.add("hidden");
-
-    $("aiPanel")
-        .classList.add("hidden");
+    $("loginPage").classList.remove("hidden");
+    $("dashboardPage").classList.add("hidden");
 }
-
 
 function showDashboard() {
-
-    $("loginPage")
-        .classList.add("hidden");
-
-    $("dashboardPage")
-        .classList.remove("hidden");
-
-    $("aiFab")
-        .classList.remove("hidden");
+    $("loginPage").classList.add("hidden");
+    $("dashboardPage").classList.remove("hidden");
 }
-
-
-/* =========================================================
-   LOADING
-========================================================= */
 
 function showLoading(message) {
-
-    $("loadingText").textContent =
-        message || "Loading...";
-
-    $("loading")
-        .classList.remove("hidden");
+    $("loadingText").textContent = message || "Loading...";
+    $("loading").classList.remove("hidden");
 }
-
 
 function hideLoading() {
-
-    $("loading")
-        .classList.add("hidden");
+    $("loading").classList.add("hidden");
 }
-
-
-/* =========================================================
-   LOGIN ERROR
-========================================================= */
 
 function showLoginError(message) {
-
-    const box =
-        $("loginError");
-
-    box.textContent =
-        message || "Unable to sign in.";
-
-    box.style.display = "block";
+    $("loginError").textContent = message || "Unable to sign in.";
+    $("loginError").style.display = "block";
 }
-
 
 function clearLoginError() {
-
-    $("loginError")
-        .style.display = "none";
-
-    $("loginError")
-        .textContent = "";
+    $("loginError").textContent = "";
+    $("loginError").style.display = "none";
 }
 
 
-/* =========================================================
-   API
-========================================================= */
+/* ======================================================
+   OWNER PORTAL API
+====================================================== */
 
-async function api(
-    action,
-    payload = {}
-) {
+async function api(action, payload = {}) {
+    const response = await fetch(OWNER_FUNCTION_URL, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            action,
+            ...payload
+        }),
+        cache: "no-store"
+    });
 
-    const response =
-        await fetch(
-            OWNER_FUNCTION_URL,
-            {
-                method: "POST",
-
-                headers: {
-                    "Content-Type":
-                        "application/json"
-                },
-
-                body: JSON.stringify({
-                    action,
-                    ...payload
-                }),
-
-                cache: "no-store"
-            }
-        );
-
-    const text =
-        await response.text();
+    const raw = await response.text();
 
     let data;
 
     try {
-
-        data =
-            text
-                ? JSON.parse(text)
-                : {};
-
+        data = raw ? JSON.parse(raw) : {};
     } catch {
+        const error = new Error(
+            "The server returned an invalid response (" +
+            response.status + ")."
+        );
 
-        const error =
-            new Error(
-                "The server returned an invalid response (" +
-                response.status +
-                ")."
-            );
-
-        error.status =
-            response.status;
-
+        error.status = response.status;
         throw error;
     }
 
-    if (
-        !response.ok ||
-        data?.success === false
-    ) {
-
-        const errorMessage =
+    if (!response.ok || data?.success === false) {
+        const error = new Error(
             data?.error ||
             data?.message ||
-            (
-                "Request failed (" +
-                response.status +
-                ")."
-            );
+            `Request failed (${response.status}).`
+        );
 
-        const error =
-            new Error(
-                errorMessage
-            );
-
-        error.status =
-            response.status;
-
+        error.status = response.status;
         throw error;
     }
 
@@ -3381,64 +1712,34 @@ async function api(
 }
 
 
-/* =========================================================
+/* ======================================================
    LOGIN
-========================================================= */
+====================================================== */
 
-async function login(
-    phone,
-    password
-) {
-
-    const data =
-        await api(
-            "login",
-            {
-                phone,
-                password
-            }
-        );
+async function login(phone, password) {
+    const data = await api("login", {
+        phone,
+        password
+    });
 
     let token = null;
 
-    if (
-        typeof data?.session ===
-        "string"
-    ) {
-
-        token =
-            data.session;
-
+    if (typeof data?.session === "string") {
+        token = data.session;
     } else if (
         data?.session &&
-        typeof data.session.token ===
-        "string"
+        typeof data.session.token === "string"
     ) {
-
-        token =
-            data.session.token;
-
-    } else if (
-        typeof data?.token ===
-        "string"
-    ) {
-
-        token =
-            data.token;
+        token = data.session.token;
+    } else if (typeof data?.token === "string") {
+        token = data.token;
     }
 
-    if (
-        !token ||
-        !token.trim()
-    ) {
-
-        console.error(
-            "LOGIN RESPONSE:",
-            data
-        );
+    if (!token || !token.trim()) {
+        console.error("OWNER LOGIN RESPONSE:", data);
 
         throw new Error(
-            "Login succeeded but no secure session was returned."
+            "The server did not return a secure login session."
         );
     }
 
@@ -3448,1473 +1749,554 @@ async function login(
 }
 
 
-/* =========================================================
-   DASHBOARD
-========================================================= */
+/* ======================================================
+   LOAD DASHBOARD
+====================================================== */
 
 async function loadDashboard() {
+    if (requestInProgress) return;
 
     if (!session?.token) {
-
         showLogin();
-
         return;
     }
 
-    showLoading(
-        "Loading your business data..."
-    );
+    requestInProgress = true;
+
+    $("refreshButton").disabled = true;
+    $("heroRefreshButton").disabled = true;
+
+    showLoading("Loading your business information...");
 
     try {
+        const data = await api("dashboard", {
+            session: session.token
+        });
 
-        const data =
-            await api(
-                "dashboard",
-                {
-                    session:
-                        session.token
-                }
-            );
-
-        dashboardData =
-            data;
+        dashboardData = data;
 
         renderDashboard(data);
 
         showDashboard();
 
+        $("lastUpdated").textContent =
+            "Updated " +
+            new Date().toLocaleTimeString("en-KE", {
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+
     } catch (error) {
+        console.error("OWNER DASHBOARD ERROR:", error);
 
-        console.error(
-            "OWNER PORTAL DASHBOARD ERROR:",
-            error
-        );
-
-        if (
-            error.status === 401
-        ) {
-
+        if (error.status === 401) {
             clearSession();
-
             showLogin();
 
             showLoginError(
-                "Your session has expired. Please log in again."
+                "Your session has expired. Please sign in again."
             );
-
         } else {
-
             alert(
                 error.message ||
-                "Unable to load dashboard."
+                "Unable to load the Owner Portal dashboard."
             );
         }
 
     } finally {
+        requestInProgress = false;
+
+        $("refreshButton").disabled = false;
+        $("heroRefreshButton").disabled = false;
 
         hideLoading();
     }
 }
 
 
-/* =========================================================
-   RENDER DASHBOARD
-========================================================= */
+/* ======================================================
+   SUMMARY CARDS
+====================================================== */
 
-function renderDashboard(data) {
+function renderSummary(summary = {}) {
+    const cards = [
+        {
+            label: "Today's Sales",
+            value: money(summary.todaySales),
+            note: `${integer(summary.todayTransactions)} transaction(s)`,
+            icon: "↗",
+            color: "cyan"
+        },
+        {
+            label: "Today's Profit",
+            value: money(summary.todayProfit),
+            note: "Profit recorded today",
+            icon: "◈",
+            color: "green"
+        },
+        {
+            label: "Total Sales",
+            value: money(summary.totalSales),
+            note: `${integer(summary.totalTransactions)} transactions`,
+            icon: "▤",
+            color: ""
+        },
+        {
+            label: "Stock Value",
+            value: money(summary.inventoryValue),
+            note: `${integer(summary.productCount)} products`,
+            icon: "▦",
+            color: "orange"
+        },
+        {
+            label: "Total Expenses",
+            value: money(summary.totalExpenses),
+            note: "All recorded expenses",
+            icon: "−",
+            color: "orange"
+        },
+        {
+            label: "Total Profit",
+            value: money(summary.totalProfit),
+            note: "Overall recorded profit",
+            icon: "⌁",
+            color: "green"
+        },
+        {
+            label: "Products",
+            value: integer(summary.productCount),
+            note: "Products in inventory",
+            icon: "▧",
+            color: "cyan"
+        },
+        {
+            label: "Cashiers & Staff",
+            value: integer(summary.staffCount),
+            note: "Registered staff",
+            icon: "♙",
+            color: ""
+        }
+    ];
 
-    const business =
-        data?.business || {};
-
-    const summary =
-        data?.summary || {};
-
-    const subscription =
-        data?.subscription || {};
-
-    const backup =
-        data?.backup || {};
-
-
-    /* -----------------------------------------------------
-       OWNER
-    ----------------------------------------------------- */
-
-    $("ownerLabel").textContent =
-        business.phone ||
-        "Owner";
-
-
-    /* -----------------------------------------------------
-       HERO
-    ----------------------------------------------------- */
-
-    $("businessTitle").textContent =
-        business.name ||
-        "SmartPOS Business";
-
-    $("businessSubtitle").textContent =
-        business.email
-            ? business.email
-            : "Your SmartPOS business overview";
-
-
-    /* -----------------------------------------------------
-       SUMMARY
-    ----------------------------------------------------- */
-
-    $("summaryCards").innerHTML = `
-
-        <article class="summary-card">
-
-            <div class="summary-card-top">
-
-                <span class="summary-card-label">
-                    Today's Sales
-                </span>
-
-                <div class="summary-icon">
-
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                    >
-                        <path d="M3 3v18h18"></path>
-                        <path d="M7 16l4-5 3 3 5-7"></path>
-                    </svg>
-
-                </div>
-
+    $("summaryCards").innerHTML = cards.map(card => `
+        <article class="stat-card">
+            <div class="stat-top">
+                <span class="stat-label">${escapeHTML(card.label)}</span>
+                <span class="stat-icon ${card.color}">${card.icon}</span>
             </div>
 
-            <div class="summary-card-value">
-                ${money(summary.todaySales)}
-            </div>
-
-            <div class="summary-card-meta">
-                ${integer(summary.todayTransactions)}
-                transaction(s)
-            </div>
-
+            <div class="stat-value">${escapeHTML(card.value)}</div>
+            <div class="stat-note">${escapeHTML(card.note)}</div>
         </article>
+    `).join("");
+}
 
 
-        <article class="summary-card">
+/* ======================================================
+   PERFORMANCE GRAPH
+   Uses the actual recentSales returned by the server.
+   No sample or fabricated transactions are added.
+====================================================== */
 
-            <div class="summary-card-top">
+function renderPerformanceChart(sales) {
+    const container = $("chartContainer");
 
-                <span class="summary-card-label">
-                    Today's Profit
-                </span>
-
-                <div class="summary-icon">
-
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                    >
-                        <path d="M12 1v22"></path>
-                        <path
-                            d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"
-                        ></path>
-                    </svg>
-
-                </div>
-
+    if (!Array.isArray(sales) || sales.length === 0) {
+        container.innerHTML = `
+            <div class="chart-empty">
+                No recent sales records are available to plot yet.
             </div>
-
-            <div class="summary-card-value">
-                ${money(summary.todayProfit)}
-            </div>
-
-            <div class="summary-card-meta">
-                Profit generated today
-            </div>
-
-        </article>
-
-
-        <article class="summary-card">
-
-            <div class="summary-card-top">
-
-                <span class="summary-card-label">
-                    Total Sales
-                </span>
-
-                <div class="summary-icon">
-
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                    >
-                        <rect
-                            x="3"
-                            y="3"
-                            width="18"
-                            height="18"
-                            rx="2"
-                        ></rect>
-
-                        <path d="M7 8h10"></path>
-                        <path d="M7 12h10"></path>
-                        <path d="M7 16h6"></path>
-                    </svg>
-
-                </div>
-
-            </div>
-
-            <div class="summary-card-value">
-                ${money(summary.totalSales)}
-            </div>
-
-            <div class="summary-card-meta">
-                ${integer(summary.totalTransactions)}
-                transaction(s)
-            </div>
-
-        </article>
-
-
-        <article class="summary-card">
-
-            <div class="summary-card-top">
-
-                <span class="summary-card-label">
-                    Stock Value
-                </span>
-
-                <div class="summary-icon">
-
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                    >
-                        <path d="M3 9l9-5 9 5-9 5-9-5z"></path>
-                        <path d="M3 15l9 5 9-5"></path>
-                    </svg>
-
-                </div>
-
-            </div>
-
-            <div class="summary-card-value">
-                ${money(summary.inventoryValue)}
-            </div>
-
-            <div class="summary-card-meta">
-                ${integer(summary.productCount)}
-                product(s)
-            </div>
-
-        </article>
-
-
-        <article class="summary-card">
-
-            <div class="summary-card-top">
-
-                <span class="summary-card-label">
-                    Total Expenses
-                </span>
-
-                <div class="summary-icon">
-
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                    >
-                        <path d="M12 1v22"></path>
-                        <path
-                            d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"
-                        ></path>
-                    </svg>
-
-                </div>
-
-            </div>
-
-            <div class="summary-card-value">
-                ${money(summary.totalExpenses)}
-            </div>
-
-            <div class="summary-card-meta">
-                All recorded expenses
-            </div>
-
-        </article>
-
-
-        <article class="summary-card">
-
-            <div class="summary-card-top">
-
-                <span class="summary-card-label">
-                    Today's Expenses
-                </span>
-
-                <div class="summary-icon">
-
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                    >
-                        <path d="M12 1v22"></path>
-                        <path
-                            d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"
-                        ></path>
-                    </svg>
-
-                </div>
-
-            </div>
-
-            <div class="summary-card-value">
-                ${money(summary.todayExpenses)}
-            </div>
-
-            <div class="summary-card-meta">
-                Expenses recorded today
-            </div>
-
-        </article>
-
-
-        <article class="summary-card">
-
-            <div class="summary-card-top">
-
-                <span class="summary-card-label">
-                    Total Profit
-                </span>
-
-                <div class="summary-icon">
-
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                    >
-                        <path d="M3 3v18h18"></path>
-                        <path d="M7 16l4-5 3 3 5-7"></path>
-                    </svg>
-
-                </div>
-
-            </div>
-
-            <div class="summary-card-value">
-                ${money(summary.totalProfit)}
-            </div>
-
-            <div class="summary-card-meta">
-                Overall recorded profit
-            </div>
-
-        </article>
-
-
-        <article class="summary-card">
-
-            <div class="summary-card-top">
-
-                <span class="summary-card-label">
-                    Staff
-                </span>
-
-                <div class="summary-icon">
-
-                    <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                    >
-                        <path d="M20 21a8 8 0 0 0-16 0"></path>
-                        <circle cx="12" cy="7" r="4"></circle>
-                    </svg>
-
-                </div>
-
-            </div>
-
-            <div class="summary-card-value">
-                ${integer(summary.staffCount)}
-            </div>
-
-            <div class="summary-card-meta">
-                Cashiers and staff
-            </div>
-
-        </article>
-    `;
-
-
-    /* -----------------------------------------------------
-       BUSINESS INFORMATION
-    ----------------------------------------------------- */
-
-    $("businessInfo").innerHTML = `
-
-        <div class="info-grid">
-
-            <div class="info-item">
-                <span class="label">Business Name</span>
-                <span class="value">
-                    ${escapeHTML(
-                        business.name || "—"
-                    )}
-                </span>
-            </div>
-
-            <div class="info-item">
-                <span class="label">Email</span>
-                <span class="value">
-                    ${escapeHTML(
-                        business.email || "—"
-                    )}
-                </span>
-            </div>
-
-            <div class="info-item">
-                <span class="label">Phone</span>
-                <span class="value">
-                    ${escapeHTML(
-                        business.phone || "—"
-                    )}
-                </span>
-            </div>
-
-            <div class="info-item">
-                <span class="label">Address</span>
-                <span class="value">
-                    ${escapeHTML(
-                        business.address || "—"
-                    )}
-                </span>
-            </div>
-
-        </div>
-    `;
-
-
-    /* -----------------------------------------------------
-       SUBSCRIPTION
-    ----------------------------------------------------- */
-
-    const subscriptionStatus =
-        String(
-            subscription.status ||
-            ""
-        ).toUpperCase();
-
-    const subscriptionClass =
-        subscriptionStatus === "ACTIVE"
-            ? "success"
-            : (
-                subscriptionStatus === "EXPIRED"
-                    ? "danger"
-                    : "warning"
-            );
-
-    $("subscriptionInfo").innerHTML = `
-
-        <div class="subscription-card">
-
-            <div class="subscription-main">
-
-                <div>
-
-                    <div class="subscription-plan">
-                        ${escapeHTML(
-                            subscription.plan ||
-                            "SmartPOS"
-                        )}
-                    </div>
-
-                    <div class="subscription-price">
-                        ${money(
-                            subscription.monthlyPrice
-                        )}
-                        / month
-                    </div>
-
-                </div>
-
-                <span class="badge ${subscriptionClass}">
-                    ${escapeHTML(
-                        subscription.status ||
-                        "UNKNOWN"
-                    )}
-                </span>
-
-            </div>
-
-            <div class="subscription-row">
-
-                <span>
-                    License Key
-                </span>
-
-                <strong>
-                    ${escapeHTML(
-                        subscription.licenseKey ||
-                        "—"
-                    )}
-                </strong>
-
-            </div>
-
-            <div class="subscription-row">
-
-                <span>
-                    Expires
-                </span>
-
-                <strong>
-                    ${formatDate(
-                        subscription.expiresAt
-                    )}
-                </strong>
-
-            </div>
-
-        </div>
-    `;
-
-
-    /* -----------------------------------------------------
-       SALES
-    ----------------------------------------------------- */
-
-    const sales =
-        Array.isArray(
-            data?.recentSales
-        )
-            ? data.recentSales
-            : [];
-
-    if (!sales.length) {
-
-        $("salesTable").innerHTML =
-            `<div class="no-data">
-                No sales data available.
-            </div>`;
-
-    } else {
-
-        $("salesTable").innerHTML = `
-
-            <table>
-
-                <thead>
-
-                    <tr>
-                        <th>Date</th>
-                        <th>Amount</th>
-                        <th>Profit</th>
-                        <th>Payment</th>
-                    </tr>
-
-                </thead>
-
-                <tbody>
-
-                    ${sales.map(
-                        sale => `
-
-                        <tr>
-
-                            <td>
-                                ${formatDate(
-                                    sale.date
-                                )}
-                            </td>
-
-                            <td>
-                                <strong>
-                                    ${money(
-                                        sale.amount
-                                    )}
-                                </strong>
-                            </td>
-
-                            <td>
-                                ${money(
-                                    sale.profit
-                                )}
-                            </td>
-
-                            <td>
-                                <span class="badge blue">
-                                    ${escapeHTML(
-                                        sale.paymentMethod ||
-                                        "—"
-                                    )}
-                                </span>
-                            </td>
-
-                        </tr>
-
-                    `
-                    ).join("")}
-
-                </tbody>
-
-            </table>
         `;
+        return;
     }
 
+    const days = [];
 
-    /* -----------------------------------------------------
-       INVENTORY
-    ----------------------------------------------------- */
+    for (let offset = 6; offset >= 0; offset--) {
+        const date = new Date();
+        date.setHours(0, 0, 0, 0);
+        date.setDate(date.getDate() - offset);
 
-    const inventory =
-        Array.isArray(
-            data?.inventory
-        )
-            ? data.inventory
-            : [];
-
-    if (!inventory.length) {
-
-        $("inventoryTable").innerHTML =
-            `<div class="no-data">
-                No inventory data available.
-            </div>`;
-
-    } else {
-
-        $("inventoryTable").innerHTML = `
-
-            <table>
-
-                <thead>
-
-                    <tr>
-                        <th>Product</th>
-                        <th>Category</th>
-                        <th>Selling Price</th>
-                        <th>Buying Price</th>
-                        <th>Stock</th>
-                        <th>Stock Value</th>
-                    </tr>
-
-                </thead>
-
-                <tbody>
-
-                    ${inventory.map(
-                        product => {
-
-                            const stock =
-                                numberValue(
-                                    product.stock
-                                );
-
-                            const stockClass =
-                                stock <= 0
-                                    ? "danger"
-                                    : (
-                                        stock <= 5
-                                            ? "warning"
-                                            : "success"
-                                    );
-
-                            return `
-
-                                <tr>
-
-                                    <td>
-                                        <strong>
-                                            ${escapeHTML(
-                                                product.name ||
-                                                "—"
-                                            )}
-                                        </strong>
-                                    </td>
-
-                                    <td>
-                                        ${escapeHTML(
-                                            product.category ||
-                                            "—"
-                                        )}
-                                    </td>
-
-                                    <td>
-                                        ${money(
-                                            product.sellingPrice
-                                        )}
-                                    </td>
-
-                                    <td>
-                                        ${money(
-                                            product.buyingPrice
-                                        )}
-                                    </td>
-
-                                    <td>
-
-                                        <span class="badge ${stockClass}">
-                                            ${integer(stock)}
-                                        </span>
-
-                                    </td>
-
-                                    <td>
-                                        ${money(
-                                            product.stockValue
-                                        )}
-                                    </td>
-
-                                </tr>
-
-                            `;
-                        }
-                    ).join("")}
-
-                </tbody>
-
-            </table>
-        `;
+        days.push({
+            key: localDateKey(date),
+            label: date.toLocaleDateString("en-KE", {
+                weekday: "short"
+            }),
+            sales: 0,
+            profit: 0
+        });
     }
 
+    const lookup = new Map(
+        days.map(day => [day.key, day])
+    );
 
-    /* -----------------------------------------------------
-       EXPENSES
-    ----------------------------------------------------- */
+    sales.forEach(sale => {
+        if (!sale?.date) return;
 
-    const expenses =
-        Array.isArray(
-            data?.expenses
-        )
-            ? data.expenses
-            : [];
+        const date = new Date(sale.date);
+        if (Number.isNaN(date.getTime())) return;
 
-    if (!expenses.length) {
+        const key = localDateKey(date);
+        const day = lookup.get(key);
 
-        $("expensesTable").innerHTML =
-            `<div class="no-data">
-                No expense records available.
-            </div>`;
+        if (!day) return;
 
-    } else {
+        day.sales += numberValue(sale.amount);
+        day.profit += numberValue(sale.profit);
+    });
 
-        $("expensesTable").innerHTML = `
+    const width = 760;
+    const height = 220;
+    const left = 42;
+    const right = 15;
+    const top = 18;
+    const bottom = 35;
 
-            <table>
+    const chartWidth = width - left - right;
+    const chartHeight = height - top - bottom;
 
-                <thead>
+    const maxSales = Math.max(
+        1,
+        ...days.map(day => day.sales)
+    );
 
-                    <tr>
-                        <th>Date</th>
-                        <th>Description</th>
-                        <th>Amount</th>
-                    </tr>
+    const maxProfit = Math.max(
+        1,
+        ...days.map(day => day.profit)
+    );
 
-                </thead>
+    const x = index =>
+        left + (chartWidth * index / 6);
 
-                <tbody>
+    const ySales = value =>
+        top + chartHeight -
+        (value / maxSales) * chartHeight;
 
-                    ${expenses.map(
-                        expense => `
+    const yProfit = value =>
+        top + chartHeight -
+        (value / maxProfit) * chartHeight;
 
-                        <tr>
+    const salesPoints = days.map((day, index) =>
+        `${x(index)},${ySales(day.sales)}`
+    ).join(" ");
 
-                            <td>
-                                ${formatDate(
-                                    expense.date
-                                )}
-                            </td>
+    const profitPoints = days.map((day, index) =>
+        `${x(index)},${yProfit(day.profit)}`
+    ).join(" ");
 
-                            <td>
-                                ${escapeHTML(
-                                    expense.description ||
-                                    "—"
-                                )}
-                            </td>
+    const gridLines = [0, 1, 2, 3].map(index => {
+        const y = top + (chartHeight * index / 3);
 
-                            <td>
-                                <strong>
-                                    ${money(
-                                        expense.amount
-                                    )}
-                                </strong>
-                            </td>
-
-                        </tr>
-
-                    `
-                    ).join("")}
-
-                </tbody>
-
-            </table>
+        return `
+            <line
+                x1="${left}"
+                y1="${y}"
+                x2="${width - right}"
+                y2="${y}"
+                stroke="#edf0f6"
+                stroke-width="1"
+                stroke-dasharray="4 5"
+            />
         `;
-    }
+    }).join("");
 
+    const labels = days.map((day, index) => `
+        <text
+            x="${x(index)}"
+            y="${height - 9}"
+            fill="#929bad"
+            text-anchor="middle"
+            font-size="10"
+        >${escapeHTML(day.label)}</text>
+    `).join("");
 
-    /* -----------------------------------------------------
-       STAFF
-    ----------------------------------------------------- */
+    const salesDots = days.map((day, index) => `
+        <circle
+            cx="${x(index)}"
+            cy="${ySales(day.sales)}"
+            r="4"
+            fill="#635bff"
+            stroke="white"
+            stroke-width="2"
+        >
+            <title>${escapeHTML(day.label)}: Sales ${money(day.sales)}</title>
+        </circle>
+    `).join("");
 
-    const staff =
-        Array.isArray(
-            data?.staff
-        )
-            ? data.staff
-            : [];
+    const profitDots = days.map((day, index) => `
+        <circle
+            cx="${x(index)}"
+            cy="${yProfit(day.profit)}"
+            r="4"
+            fill="#06b6d4"
+            stroke="white"
+            stroke-width="2"
+        >
+            <title>${escapeHTML(day.label)}: Profit ${money(day.profit)}</title>
+        </circle>
+    `).join("");
 
-    if (!staff.length) {
+    container.innerHTML = `
+        <svg
+            id="performanceChart"
+            viewBox="0 0 ${width} ${height}"
+            role="img"
+            aria-label="Seven day sales and profit trend"
+        >
+            ${gridLines}
 
-        $("staffTable").innerHTML =
-            `<div class="no-data">
-                No staff records available.
-            </div>`;
+            <polyline
+                points="${salesPoints}"
+                fill="none"
+                stroke="#635bff"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            />
 
-    } else {
+            <polyline
+                points="${profitPoints}"
+                fill="none"
+                stroke="#06b6d4"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            />
 
-        $("staffTable").innerHTML = `
-
-            <table>
-
-                <thead>
-
-                    <tr>
-                        <th>Name</th>
-                        <th>Phone</th>
-                        <th>Role</th>
-                        <th>Status</th>
-                    </tr>
-
-                </thead>
-
-                <tbody>
-
-                    ${staff.map(
-                        member => {
-
-                            const status =
-                                String(
-                                    member.status ||
-                                    ""
-                                ).toUpperCase();
-
-                            const statusClass =
-                                status === "ACTIVE"
-                                    ? "success"
-                                    : "warning";
-
-                            return `
-
-                                <tr>
-
-                                    <td>
-                                        <strong>
-                                            ${escapeHTML(
-                                                member.name ||
-                                                "—"
-                                            )}
-                                        </strong>
-                                    </td>
-
-                                    <td>
-                                        ${escapeHTML(
-                                            member.phone ||
-                                            "—"
-                                        )}
-                                    </td>
-
-                                    <td>
-                                        ${escapeHTML(
-                                            member.role ||
-                                            "—"
-                                        )}
-                                    </td>
-
-                                    <td>
-
-                                        <span class="badge ${statusClass}">
-                                            ${escapeHTML(
-                                                member.status ||
-                                                "—"
-                                            )}
-                                        </span>
-
-                                    </td>
-
-                                </tr>
-
-                            `;
-                        }
-                    ).join("")}
-
-                </tbody>
-
-            </table>
-        `;
-    }
-
-
-    /* -----------------------------------------------------
-       BACKUP
-    ----------------------------------------------------- */
-
-    $("backupFooter").innerHTML = `
-
-        <span>
-
-            <strong>
-                ✓ Backup connected
-            </strong>
-
-            &nbsp; Your latest available
-            SmartPOS backup has been loaded.
-
-        </span>
-
-        <span>
-            ${formatDate(
-                backup.backupDate
-            )}
-        </span>
-
+            ${salesDots}
+            ${profitDots}
+            ${labels}
+        </svg>
     `;
 }
 
 
-/* =========================================================
+/* ======================================================
+   SUBSCRIPTION
+====================================================== */
+
+function renderSubscription(subscription = {}) {
+    const status = String(
+        subscription.status || "UNKNOWN"
+    ).toUpperCase();
+
+    let statusClass = "warning";
+
+    if (status === "ACTIVE") {
+        statusClass = "success";
+    } else if (
+        status === "EXPIRED" ||
+        status === "SUSPENDED" ||
+        status === "INACTIVE"
+    ) {
+        statusClass = "danger";
+    }
+
+    $("subscriptionInfo").innerHTML = `
+        <div class="plan-top">
+            <div>
+                <div class="plan-name">
+                    ${escapeHTML(subscription.plan || "SmartPOS")}
+                </div>
+
+                <div class="plan-price">
+                    ${money(subscription.monthlyPrice)} / month
+                </div>
+            </div>
+
+            <span class="status-badge ${statusClass}">
+                ${escapeHTML(status)}
+            </span>
+        </div>
+
+        <div class="subscription-detail">
+            <span>License Key</span>
+            <strong>${escapeHTML(subscription.licenseKey || "—")}</strong>
+        </div>
+
+        <div class="subscription-detail">
+            <span>Valid Until</span>
+            <strong>${formatDate(subscription.expiresAt)}</strong>
+        </div>
+
+        <a class="subscription-link" href="monthlysubscription.html">
+            Manage Subscription →
+        </a>
+    `;
+}
+
+
+/* ======================================================
+   RECENT SALES TABLE
+====================================================== */
+
+function renderRecentSales(sales) {
+    if (!Array.isArray(sales) || sales.length === 0) {
+        $("salesTable").innerHTML = `
+            <div class="empty-row">
+                No recent sales records available.
+            </div>
+        `;
+        return;
+    }
+
+    $("salesTable").innerHTML = `
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Sale Amount</th>
+                    <th>Profit</th>
+                    <th>Payment Method</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                ${sales.slice(0, 8).map(sale => `
+                    <tr>
+                        <td>${formatDate(sale.date)}</td>
+                        <td><strong>${money(sale.amount)}</strong></td>
+                        <td>${money(sale.profit)}</td>
+                        <td>${escapeHTML(sale.paymentMethod || "—")}</td>
+                    </tr>
+                `).join("")}
+            </tbody>
+        </table>
+    `;
+}
+
+
+/* ======================================================
+   RENDER ALL DASHBOARD DATA
+====================================================== */
+
+function renderDashboard(data) {
+    const business = data?.business || {};
+    const summary = data?.summary || {};
+    const subscription = data?.subscription || {};
+
+    $("businessTitle").textContent =
+        business.name || "Your Business";
+
+    $("businessSubtitle").textContent =
+        "Welcome to your business overview. Here is your latest performance.";
+
+    $("topBusinessName").textContent =
+        business.name || "Your business overview";
+
+    renderSummary(summary);
+    renderSubscription(subscription);
+
+    const sales = Array.isArray(data?.recentSales)
+        ? data.recentSales
+        : [];
+
+    renderRecentSales(sales);
+    renderPerformanceChart(sales);
+}
+
+
+/* ======================================================
    LOGOUT
-========================================================= */
+====================================================== */
 
 function logout() {
+    const confirmLogout = confirm(
+        "Are you sure you want to log out of the Owner Portal?"
+    );
+
+    if (!confirmLogout) return;
 
     clearSession();
-
     dashboardData = null;
-
-    closeAI();
-
-    showLogin();
 
     $("phone").value = "";
     $("password").value = "";
 
     clearLoginError();
+    showLogin();
 
-    $("phone").focus();
-}
-
-
-/* =========================================================
-   SCROLL
-========================================================= */
-
-function scrollToSection(id) {
-
-    const element =
-        document.getElementById(id);
-
-    if (!element) {
-        return;
-    }
-
-    element.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
     });
 }
 
 
-/* =========================================================
-   SMARTPOS AI
-========================================================= */
+/* ======================================================
+   EVENT LISTENERS
+====================================================== */
 
-function openAI() {
+$("loginForm").addEventListener("submit", async event => {
+    event.preventDefault();
 
-    if (!session?.token) {
+    clearLoginError();
 
+    const phone = $("phone").value.trim();
+    const password = $("password").value;
+
+    if (!phone || !password) {
+        showLoginError("Enter your administrator phone number and password.");
         return;
     }
 
-    $("aiPanel")
-        .classList.remove("hidden");
+    const button = $("loginButton");
 
-    $("aiFab")
-        .classList.add("hidden");
+    button.disabled = true;
+    button.textContent = "Signing in...";
 
-    setTimeout(
-        () => $("aiInput").focus(),
-        100
-    );
-}
-
-
-function closeAI() {
-
-    $("aiPanel")
-        .classList.add("hidden");
-
-    if (
-        session?.token &&
-        !$("dashboardPage")
-            .classList.contains("hidden")
-    ) {
-
-        $("aiFab")
-            .classList.remove("hidden");
-    }
-}
-
-
-function toggleAI() {
-
-    if (
-        $("aiPanel")
-            .classList.contains("hidden")
-    ) {
-
-        openAI();
-
-    } else {
-
-        closeAI();
-    }
-}
-
-
-function addAIMessage(
-    message,
-    type = "bot"
-) {
-
-    const box =
-        $("aiMessages");
-
-    const div =
-        document.createElement("div");
-
-    div.className =
-        "ai-message " + type;
-
-    div.textContent =
-        message;
-
-    box.appendChild(div);
-
-    box.scrollTop =
-        box.scrollHeight;
-
-    return div;
-}
-
-
-/*
-    Sends a request to the SmartPOS AI
-    Edge Function.
-
-    The dashboard session is included so
-    the AI function can optionally use
-    authenticated business context.
-*/
-
-async function sendAIMessage() {
-
-    if (aiBusy) {
-        return;
-    }
-
-    const input =
-        $("aiInput");
-
-    const message =
-        input.value.trim();
-
-    if (!message) {
-        return;
-    }
-
-    if (message.length > 2000) {
-
-        addAIMessage(
-            "Your message is too long. Please keep it under 2000 characters.",
-            "bot"
-        );
-
-        return;
-    }
-
-    addAIMessage(
-        message,
-        "user"
-    );
-
-    input.value = "";
-
-    autoResizeAIInput();
-
-    aiBusy = true;
-
-    $("aiSend").disabled =
-        true;
-
-    const typing =
-        addAIMessage(
-            "SmartPOS AI is thinking...",
-            "bot"
-        );
-
-    typing.classList.add(
-        "typing"
-    );
+    showLoading("Verifying your Owner Portal login...");
 
     try {
+        await login(phone, password);
 
-        const response =
-            await fetch(
-                SMARTPOS_AI_URL,
-                {
-                    method: "POST",
+        $("password").value = "";
 
-                    headers: {
-                        "Content-Type":
-                            "application/json"
-                    },
-
-                    body: JSON.stringify({
-
-                        /*
-                         * Main user question.
-                         */
-                        message: message,
-
-                        /*
-                         * Current Owner Portal
-                         * session.
-                         */
-                        session:
-                            session?.token || null,
-
-                        /*
-                         * Helpful context from
-                         * the already loaded
-                         * Owner Portal.
-                         *
-                         * The AI backend can
-                         * ignore these fields
-                         * if it does not need them.
-                         */
-                        context: {
-
-                            business:
-                                dashboardData?.business ||
-                                null,
-
-                            summary:
-                                dashboardData?.summary ||
-                                null
-
-                        }
-
-                    }),
-
-                    cache: "no-store"
-                }
-            );
-
-        const raw =
-            await response.text();
-
-        let data = null;
-
-        try {
-
-            data =
-                raw
-                    ? JSON.parse(raw)
-                    : null;
-
-        } catch {
-
-            data = null;
-        }
-
-        if (!response.ok) {
-
-            const serverError =
-                data?.error ||
-                data?.message ||
-                raw ||
-                (
-                    "SmartPOS AI request failed (" +
-                    response.status +
-                    ")."
-                );
-
-            throw new Error(
-                serverError
-            );
-        }
-
-
-        /*
-         * Support common response names
-         * without changing the dashboard.
-         */
-        const answer =
-            data?.response ??
-            data?.reply ??
-            data?.answer ??
-            data?.message ??
-            data?.text ??
-            data?.content ??
-            (
-                typeof data === "string"
-                    ? data
-                    : null
-            );
-
-
-        typing.remove();
-
-
-        if (
-            answer &&
-            String(answer).trim()
-        ) {
-
-            addAIMessage(
-                String(answer),
-                "bot"
-            );
-
-        } else {
-
-            addAIMessage(
-                "SmartPOS AI returned an empty response. Please try your question again.",
-                "bot"
-            );
-        }
+        await loadDashboard();
 
     } catch (error) {
+        console.error("OWNER LOGIN ERROR:", error);
 
-        console.error(
-            "SMARTPOS AI ERROR:",
-            error
-        );
+        clearSession();
 
-        typing.remove();
-
-        addAIMessage(
-            "I could not connect to SmartPOS AI right now. Please check the AI Edge Function and try again.",
-            "bot"
+        showLoginError(
+            error.message ||
+            "Unable to sign in. Check your phone number and password."
         );
 
     } finally {
-
-        aiBusy = false;
-
-        $("aiSend").disabled =
-            false;
-
-        input.focus();
+        button.disabled = false;
+        button.textContent = "Sign In to Owner Portal";
+        hideLoading();
     }
-}
+});
 
 
-/* =========================================================
-   AI INPUT
-========================================================= */
+$("refreshButton").addEventListener("click", loadDashboard);
 
-function autoResizeAIInput() {
+$("heroRefreshButton").addEventListener("click", loadDashboard);
 
-    const input =
-        $("aiInput");
-
-    input.style.height =
-        "auto";
-
-    input.style.height =
-        Math.min(
-            input.scrollHeight,
-            100
-        ) + "px";
-}
+$("logoutButton").addEventListener("click", logout);
 
 
-/* =========================================================
-   EVENT LISTENERS
-========================================================= */
-
-$("loginForm")
-    .addEventListener(
-        "submit",
-        async event => {
-
-            event.preventDefault();
-
-            clearLoginError();
-
-            const phone =
-                $("phone")
-                    .value
-                    .trim();
-
-            const password =
-                $("password")
-                    .value;
-
-            if (!phone) {
-
-                showLoginError(
-                    "Please enter your SmartPOS administrator phone number."
-                );
-
-                return;
-            }
-
-            if (!password) {
-
-                showLoginError(
-                    "Please enter your SmartPOS administrator password."
-                );
-
-                return;
-            }
-
-            const button =
-                $("loginButton");
-
-            button.disabled =
-                true;
-
-            button.textContent =
-                "Signing in...";
-
-            showLoading(
-                "Securely signing you in..."
-            );
-
-            try {
-
-                await login(
-                    phone,
-                    password
-                );
-
-                $("password").value =
-                    "";
-
-                await loadDashboard();
-
-            } catch (error) {
-
-                console.error(
-                    "OWNER LOGIN ERROR:",
-                    error
-                );
-
-                clearSession();
-
-                showLoginError(
-                    error.message ||
-                    "Unable to sign in. Please check your phone number and password."
-                );
-
-            } finally {
-
-                button.disabled =
-                    false;
-
-                button.textContent =
-                    "Sign In Securely";
-
-                hideLoading();
-            }
-        }
-    );
-
-
-$("logoutButton")
-    .addEventListener(
-        "click",
-        logout
-    );
-
-
-$("refreshButton")
-    .addEventListener(
-        "click",
-        loadDashboard
-    );
-
-
-$("aiInput")
-    .addEventListener(
-        "input",
-        autoResizeAIInput
-    );
-
-
-$("aiInput")
-    .addEventListener(
-        "keydown",
-        event => {
-
-            if (
-                event.key === "Enter" &&
-                !event.shiftKey
-            ) {
-
-                event.preventDefault();
-
-                sendAIMessage();
-            }
-        }
-    );
-
-
-/* =========================================================
+/* ======================================================
    STARTUP
-========================================================= */
+====================================================== */
 
-document.addEventListener(
-    "DOMContentLoaded",
-    async () => {
+document.addEventListener("DOMContentLoaded", async () => {
+    loadSession();
 
-        loadSession();
+    if (session?.token) {
+        await loadDashboard();
+    } else {
+        showLogin();
 
-        if (session?.token) {
-
-            await loadDashboard();
-
-        } else {
-
-            showLogin();
-
-            setTimeout(
-                () => $("phone").focus(),
-                100
-            );
-        }
+        setTimeout(() => {
+            $("phone").focus();
+        }, 100);
     }
-);
-
+});
 </script>
 
 </body>

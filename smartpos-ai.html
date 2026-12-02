@@ -1,0 +1,2018 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>SmartPOS AI | Owner Portal</title>
+
+<style>
+:root {
+    --navy: #101827;
+    --primary: #635bff;
+    --primary-light: #eeedff;
+    --green: #16a36a;
+    --green-light: #e8f8f0;
+    --red: #e34d5b;
+    --bg: #f3f5fa;
+    --white: #fff;
+    --text: #172033;
+    --muted: #8992a5;
+    --border: #e8ebf2;
+    --shadow: 0 8px 28px rgba(20,31,56,.055);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+button, textarea {
+    font: inherit;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ======================================================
+   SIDEBAR
+====================================================== */
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 100;
+    width: 235px;
+    display: flex;
+    flex-direction: column;
+    padding: 23px 15px;
+    color: white;
+    background: var(--navy);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 2px 8px 24px;
+    border-bottom: 1px solid rgba(255,255,255,.09);
+}
+
+.brand-mark {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    border-radius: 13px;
+    color: white;
+    background: linear-gradient(135deg, var(--primary), #8e5bea);
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.brand strong {
+    display: block;
+    font-size: 15px;
+}
+
+.brand small {
+    display: block;
+    margin-top: 3px;
+    color: #9da8bd;
+    font-size: 10px;
+}
+
+.nav-label {
+    margin: 24px 10px 10px;
+    color: #77849a;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+.nav-list {
+    display: grid;
+    gap: 6px;
+}
+
+.nav-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px;
+    border-radius: 11px;
+    color: #aeb8c9;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .18s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: white;
+    background: rgba(255,255,255,.1);
+}
+
+.nav-link.active {
+    box-shadow: inset 3px 0 0 #8177ff;
+}
+
+.nav-icon {
+    width: 21px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 13px;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 13px;
+    background: rgba(255,255,255,.045);
+}
+
+.connection {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #e1e7f1;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.connection-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #29cf8c;
+    box-shadow: 0 0 0 4px rgba(41,207,140,.12);
+}
+
+.sidebar-bottom p {
+    margin-top: 7px;
+    color: #8e9bb0;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* ======================================================
+   MAIN AND TOPBAR
+====================================================== */
+
+.main {
+    min-height: 100vh;
+    margin-left: 235px;
+}
+
+.topbar {
+    min-height: 69px;
+    position: sticky;
+    top: 0;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 11px 29px;
+    background: rgba(255,255,255,.94);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+}
+
+.topbar-title strong {
+    display: block;
+    font-size: 14px;
+}
+
+.topbar-title span {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.top-button {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: white;
+    color: #536078;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.top-button:hover {
+    background: #f7f8fc;
+}
+
+.top-button.logout {
+    color: #d34554;
+}
+
+/* ======================================================
+   CONTENT
+====================================================== */
+
+.content {
+    width: min(100%, 1300px);
+    margin: auto;
+    padding: 24px 29px 35px;
+}
+
+.page-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 22px 25px;
+    border-radius: 18px;
+    color: white;
+    background:
+        radial-gradient(circle at 90% 20%, rgba(255,255,255,.17), transparent 26%),
+        linear-gradient(115deg, #33318d, #5852e9 58%, #7555df);
+    box-shadow: 0 13px 30px rgba(75,70,190,.15);
+}
+
+.intro-tag {
+    display: inline-block;
+    margin-bottom: 9px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.13);
+    color: #e9e7ff;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .7px;
+}
+
+.page-intro h1 {
+    font-size: clamp(22px, 3vw, 28px);
+    letter-spacing: -.7px;
+}
+
+.page-intro p {
+    margin-top: 7px;
+    color: #dedcff;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.intro-button {
+    min-height: 39px;
+    padding: 0 13px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 10px;
+    color: white;
+    background: rgba(255,255,255,.12);
+    font-size: 10px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+/* ======================================================
+   AI WORKSPACE
+====================================================== */
+
+.ai-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 255px;
+    gap: 15px;
+    margin-top: 17px;
+    align-items: stretch;
+}
+
+/* CHAT */
+
+.chat-panel {
+    min-width: 0;
+    height: min(690px, calc(100vh - 270px));
+    min-height: 490px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+.chat-header {
+    min-height: 67px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 17px;
+    border-bottom: 1px solid var(--border);
+}
+
+.ai-identity {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.ai-logo {
+    width: 41px;
+    height: 41px;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    color: white;
+    background: linear-gradient(135deg, var(--primary), #8d55ed);
+    font-size: 19px;
+    font-weight: 900;
+    box-shadow: 0 7px 18px rgba(99,91,255,.2);
+}
+
+.ai-identity strong {
+    display: block;
+    font-size: 12px;
+}
+
+.ai-identity small {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.ai-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #24b979;
+}
+
+.chat-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.chat-small-button {
+    min-height: 32px;
+    padding: 0 9px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: #68738a;
+    background: white;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.chat-small-button:hover {
+    background: #f7f8fc;
+}
+
+/* MESSAGES */
+
+.messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 21px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(99,91,255,.025), transparent 30%),
+        #fbfcff;
+    scroll-behavior: smooth;
+}
+
+.message-row {
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.message-row.user {
+    justify-content: flex-end;
+}
+
+.message-avatar {
+    width: 27px;
+    height: 27px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    border-radius: 9px;
+    color: white;
+    background: var(--primary);
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.message-row.user .message-avatar {
+    order: 2;
+    color: #4b45b2;
+    background: var(--primary-light);
+}
+
+.message-bubble {
+    max-width: min(82%, 600px);
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 15px 15px 15px 5px;
+    color: #465066;
+    background: white;
+    font-size: 11px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.message-row.user .message-bubble {
+    border: 0;
+    border-radius: 15px 15px 5px 15px;
+    color: white;
+    background: var(--primary);
+}
+
+.message-time {
+    display: block;
+    margin-top: 6px;
+    opacity: .65;
+    font-size: 8px;
+}
+
+.message-row.user .message-time {
+    text-align: right;
+}
+
+.typing-bubble {
+    min-width: 65px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.typing-bubble span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #9ca5b6;
+    animation: typing 1s infinite ease-in-out;
+}
+
+.typing-bubble span:nth-child(2) {
+    animation-delay: .15s;
+}
+
+.typing-bubble span:nth-child(3) {
+    animation-delay: .3s;
+}
+
+@keyframes typing {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: .5;
+    }
+    30% {
+        transform: translateY(-4px);
+        opacity: 1;
+    }
+}
+
+/* EMPTY / WELCOME */
+
+.welcome-message {
+    max-width: 560px;
+    margin: auto;
+    padding: 22px;
+    text-align: center;
+}
+
+.welcome-message .welcome-icon {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 14px;
+    border-radius: 17px;
+    color: white;
+    background: linear-gradient(135deg, var(--primary), #8d55ed);
+    font-size: 24px;
+    box-shadow: 0 10px 25px rgba(99,91,255,.2);
+}
+
+.welcome-message h2 {
+    font-size: 17px;
+    letter-spacing: -.3px;
+}
+
+.welcome-message p {
+    max-width: 410px;
+    margin: 8px auto 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* INPUT */
+
+.chat-input-area {
+    padding: 13px 15px 11px;
+    border-top: 1px solid var(--border);
+    background: white;
+}
+
+.input-wrap {
+    display: flex;
+    align-items: flex-end;
+    gap: 9px;
+    padding: 7px;
+    border: 1px solid #dfe3ed;
+    border-radius: 13px;
+    background: #fafbfe;
+    transition: .2s;
+}
+
+.input-wrap:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(99,91,255,.08);
+    background: white;
+}
+
+#messageInput {
+    flex: 1;
+    min-width: 0;
+    max-height: 130px;
+    min-height: 39px;
+    resize: none;
+    padding: 10px 9px;
+    border: 0;
+    outline: none;
+    color: var(--text);
+    background: transparent;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+#messageInput::placeholder {
+    color: #a0a8b7;
+}
+
+.send-button {
+    width: 41px;
+    height: 41px;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 10px;
+    color: white;
+    background: var(--primary);
+    font-size: 17px;
+    font-weight: 900;
+    transition: .2s;
+}
+
+.send-button:hover {
+    background: #4e46dc;
+}
+
+.send-button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.input-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 3px 0;
+    color: var(--muted);
+    font-size: 8px;
+}
+
+/* ======================================================
+   RIGHT SIDE PANEL
+====================================================== */
+
+.side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.side-card {
+    padding: 17px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+.side-card h3 {
+    font-size: 12px;
+}
+
+.side-card > p {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.suggestion-list {
+    display: grid;
+    gap: 8px;
+    margin-top: 13px;
+}
+
+.suggestion {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-align: left;
+    color: #536078;
+    background: #fbfcff;
+    font-size: 9px;
+    line-height: 1.45;
+    transition: .18s;
+}
+
+.suggestion:hover {
+    border-color: #cfcaff;
+    color: var(--primary);
+    background: #f8f7ff;
+}
+
+.suggestion span:last-child {
+    flex: 0 0 auto;
+    color: var(--primary);
+    font-size: 14px;
+}
+
+.context-status {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 12px;
+    padding: 11px;
+    border-radius: 10px;
+    background: #f7f9fc;
+}
+
+.context-status .context-icon {
+    width: 25px;
+    height: 25px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    border-radius: 8px;
+    color: var(--green);
+    background: var(--green-light);
+    font-size: 12px;
+}
+
+.context-status strong {
+    display: block;
+    color: #465066;
+    font-size: 9px;
+}
+
+.context-status small {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 8px;
+    line-height: 1.5;
+}
+
+.tip-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.tip-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: #68738a;
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+.tip-item span:first-child {
+    color: var(--primary);
+    font-size: 13px;
+}
+
+/* ======================================================
+   FOOTER
+====================================================== */
+
+.page-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 19px 0 4px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+/* ======================================================
+   LOADING
+====================================================== */
+
+#loading {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(10,17,30,.52);
+    backdrop-filter: blur(5px);
+}
+
+.loading-card {
+    width: min(100%, 290px);
+    padding: 25px;
+    border-radius: 17px;
+    background: white;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,.2);
+}
+
+.spinner {
+    width: 36px;
+    height: 36px;
+    margin: 0 auto 13px;
+    border: 4px solid #e8e9f5;
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin .75s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-card strong {
+    font-size: 12px;
+}
+
+.loading-card p {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* ======================================================
+   MOBILE NAV
+====================================================== */
+
+.mobile-nav {
+    display: none;
+}
+
+/* ======================================================
+   RESPONSIVE
+====================================================== */
+
+@media (max-width: 1100px) {
+    .ai-workspace {
+        grid-template-columns: minmax(0, 1fr) 220px;
+    }
+}
+
+@media (max-width: 900px) {
+    .sidebar {
+        display: none;
+    }
+
+    .main {
+        margin-left: 0;
+    }
+
+    .content {
+        padding: 18px 17px 95px;
+    }
+
+    .topbar {
+        padding: 10px 16px;
+    }
+
+    .ai-workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .chat-panel {
+        height: min(690px, calc(100dvh - 260px));
+        min-height: 450px;
+    }
+
+    .side-panel {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0,1fr));
+    }
+
+    .mobile-nav {
+        position: fixed;
+        z-index: 200;
+        inset: auto 0 0;
+        min-height: calc(65px + env(safe-area-inset-bottom));
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        padding: 7px 5px calc(7px + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--border);
+        background: rgba(255,255,255,.97);
+        backdrop-filter: blur(15px);
+    }
+
+    .mobile-nav a {
+        width: 20%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        color: var(--muted);
+        font-size: 8px;
+        font-weight: 800;
+    }
+
+    .mobile-nav a.active {
+        color: var(--primary);
+    }
+
+    .mobile-nav span:first-child {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 560px) {
+    .topbar-title span {
+        display: none;
+    }
+
+    .top-button {
+        width: 38px;
+        min-width: 38px;
+        padding: 0;
+        font-size: 0;
+    }
+
+    .page-intro {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .chat-panel {
+        height: calc(100dvh - 260px);
+        min-height: 420px;
+        border-radius: 14px;
+    }
+
+    .messages {
+        padding: 14px;
+        gap: 12px;
+    }
+
+    .message-bubble {
+        max-width: 88%;
+        padding: 10px 12px;
+        font-size: 10px;
+    }
+
+    .chat-header {
+        padding: 10px 12px;
+    }
+
+    .chat-small-button {
+        font-size: 8px;
+        padding: 0 7px;
+    }
+
+    .side-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-message {
+        padding: 13px;
+    }
+
+    .welcome-message h2 {
+        font-size: 15px;
+    }
+
+    .page-footer {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ======================================================
+     SIDEBAR
+====================================================== -->
+
+<aside class="sidebar">
+    <div class="brand">
+        <div class="brand-mark">S</div>
+        <div>
+            <strong>SmartPOS</strong>
+            <small>OWNER MANAGEMENT</small>
+        </div>
+    </div>
+
+    <div class="nav-label">Workspace</div>
+
+    <nav class="nav-list">
+        <a class="nav-link" href="index.html">
+            <span class="nav-icon">⌂</span>
+            Dashboard
+        </a>
+
+        <a class="nav-link" href="Myproducts.html">
+            <span class="nav-icon">▦</span>
+            My Products
+        </a>
+
+        <a class="nav-link" href="Myfinance.html">
+            <span class="nav-icon">↗</span>
+            Sales & Finance
+        </a>
+
+        <a class="nav-link" href="registercashier.html">
+            <span class="nav-icon">♙</span>
+            Cashier Management
+        </a>
+
+        <a class="nav-link" href="monthlysubscription.html">
+            <span class="nav-icon">◷</span>
+            Subscription
+        </a>
+
+        <a class="nav-link active" href="smartpos-ai.html">
+            <span class="nav-icon">✦</span>
+            SmartPOS AI
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="connection">
+            <span class="connection-dot"></span>
+            Owner Portal
+        </div>
+        <p>Your AI business assistant.</p>
+    </div>
+</aside>
+
+
+<!-- ======================================================
+     MAIN
+====================================================== -->
+
+<main class="main">
+
+    <header class="topbar">
+        <div class="topbar-title">
+            <strong>SmartPOS AI</strong>
+            <span id="businessName">Your business assistant</span>
+        </div>
+
+        <div class="top-actions">
+            <button id="backButton" class="top-button" type="button">
+                ← Dashboard
+            </button>
+
+            <button id="logoutButton" class="top-button logout" type="button">
+                ⇥ Logout
+            </button>
+        </div>
+    </header>
+
+
+    <div class="content">
+
+        <!-- INTRO -->
+
+        <section class="page-intro">
+            <div>
+                <div class="intro-tag">YOUR BUSINESS ASSISTANT</div>
+                <h1>Talk to SmartPOS AI</h1>
+                <p>Ask questions about business performance, sales, products, expenses and running your shop.</p>
+            </div>
+
+            <a href="index.html" class="intro-button">
+                ← Back to Overview
+            </a>
+        </section>
+
+
+        <!-- AI WORKSPACE -->
+
+        <section class="ai-workspace">
+
+            <!-- CHAT -->
+
+            <div class="chat-panel">
+
+                <header class="chat-header">
+                    <div class="ai-identity">
+                        <div class="ai-logo">✦</div>
+
+                        <div>
+                            <strong>SmartPOS AI Assistant</strong>
+
+                            <small>
+                                <span class="ai-live-dot"></span>
+                                <span id="aiStatus">Checking connection...</span>
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="chat-header-actions">
+                        <button
+                            id="clearChatButton"
+                            class="chat-small-button"
+                            type="button"
+                        >
+                            Clear Chat
+                        </button>
+                    </div>
+                </header>
+
+
+                <!-- MESSAGES -->
+
+                <div id="messages" class="messages">
+
+                    <div id="welcomeMessage" class="welcome-message">
+                        <div class="welcome-icon">✦</div>
+
+                        <h2>Hello! How can I help your business?</h2>
+
+                        <p>
+                            Ask me about your sales, profits, inventory,
+                            expenses, cashiers or ways to improve your
+                            business. I am here to help.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- INPUT -->
+
+                <div class="chat-input-area">
+
+                    <div class="input-wrap">
+                        <textarea
+                            id="messageInput"
+                            rows="1"
+                            maxlength="2000"
+                            placeholder="Ask SmartPOS AI anything about your business..."
+                            aria-label="Type your message"
+                        ></textarea>
+
+                        <button
+                            id="sendButton"
+                            class="send-button"
+                            type="button"
+                            aria-label="Send message"
+                        >
+                            ↑
+                        </button>
+                    </div>
+
+                    <div class="input-footer">
+                        <span>Enter to send · Shift + Enter for a new line</span>
+                        <span id="characterCount">0 / 2000</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT PANEL -->
+
+            <aside class="side-panel">
+
+                <section class="side-card">
+                    <h3>Suggested Questions</h3>
+                    <p>Select a question to start a conversation.</p>
+
+                    <div class="suggestion-list">
+
+                        <button class="suggestion" type="button" data-prompt="Analyse my business sales and explain how my business is performing.">
+                            <span>Analyse my business sales</span>
+                            <span>→</span>
+                        </button>
+
+                        <button class="suggestion" type="button" data-prompt="Help me understand my business profits and how I can improve them.">
+                            <span>How can I improve profits?</span>
+                            <span>→</span>
+                        </button>
+
+                        <button class="suggestion" type="button" data-prompt="Help me identify products with low stock and explain what I should restock.">
+                            <span>Check my inventory</span>
+                            <span>→</span>
+                        </button>
+
+                        <button class="suggestion" type="button" data-prompt="Give me practical ways to reduce unnecessary business expenses.">
+                            <span>How can I reduce expenses?</span>
+                            <span>→</span>
+                        </button>
+
+                        <button class="suggestion" type="button" data-prompt="Give me practical ideas to increase sales in my business.">
+                            <span>Ideas to increase sales</span>
+                            <span>→</span>
+                        </button>
+
+                    </div>
+                </section>
+
+
+                <section class="side-card">
+                    <h3>Business Context</h3>
+
+                    <p>
+                        The assistant receives your owner session and
+                        available business summary.
+                    </p>
+
+                    <div class="context-status">
+                        <div class="context-icon">✓</div>
+
+                        <div>
+                            <strong id="contextTitle">Checking business data</strong>
+
+                            <small id="contextDescription">
+                                Loading your Owner Portal information.
+                            </small>
+                        </div>
+                    </div>
+                </section>
+
+
+                <section class="side-card">
+                    <h3>What you can ask</h3>
+
+                    <div class="tip-list">
+                        <div class="tip-item">
+                            <span>↗</span>
+                            <span>Sales performance and business trends</span>
+                        </div>
+
+                        <div class="tip-item">
+                            <span>◈</span>
+                            <span>Profit analysis and cost control</span>
+                        </div>
+
+                        <div class="tip-item">
+                            <span>▦</span>
+                            <span>Products, inventory and stock management</span>
+                        </div>
+
+                        <div class="tip-item">
+                            <span>♙</span>
+                            <span>Staff and cashier management</span>
+                        </div>
+
+                        <div class="tip-item">
+                            <span>✦</span>
+                            <span>Business ideas and practical advice</span>
+                        </div>
+                    </div>
+                </section>
+
+            </aside>
+
+        </section>
+
+
+        <footer class="page-footer">
+            <span>SmartPOS Owner Portal</span>
+            <span>Powered by Joskev Developers</span>
+        </footer>
+
+    </div>
+
+</main>
+
+
+<!-- ======================================================
+     MOBILE NAV
+====================================================== -->
+
+<nav class="mobile-nav">
+    <a href="index.html">
+        <span>⌂</span>
+        Home
+    </a>
+
+    <a href="Myproducts.html">
+        <span>▦</span>
+        Products
+    </a>
+
+    <a href="Myfinance.html">
+        <span>↗</span>
+        Sales
+    </a>
+
+    <a href="registercashier.html">
+        <span>♙</span>
+        Cashiers
+    </a>
+
+    <a class="active" href="smartpos-ai.html">
+        <span>✦</span>
+        AI
+    </a>
+</nav>
+
+
+<!-- ======================================================
+     LOADING
+====================================================== -->
+
+<div id="loading" class="hidden">
+    <div class="loading-card">
+        <div class="spinner"></div>
+        <strong>Please wait</strong>
+        <p id="loadingText">Loading your business information...</p>
+    </div>
+</div>
+
+
+<script>
+"use strict";
+
+/* ======================================================
+   OWNER WEBSITE CONFIGURATION
+
+   These are the same endpoints and session key
+   used in the supplied Owner Website code.
+====================================================== */
+
+const OWNER_FUNCTION_URL =
+    "https://gosgcgajdecgtceniveh.supabase.co/functions/v1/smartpos-owner-portal";
+
+const SMARTPOS_AI_URL =
+    "https://gosgcgajdecgtceniveh.supabase.co/functions/v1/kims-ai";
+
+const SESSION_KEY =
+    "smartpos_owner_session";
+
+let session = null;
+let dashboardData = null;
+let aiBusy = false;
+let typingElement = null;
+
+
+/* ======================================================
+   DOM HELPERS
+====================================================== */
+
+const $ = id => document.getElementById(id);
+
+
+/* ======================================================
+   HTML ESCAPING
+====================================================== */
+
+function escapeHTML(value) {
+    if (value === null || value === undefined) return "";
+
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+
+/* ======================================================
+   SESSION MANAGEMENT
+====================================================== */
+
+function loadSession() {
+    try {
+        const raw = localStorage.getItem(SESSION_KEY);
+
+        if (!raw) {
+            session = null;
+            return;
+        }
+
+        const parsed = JSON.parse(raw);
+
+        if (typeof parsed === "string") {
+            session = { token: parsed };
+        } else if (
+            parsed &&
+            typeof parsed.token === "string" &&
+            parsed.token.trim()
+        ) {
+            session = parsed;
+        } else {
+            session = null;
+            localStorage.removeItem(SESSION_KEY);
+        }
+    } catch {
+        session = null;
+        localStorage.removeItem(SESSION_KEY);
+    }
+}
+
+function clearSession() {
+    session = null;
+    localStorage.removeItem(SESSION_KEY);
+}
+
+
+/* ======================================================
+   LOADING
+====================================================== */
+
+function showLoading(message) {
+    $("loadingText").textContent = message || "Loading...";
+    $("loading").classList.remove("hidden");
+}
+
+function hideLoading() {
+    $("loading").classList.add("hidden");
+}
+
+
+/* ======================================================
+   OWNER WEBSITE API
+====================================================== */
+
+async function ownerApi(action, payload = {}) {
+    const response = await fetch(OWNER_FUNCTION_URL, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            action,
+            ...payload
+        }),
+        cache: "no-store"
+    });
+
+    const raw = await response.text();
+
+    let data;
+
+    try {
+        data = raw ? JSON.parse(raw) : {};
+    } catch {
+        const error = new Error(
+            "The Owner Portal returned an invalid response."
+        );
+
+        error.status = response.status;
+        throw error;
+    }
+
+    if (!response.ok || data?.success === false) {
+        const error = new Error(
+            data?.error ||
+            data?.message ||
+            `Owner Portal request failed (${response.status}).`
+        );
+
+        error.status = response.status;
+        throw error;
+    }
+
+    return data;
+}
+
+
+/* ======================================================
+   LOAD BUSINESS CONTEXT
+
+   The dashboard action is the existing endpoint
+   that supplies the business and summary information.
+====================================================== */
+
+async function loadBusinessContext() {
+    if (!session?.token) {
+        window.location.replace("index.html");
+        return;
+    }
+
+    showLoading("Connecting to your Owner Portal...");
+
+    try {
+        const data = await ownerApi("dashboard", {
+            session: session.token
+        });
+
+        dashboardData = data;
+
+        const business = data?.business || {};
+
+        $("businessName").textContent =
+            business.name || "Your business assistant";
+
+        $("contextTitle").textContent =
+            "Business data connected";
+
+        $("contextDescription").textContent =
+            business.name
+                ? `${business.name} business information is available for AI context.`
+                : "Your business summary is available for AI context.";
+
+        $("aiStatus").textContent =
+            "Owner session connected";
+
+    } catch (error) {
+        console.error("OWNER AI CONTEXT ERROR:", error);
+
+        if (error.status === 401) {
+            clearSession();
+
+            alert(
+                "Your Owner Portal session has expired. Please sign in again."
+            );
+
+            window.location.replace("index.html");
+            return;
+        }
+
+        /*
+            The AI page can still be opened if the
+            dashboard context cannot be retrieved.
+            The session is still included in the
+            AI request.
+        */
+
+        dashboardData = null;
+
+        $("contextTitle").textContent =
+            "Business summary unavailable";
+
+        $("contextDescription").textContent =
+            "The AI chat can still be used, but dashboard summary context could not be loaded.";
+
+        $("aiStatus").textContent =
+            "Chat available";
+
+    } finally {
+        hideLoading();
+    }
+}
+
+
+/* ======================================================
+   MESSAGE UI
+====================================================== */
+
+function getCurrentTime() {
+    return new Date().toLocaleTimeString("en-KE", {
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+}
+
+function hideWelcome() {
+    const welcome = $("welcomeMessage");
+
+    if (welcome) {
+        welcome.remove();
+    }
+}
+
+function scrollMessagesToBottom() {
+    const box = $("messages");
+
+    box.scrollTop = box.scrollHeight;
+}
+
+function addMessage(message, type = "bot") {
+    hideWelcome();
+
+    const row = document.createElement("div");
+
+    row.className =
+        `message-row ${type}`;
+
+    const avatar = document.createElement("div");
+
+    avatar.className = "message-avatar";
+    avatar.textContent =
+        type === "user" ? "Y" : "S";
+
+    const bubble = document.createElement("div");
+
+    bubble.className = "message-bubble";
+
+    /*
+        Use textContent rather than innerHTML so
+        returned AI text cannot inject HTML into
+        the Owner Website.
+    */
+
+    const messageText = document.createElement("div");
+
+    messageText.textContent = String(message);
+
+    const time = document.createElement("span");
+
+    time.className = "message-time";
+    time.textContent = getCurrentTime();
+
+    bubble.appendChild(messageText);
+    bubble.appendChild(time);
+
+    row.appendChild(avatar);
+    row.appendChild(bubble);
+
+    $("messages").appendChild(row);
+
+    scrollMessagesToBottom();
+
+    return row;
+}
+
+
+/* ======================================================
+   TYPING INDICATOR
+====================================================== */
+
+function showTyping() {
+    hideWelcome();
+
+    const row = document.createElement("div");
+
+    row.className = "message-row";
+
+    row.innerHTML = `
+        <div class="message-avatar">S</div>
+
+        <div class="message-bubble typing-bubble">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    `;
+
+    $("messages").appendChild(row);
+
+    typingElement = row;
+
+    scrollMessagesToBottom();
+}
+
+function removeTyping() {
+    if (typingElement) {
+        typingElement.remove();
+        typingElement = null;
+    }
+}
+
+
+/* ======================================================
+   AI RESPONSE EXTRACTION
+====================================================== */
+
+function extractAIAnswer(data) {
+    if (typeof data === "string") {
+        return data;
+    }
+
+    if (!data || typeof data !== "object") {
+        return "";
+    }
+
+    const candidates = [
+        data.response,
+        data.reply,
+        data.answer,
+        data.message,
+        data.text,
+        data.content
+    ];
+
+    for (const candidate of candidates) {
+        if (
+            typeof candidate === "string" &&
+            candidate.trim()
+        ) {
+            return candidate.trim();
+        }
+    }
+
+    if (
+        data.data &&
+        typeof data.data === "object"
+    ) {
+        const nested = extractAIAnswer(data.data);
+
+        if (nested) return nested;
+    }
+
+    return "";
+}
+
+
+/* ======================================================
+   SEND TO SMARTPOS AI
+
+   Retains the request format from the
+   supplied Owner Website code:
+
+   {
+       message,
+       session,
+       context: {
+           business,
+           summary
+       }
+   }
+====================================================== */
+
+async function sendMessage() {
+    if (aiBusy) return;
+
+    const input = $("messageInput");
+
+    const message = input.value.trim();
+
+    if (!message) return;
+
+    if (message.length > 2000) {
+        addMessage(
+            "Please keep your message within 2000 characters.",
+            "bot"
+        );
+
+        return;
+    }
+
+    if (!session?.token) {
+        alert(
+            "Your Owner Portal session is missing. Please sign in again."
+        );
+
+        window.location.replace("index.html");
+        return;
+    }
+
+    addMessage(message, "user");
+
+    input.value = "";
+    autoResizeInput();
+    updateCharacterCount();
+
+    aiBusy = true;
+
+    $("sendButton").disabled = true;
+    $("aiStatus").textContent = "SmartPOS AI is responding...";
+
+    showTyping();
+
+    try {
+        const response = await fetch(SMARTPOS_AI_URL, {
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                message: message,
+
+                session: session.token,
+
+                context: {
+                    business:
+                        dashboardData?.business || null,
+
+                    summary:
+                        dashboardData?.summary || null
+                }
+            }),
+
+            cache: "no-store"
+        });
+
+        const raw = await response.text();
+
+        let data = null;
+
+        try {
+            data = raw ? JSON.parse(raw) : null;
+        } catch {
+            data = null;
+        }
+
+        if (!response.ok) {
+            const errorMessage =
+                data?.error ||
+                data?.message ||
+                raw ||
+                `SmartPOS AI request failed (${response.status}).`;
+
+            const error = new Error(errorMessage);
+
+            error.status = response.status;
+
+            throw error;
+        }
+
+        if (data?.success === false) {
+            throw new Error(
+                data.error ||
+                data.message ||
+                "SmartPOS AI could not process your request."
+            );
+        }
+
+        const answer = extractAIAnswer(data);
+
+        removeTyping();
+
+        if (answer) {
+            addMessage(answer, "bot");
+        } else {
+            addMessage(
+                "SmartPOS AI returned an empty response. Please try asking your question again.",
+                "bot"
+            );
+        }
+
+        $("aiStatus").textContent =
+            "Owner session connected";
+
+    } catch (error) {
+        console.error("SMARTPOS AI ERROR:", error);
+
+        removeTyping();
+
+        if (error.status === 401) {
+            clearSession();
+
+            addMessage(
+                "Your Owner Portal session has expired. Please sign in again.",
+                "bot"
+            );
+
+            $("aiStatus").textContent =
+                "Session expired";
+
+            $("sendButton").disabled = true;
+
+            setTimeout(() => {
+                window.location.replace("index.html");
+            }, 1800);
+
+            return;
+        }
+
+        addMessage(
+            "I could not connect to SmartPOS AI just now.\n\n" +
+            (error.message || "Please check the AI service and try again."),
+            "bot"
+        );
+
+        $("aiStatus").textContent =
+            "Connection problem";
+
+    } finally {
+        aiBusy = false;
+
+        if (session?.token) {
+            $("sendButton").disabled = false;
+        }
+
+        scrollMessagesToBottom();
+    }
+}
+
+
+/* ======================================================
+   INPUT RESIZING
+====================================================== */
+
+function autoResizeInput() {
+    const input = $("messageInput");
+
+    input.style.height = "auto";
+
+    input.style.height =
+        Math.min(input.scrollHeight, 130) + "px";
+}
+
+function updateCharacterCount() {
+    const length = $("messageInput").value.length;
+
+    $("characterCount").textContent =
+        `${length} / 2000`;
+}
+
+
+/* ======================================================
+   SUGGESTED QUESTIONS
+====================================================== */
+
+function useSuggestion(message) {
+    if (aiBusy) return;
+
+    $("messageInput").value = message;
+
+    autoResizeInput();
+    updateCharacterCount();
+
+    $("messageInput").focus();
+
+    sendMessage();
+}
+
+
+/* ======================================================
+   CLEAR CHAT
+====================================================== */
+
+function clearChat() {
+    if (aiBusy) {
+        alert("Please wait until SmartPOS AI finishes responding.");
+        return;
+    }
+
+    const confirmed = confirm(
+        "Clear all messages in this conversation?"
+    );
+
+    if (!confirmed) return;
+
+    $("messages").innerHTML = `
+        <div id="welcomeMessage" class="welcome-message">
+            <div class="welcome-icon">✦</div>
+
+            <h2>Hello! How can I help your business?</h2>
+
+            <p>
+                Ask me about your sales, profits, inventory,
+                expenses, cashiers or ways to improve your
+                business. I am here to help.
+            </p>
+        </div>
+    `;
+}
+
+
+/* ======================================================
+   LOGOUT
+====================================================== */
+
+function logout() {
+    const confirmed = confirm(
+        "Are you sure you want to log out of the Owner Portal?"
+    );
+
+    if (!confirmed) return;
+
+    clearSession();
+
+    window.location.replace("index.html");
+}
+
+
+/* ======================================================
+   EVENT LISTENERS
+====================================================== */
+
+$("sendButton").addEventListener(
+    "click",
+    sendMessage
+);
+
+$("messageInput").addEventListener(
+    "input",
+    () => {
+        autoResizeInput();
+        updateCharacterCount();
+    }
+);
+
+$("messageInput").addEventListener(
+    "keydown",
+    event => {
+        if (
+            event.key === "Enter" &&
+            !event.shiftKey
+        ) {
+            event.preventDefault();
+            sendMessage();
+        }
+    }
+);
+
+$("clearChatButton").addEventListener(
+    "click",
+    clearChat
+);
+
+$("logoutButton").addEventListener(
+    "click",
+    logout
+);
+
+$("backButton").addEventListener(
+    "click",
+    () => {
+        window.location.href = "index.html";
+    }
+);
+
+document.querySelectorAll("[data-prompt]").forEach(button => {
+    button.addEventListener("click", () => {
+        useSuggestion(button.dataset.prompt || "");
+    });
+});
+
+
+/* ======================================================
+   STARTUP
+====================================================== */
+
+document.addEventListener("DOMContentLoaded", async () => {
+    loadSession();
+
+    if (!session?.token) {
+        window.location.replace("index.html");
+        return;
+    }
+
+    await loadBusinessContext();
+
+    $("messageInput").focus();
+});
+</script>
+
+</body>
+</html>

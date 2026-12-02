@@ -1,0 +1,1825 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>My Products | SmartPOS Owner Portal</title>
+
+<style>
+:root {
+    --navy: #101827;
+    --navy2: #172338;
+    --primary: #635bff;
+    --primary-light: #eeedff;
+    --green: #16a36a;
+    --green-light: #e8f8f0;
+    --red: #e34d5b;
+    --red-light: #fff0f1;
+    --orange: #d78a22;
+    --orange-light: #fff5e7;
+    --bg: #f3f5fa;
+    --white: #fff;
+    --text: #172033;
+    --muted: #8992a5;
+    --border: #e8ebf2;
+    --shadow: 0 8px 28px rgba(20,31,56,.055);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+button, input {
+    font: inherit;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 100;
+    width: 235px;
+    display: flex;
+    flex-direction: column;
+    padding: 23px 15px;
+    color: white;
+    background: var(--navy);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 2px 8px 24px;
+    border-bottom: 1px solid rgba(255,255,255,.09);
+}
+
+.brand-mark {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    border-radius: 13px;
+    color: white;
+    background: linear-gradient(135deg, var(--primary), #8e5bea);
+    font-size: 20px;
+    font-weight: 900;
+}
+
+.brand strong {
+    display: block;
+    font-size: 15px;
+}
+
+.brand small {
+    display: block;
+    margin-top: 3px;
+    color: #9da8bd;
+    font-size: 10px;
+}
+
+.nav-label {
+    margin: 24px 10px 10px;
+    color: #77849a;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+.nav-list {
+    display: grid;
+    gap: 6px;
+}
+
+.nav-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 12px;
+    border-radius: 11px;
+    color: #aeb8c9;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .18s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: white;
+    background: rgba(255,255,255,.1);
+}
+
+.nav-link.active {
+    box-shadow: inset 3px 0 0 #8177ff;
+}
+
+.nav-icon {
+    width: 21px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 13px;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 13px;
+    background: rgba(255,255,255,.045);
+}
+
+.connection {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #e1e7f1;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.connection-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #29cf8c;
+    box-shadow: 0 0 0 4px rgba(41,207,140,.12);
+}
+
+.sidebar-bottom p {
+    margin-top: 7px;
+    color: #8e9bb0;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* MAIN */
+
+.main {
+    min-height: 100vh;
+    margin-left: 235px;
+}
+
+.topbar {
+    min-height: 69px;
+    position: sticky;
+    top: 0;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 11px 29px;
+    background: rgba(255,255,255,.94);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+}
+
+.topbar-title strong {
+    display: block;
+    font-size: 14px;
+}
+
+.topbar-title span {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.top-button {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: white;
+    color: #536078;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.top-button:hover {
+    background: #f7f8fc;
+}
+
+.top-button.logout {
+    color: #d34554;
+}
+
+.top-button:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+.content {
+    width: min(100%, 1450px);
+    margin: auto;
+    padding: 26px 29px 45px;
+}
+
+/* PAGE INTRO */
+
+.page-intro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 24px 27px;
+    border-radius: 18px;
+    color: white;
+    background:
+        radial-gradient(circle at 90% 20%, rgba(255,255,255,.17), transparent 26%),
+        linear-gradient(115deg, #33318d, #5852e9 58%, #7555df);
+    box-shadow: 0 13px 30px rgba(75,70,190,.15);
+}
+
+.page-intro h1 {
+    font-size: clamp(22px, 3vw, 29px);
+    letter-spacing: -.7px;
+}
+
+.page-intro p {
+    margin-top: 7px;
+    color: #dedcff;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.intro-tag {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.13);
+    color: #e9e7ff;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .7px;
+}
+
+.intro-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.intro-button {
+    min-height: 41px;
+    padding: 0 14px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 10px;
+    color: white;
+    background: rgba(255,255,255,.12);
+    font-size: 10px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+.intro-button.download {
+    color: #4641b7;
+    border-color: white;
+    background: white;
+}
+
+.intro-button:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 12px;
+    margin-top: 17px;
+}
+
+.stat-card {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+.stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.stat-icon {
+    width: 31px;
+    height: 31px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    border-radius: 9px;
+    color: var(--primary);
+    background: var(--primary-light);
+    font-size: 15px;
+}
+
+.stat-icon.green {
+    color: var(--green);
+    background: var(--green-light);
+}
+
+.stat-icon.orange {
+    color: var(--orange);
+    background: var(--orange-light);
+}
+
+.stat-icon.red {
+    color: var(--red);
+    background: var(--red-light);
+}
+
+.stat-value {
+    margin-top: 12px;
+    font-size: clamp(19px, 2.2vw, 24px);
+    font-weight: 900;
+    letter-spacing: -.5px;
+    overflow-wrap: anywhere;
+}
+
+.stat-note {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+/* PRODUCT PANEL */
+
+.product-panel {
+    margin-top: 17px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 17px 19px;
+    border-bottom: 1px solid var(--border);
+}
+
+.panel-header h2 {
+    font-size: 14px;
+}
+
+.panel-header p {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.product-count {
+    padding: 6px 10px;
+    border-radius: 20px;
+    color: var(--primary);
+    background: var(--primary-light);
+    font-size: 10px;
+    font-weight: 900;
+}
+
+/* FILTERS */
+
+.filters {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.search-box {
+    position: relative;
+    flex: 1 1 230px;
+    min-width: 0;
+}
+
+.search-box span {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 15px;
+    pointer-events: none;
+}
+
+.search-box input {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px 0 36px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    background: #fafbfe;
+    color: var(--text);
+    font-size: 11px;
+}
+
+.search-box input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(99,91,255,.08);
+}
+
+.filters select {
+    min-width: 145px;
+    height: 40px;
+    padding: 0 11px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    background: #fafbfe;
+    color: #536078;
+    font-size: 10px;
+}
+
+.filters select:focus {
+    border-color: var(--primary);
+}
+
+.result-text {
+    padding: 10px 18px 0;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* TABLE */
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 14px 15px;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid #f0f2f6;
+    font-size: 10px;
+}
+
+th {
+    color: var(--muted);
+    background: #fafbfe;
+    font-size: 9px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: .45px;
+}
+
+td {
+    color: #536078;
+}
+
+td strong {
+    color: var(--text);
+    font-size: 10px;
+}
+
+tr:last-child td {
+    border-bottom: 0;
+}
+
+.product-name {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.product-name small {
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.stock-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 8px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 900;
+}
+
+.stock-badge.good {
+    color: #087e50;
+    background: var(--green-light);
+}
+
+.stock-badge.low {
+    color: #a86a09;
+    background: var(--orange-light);
+}
+
+.stock-badge.out {
+    color: #c33345;
+    background: var(--red-light);
+}
+
+.empty-state {
+    padding: 48px 18px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.empty-icon {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 12px;
+    border-radius: 14px;
+    color: var(--primary);
+    background: var(--primary-light);
+    font-size: 21px;
+}
+
+.empty-state strong {
+    display: block;
+    color: var(--text);
+    font-size: 12px;
+}
+
+.empty-state p {
+    margin-top: 6px;
+    font-size: 10px;
+}
+
+/* FOOTER */
+
+.page-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 22px 0 5px;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+/* LOADING */
+
+#loading {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(10,17,30,.52);
+    backdrop-filter: blur(5px);
+}
+
+.loading-card {
+    width: min(100%, 290px);
+    padding: 25px;
+    border-radius: 17px;
+    background: white;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,.2);
+}
+
+.spinner {
+    width: 36px;
+    height: 36px;
+    margin: 0 auto 13px;
+    border: 4px solid #e8e9f5;
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin .75s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading-card strong {
+    font-size: 12px;
+}
+
+.loading-card p {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* MOBILE NAV */
+
+.mobile-nav {
+    display: none;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+    .stats {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+    }
+}
+
+@media (max-width: 850px) {
+    .sidebar {
+        display: none;
+    }
+
+    .main {
+        margin-left: 0;
+    }
+
+    .topbar {
+        padding: 10px 16px;
+    }
+
+    .content {
+        padding: 18px 17px 95px;
+    }
+
+    .mobile-nav {
+        position: fixed;
+        z-index: 200;
+        inset: auto 0 0;
+        min-height: calc(65px + env(safe-area-inset-bottom));
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        padding: 7px 5px calc(7px + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--border);
+        background: rgba(255,255,255,.97);
+        backdrop-filter: blur(15px);
+    }
+
+    .mobile-nav a {
+        width: 20%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        color: var(--muted);
+        font-size: 8px;
+        font-weight: 800;
+    }
+
+    .mobile-nav a.active {
+        color: var(--primary);
+    }
+
+    .mobile-nav span:first-child {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 560px) {
+    .topbar-title span {
+        display: none;
+    }
+
+    .top-button {
+        width: 38px;
+        min-width: 38px;
+        padding: 0;
+        font-size: 0;
+    }
+
+    .page-intro {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 21px;
+    }
+
+    .intro-actions {
+        width: 100%;
+    }
+
+    .intro-button {
+        flex: 1;
+    }
+
+    .stats {
+        gap: 9px;
+    }
+
+    .stat-card {
+        padding: 13px;
+    }
+
+    .stat-label {
+        font-size: 9px;
+    }
+
+    .stat-value {
+        font-size: 18px;
+    }
+
+    .panel-header {
+        padding: 14px;
+    }
+
+    .filters {
+        padding: 12px;
+    }
+
+    .search-box {
+        flex-basis: 100%;
+    }
+
+    .filters select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .page-footer {
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+    <div class="brand">
+        <div class="brand-mark">S</div>
+        <div>
+            <strong>SmartPOS</strong>
+            <small>OWNER MANAGEMENT</small>
+        </div>
+    </div>
+
+    <div class="nav-label">Workspace</div>
+
+    <nav class="nav-list">
+        <a class="nav-link" href="index.html">
+            <span class="nav-icon">⌂</span>
+            Dashboard
+        </a>
+
+        <a class="nav-link active" href="Myproducts.html">
+            <span class="nav-icon">▦</span>
+            My Products
+        </a>
+
+        <a class="nav-link" href="Myfinance.html">
+            <span class="nav-icon">↗</span>
+            Sales & Finance
+        </a>
+
+        <a class="nav-link" href="registercashier.html">
+            <span class="nav-icon">♙</span>
+            Cashier Management
+        </a>
+
+        <a class="nav-link" href="monthlysubscription.html">
+            <span class="nav-icon">◷</span>
+            Subscription
+        </a>
+
+        <a class="nav-link" href="smartpos-ai.html">
+            <span class="nav-icon">✦</span>
+            SmartPOS AI
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="connection">
+            <span class="connection-dot"></span>
+            Owner Portal
+        </div>
+        <p>Manage your products and inventory.</p>
+    </div>
+</aside>
+
+
+<!-- MAIN -->
+
+<main class="main">
+
+    <header class="topbar">
+        <div class="topbar-title">
+            <strong>My Products</strong>
+            <span id="businessName">Owner inventory management</span>
+        </div>
+
+        <div class="top-actions">
+            <button id="refreshButton" class="top-button" type="button">
+                ↻ Refresh
+            </button>
+
+            <button id="logoutButton" class="top-button logout" type="button">
+                ⇥ Logout
+            </button>
+        </div>
+    </header>
+
+
+    <div class="content">
+
+        <!-- PAGE INTRO -->
+
+        <section class="page-intro">
+            <div>
+                <div class="intro-tag">INVENTORY MANAGEMENT</div>
+                <h1>My Products</h1>
+                <p>View your products, monitor stock levels and download your inventory report.</p>
+            </div>
+
+            <div class="intro-actions">
+                <button id="downloadButton" class="intro-button download" type="button">
+                   ↓ Download Products PDF
+                </button>
+
+                <button id="refreshTopButton" class="intro-button" type="button">
+                    ↻ Refresh
+                </button>
+            </div>
+        </section>
+
+
+        <!-- SUMMARY -->
+
+        <section class="stats">
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Total Products</span>
+                    <span class="stat-icon">▦</span>
+                </div>
+                <div id="totalProducts" class="stat-value">—</div>
+                <div class="stat-note">Products registered</div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Total Units</span>
+                    <span class="stat-icon green">▤</span>
+                </div>
+                <div id="totalUnits" class="stat-value">—</div>
+                <div class="stat-note">Combined stock quantity</div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Inventory Value</span>
+                    <span class="stat-icon orange">KSh</span>
+                </div>
+                <div id="inventoryValue" class="stat-value">—</div>
+                <div class="stat-note">Value returned by SmartPOS</div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span class="stat-label">Low / Out of Stock</span>
+                    <span class="stat-icon red">!</span>
+                </div>
+                <div id="lowStockCount" class="stat-value">—</div>
+                <div class="stat-note">Products needing attention</div>
+            </article>
+
+        </section>
+
+
+        <!-- PRODUCT TABLE -->
+
+        <section class="product-panel">
+
+            <div class="panel-header">
+                <div>
+                    <h2>Inventory List</h2>
+                    <p>Products and current stock information from your SmartPOS business</p>
+                </div>
+
+                <span id="productCount" class="product-count">0 Products</span>
+            </div>
+
+
+            <!-- FILTERS -->
+
+            <div class="filters">
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input
+                        id="searchInput"
+                        type="search"
+                        placeholder="Search product name or category..."
+                        autocomplete="off"
+                    >
+                </div>
+
+                <select id="categoryFilter">
+                    <option value="">All Categories</option>
+                </select>
+
+                <select id="stockFilter">
+                    <option value="">All Stock Levels</option>
+                    <option value="good">In Stock</option>
+                    <option value="low">Low Stock</option>
+                    <option value="out">Out of Stock</option>
+                </select>
+
+            </div>
+
+
+            <div id="resultText" class="result-text">
+                Loading inventory...
+            </div>
+
+
+            <div id="productsTable" class="table-wrap">
+
+                <div class="empty-state">
+                    <div class="empty-icon">▦</div>
+                    <strong>Loading products</strong>
+                    <p>Your inventory will appear here.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer class="page-footer">
+            <span>SmartPOS Owner Portal</span>
+            <span>Powered by Joskev Developers</span>
+        </footer>
+
+    </div>
+
+</main>
+
+
+<!-- MOBILE NAV -->
+
+<nav class="mobile-nav">
+    <a href="index.html">
+        <span>⌂</span>
+        Home
+    </a>
+
+    <a class="active" href="Myproducts.html">
+        <span>▦</span>
+        Products
+    </a>
+
+    <a href="Myfinance.html">
+        <span>↗</span>
+        Sales
+    </a>
+
+    <a href="registercashier.html">
+        <span>♙</span>
+        Cashiers
+    </a>
+
+    <a href="smartpos-ai.html">
+        <span>✦</span>
+        AI
+    </a>
+</nav>
+
+
+<!-- LOADING -->
+
+<div id="loading" class="hidden">
+    <div class="loading-card">
+        <div class="spinner"></div>
+        <strong>Please wait</strong>
+        <p id="loadingText">Loading your products...</p>
+    </div>
+</div>
+
+
+<script>
+"use strict";
+
+/* ======================================================
+   OWNER WEBSITE CONNECTION
+====================================================== */
+
+const OWNER_FUNCTION_URL =
+    "https://gosgcgajdecgtceniveh.supabase.co/functions/v1/smartpos-owner-portal";
+
+const SESSION_KEY = "smartpos_owner_session";
+
+let session = null;
+let allProducts = [];
+let filteredProducts = [];
+let dashboardData = null;
+let requestInProgress = false;
+
+
+/* ======================================================
+   HELPERS
+====================================================== */
+
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value) {
+    if (value === null || value === undefined) return "";
+
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+function numberValue(value) {
+    const n = Number(value);
+    return Number.isFinite(n) ? n : 0;
+}
+
+function money(value) {
+    return "KSh " + numberValue(value).toLocaleString("en-KE", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+function integer(value) {
+    return numberValue(value).toLocaleString("en-KE", {
+        maximumFractionDigits: 0
+    });
+}
+
+
+/* ======================================================
+   SESSION
+====================================================== */
+
+function loadSession() {
+    try {
+        const raw = localStorage.getItem(SESSION_KEY);
+
+        if (!raw) {
+            session = null;
+            return;
+        }
+
+        const parsed = JSON.parse(raw);
+
+        if (typeof parsed === "string") {
+            session = { token: parsed };
+        } else if (
+            parsed &&
+            typeof parsed.token === "string" &&
+            parsed.token.trim()
+        ) {
+            session = parsed;
+        } else {
+            session = null;
+            localStorage.removeItem(SESSION_KEY);
+        }
+    } catch {
+        session = null;
+        localStorage.removeItem(SESSION_KEY);
+    }
+}
+
+function clearSession() {
+    session = null;
+    localStorage.removeItem(SESSION_KEY);
+}
+
+
+/* ======================================================
+   LOADING
+====================================================== */
+
+function showLoading(message) {
+    $("loadingText").textContent = message || "Loading...";
+    $("loading").classList.remove("hidden");
+}
+
+function hideLoading() {
+    $("loading").classList.add("hidden");
+}
+
+
+/* ======================================================
+   API
+====================================================== */
+
+/*
+    This page uses the existing Owner Website
+    dashboard action to retrieve inventory.
+
+    It does not create a new API action or use
+    the Android application's database.
+*/
+
+async function api(action, payload = {}) {
+    const response = await fetch(OWNER_FUNCTION_URL, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            action,
+            ...payload
+        }),
+        cache: "no-store"
+    });
+
+    const raw = await response.text();
+
+    let data;
+
+    try {
+        data = raw ? JSON.parse(raw) : {};
+    } catch {
+        const error = new Error(
+            "The server returned an invalid response (" +
+            response.status + ")."
+        );
+
+        error.status = response.status;
+        throw error;
+    }
+
+    if (!response.ok || data?.success === false) {
+        const error = new Error(
+            data?.error ||
+            data?.message ||
+            `Request failed (${response.status}).`
+        );
+
+        error.status = response.status;
+        throw error;
+    }
+
+    return data;
+}
+
+
+/* ======================================================
+   STOCK CLASSIFICATION
+====================================================== */
+
+function getStockStatus(product) {
+    const stock = numberValue(product.stock);
+
+    if (stock <= 0) return "out";
+    if (stock <= 5) return "low";
+
+    return "good";
+}
+
+function getStockLabel(status) {
+    if (status === "out") return "Out of Stock";
+    if (status === "low") return "Low Stock";
+
+    return "In Stock";
+}
+
+
+/* ======================================================
+   LOAD PRODUCTS
+====================================================== */
+
+async function loadProducts() {
+    if (requestInProgress) return;
+
+    if (!session?.token) {
+        window.location.replace("index.html");
+        return;
+    }
+
+    requestInProgress = true;
+
+    $("refreshButton").disabled = true;
+    $("refreshTopButton").disabled = true;
+
+    showLoading("Loading your SmartPOS inventory...");
+
+    try {
+        /*
+            The Owner Website already uses the
+            "dashboard" action to return inventory.
+        */
+
+        const data = await api("dashboard", {
+            session: session.token
+        });
+
+        dashboardData = data;
+
+        const business = data?.business || {};
+
+        $("businessName").textContent =
+            business.name || "Owner inventory management";
+
+        allProducts = Array.isArray(data?.inventory)
+            ? data.inventory
+            : [];
+
+        populateCategories();
+
+        renderStatistics();
+
+        applyFilters();
+
+    } catch (error) {
+        console.error("OWNER PRODUCTS ERROR:", error);
+
+        if (error.status === 401) {
+            clearSession();
+
+            alert(
+                "Your Owner Portal session has expired. Please sign in again."
+            );
+
+            window.location.replace("index.html");
+        } else {
+            $("productsTable").innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-icon">!</div>
+                    <strong>Unable to load products</strong>
+                    <p>${escapeHTML(error.message || "Please try refreshing the page.")}</p>
+                </div>
+            `;
+
+            $("resultText").textContent =
+                "Could not retrieve inventory.";
+
+            alert(
+                error.message ||
+                "Unable to load your products."
+            );
+        }
+
+    } finally {
+        requestInProgress = false;
+
+        $("refreshButton").disabled = false;
+        $("refreshTopButton").disabled = false;
+
+        hideLoading();
+    }
+}
+
+
+/* ======================================================
+   CATEGORY FILTER
+====================================================== */
+
+function populateCategories() {
+    const select = $("categoryFilter");
+
+    const currentValue = select.value;
+
+    const categories = [
+        ...new Set(
+            allProducts
+                .map(product =>
+                    String(product.category || "").trim()
+                )
+                .filter(Boolean)
+        )
+    ].sort((a, b) => a.localeCompare(b));
+
+    select.innerHTML = `
+        <option value="">All Categories</option>
+        ${categories.map(category => `
+            <option value="${escapeHTML(category)}">
+                ${escapeHTML(category)}
+            </option>
+        `).join("")}
+    `;
+
+    if (categories.includes(currentValue)) {
+        select.value = currentValue;
+    }
+}
+
+
+/* ======================================================
+   STATISTICS
+====================================================== */
+
+function renderStatistics() {
+    const totalProducts = allProducts.length;
+
+    const totalUnits = allProducts.reduce(
+        (total, product) =>
+            total + numberValue(product.stock),
+        0
+    );
+
+    /*
+        Uses stockValue returned by the Owner Portal
+        dashboard response. No selling-price estimate
+        is substituted for the server's value.
+    */
+
+    const totalValue = allProducts.reduce(
+        (total, product) =>
+            total + numberValue(product.stockValue),
+        0
+    );
+
+    const attentionCount = allProducts.filter(product => {
+        const status = getStockStatus(product);
+        return status === "low" || status === "out";
+    }).length;
+
+    $("totalProducts").textContent =
+        integer(totalProducts);
+
+    $("totalUnits").textContent =
+        integer(totalUnits);
+
+    $("inventoryValue").textContent =
+        money(totalValue);
+
+    $("lowStockCount").textContent =
+        integer(attentionCount);
+
+    $("productCount").textContent =
+        `${totalProducts.toLocaleString("en-KE")} Products`;
+}
+
+
+/* ======================================================
+   FILTER PRODUCTS
+====================================================== */
+
+function applyFilters() {
+    const search = $("searchInput").value
+        .trim()
+        .toLowerCase();
+
+    const category = $("categoryFilter").value;
+    const stockFilter = $("stockFilter").value;
+
+    filteredProducts = allProducts.filter(product => {
+        const name = String(product.name || "").toLowerCase();
+        const productCategory = String(product.category || "");
+
+        const matchesSearch =
+            !search ||
+            name.includes(search) ||
+            productCategory.toLowerCase().includes(search);
+
+        const matchesCategory =
+            !category ||
+            productCategory === category;
+
+        const matchesStock =
+            !stockFilter ||
+            getStockStatus(product) === stockFilter;
+
+        return matchesSearch &&
+               matchesCategory &&
+               matchesStock;
+    });
+
+    renderProducts();
+}
+
+
+/* ======================================================
+   RENDER PRODUCTS
+====================================================== */
+
+function renderProducts() {
+    const container = $("productsTable");
+
+    $("resultText").textContent =
+        `Showing ${integer(filteredProducts.length)} of ${integer(allProducts.length)} products`;
+
+    if (!filteredProducts.length) {
+        container.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-icon">⌕</div>
+                <strong>No matching products</strong>
+                <p>Try changing your search or stock filters.</p>
+            </div>
+        `;
+
+        return;
+    }
+
+    container.innerHTML = `
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Buying Price</th>
+                    <th>Selling Price</th>
+                    <th>Quantity</th>
+                    <th>Stock Value</th>
+                    <th>Stock Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                ${filteredProducts.map(product => {
+                    const status = getStockStatus(product);
+
+                    return `
+                        <tr>
+                            <td>
+                                <div class="product-name">
+                                    <strong>
+                                        ${escapeHTML(product.name || "Unnamed Product")}
+                                    </strong>
+                                </div>
+                            </td>
+
+                            <td>${escapeHTML(product.category || "Uncategorized")}</td>
+
+                            <td>${money(product.buyingPrice)}</td>
+
+                            <td>
+                                <strong>${money(product.sellingPrice)}</strong>
+                            </td>
+
+                            <td>${integer(product.stock)}</td>
+
+                            <td>${money(product.stockValue)}</td>
+
+                            <td>
+                                <span class="stock-badge ${status}">
+                                    ${getStockLabel(status)}
+                                </span>
+                            </td>
+                        </tr>
+                    `;
+                }).join("")}
+            </tbody>
+        </table>
+    `;
+}
+
+
+/* ======================================================
+   PDF PRODUCTS REPORT
+====================================================== */
+
+function pdfSafeText(value) {
+    let text = String(value ?? "");
+
+    text = text
+        .normalize("NFKD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^\x20-\x7E]/g, "?")
+        .replace(/\\/g, "\\\\")
+        .replace(/\(/g, "\\(")
+        .replace(/\)/g, "\\)");
+
+    return text;
+}
+
+function buildProductsPDF(products) {
+    const pageRows = 32;
+    const pages = [];
+
+    for (let i = 0; i < products.length; i += pageRows) {
+        pages.push(products.slice(i, i + pageRows));
+    }
+
+    if (!pages.length) pages.push([]);
+
+    const objects = [];
+
+    objects.push({
+        id: 1,
+        body: "<< /Type /Catalog /Pages 2 0 R >>"
+    });
+
+    const pageIds = pages.map((_, index) => 4 + index * 2);
+
+    objects.push({
+        id: 2,
+        body: `<< /Type /Pages /Kids [${pageIds.map(id => `${id} 0 R`).join(" ")}] /Count ${pages.length} >>`
+    });
+
+    objects.push({
+        id: 3,
+        body: "<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>"
+    });
+
+    const businessName =
+        dashboardData?.business?.name || "SmartPOS Business";
+
+    const totalUnits = products.reduce(
+        (sum, product) => sum + numberValue(product.stock), 0
+    );
+
+    const totalValue = products.reduce(
+        (sum, product) => sum + numberValue(product.stockValue), 0
+    );
+
+    pages.forEach((pageProducts, pageIndex) => {
+        const pageId = 4 + pageIndex * 2;
+        const contentId = pageId + 1;
+
+        const commands = [];
+
+        function drawText(x, y, size, text) {
+            commands.push(
+                `BT /F1 ${size} Tf ${x} ${y} Td (${pdfSafeText(text)}) Tj ET`
+            );
+        }
+
+        drawText(35, 560, 16, "SMARTPOS - PRODUCTS INVENTORY REPORT");
+        drawText(35, 540, 9, `Business: ${businessName}`);
+        drawText(35, 524, 9, `Generated: ${new Date().toLocaleString("en-KE")}`);
+        drawText(35, 508, 9, `Total Products: ${products.length} | Total Units: ${totalUnits} | Stock Value: KSh ${totalValue.toFixed(2)}`);
+        drawText(35, 480, 9, `Page ${pageIndex + 1} of ${pages.length}`);
+
+        commands.push(
+            "0.7 w 35 465 m 807 465 l S"
+        );
+
+        const columns = [
+            [35, "PRODUCT"],
+            [235, "CATEGORY"],
+            [360, "BUYING PRICE"],
+            [470, "SELLING PRICE"],
+            [590, "QUANTITY"],
+            [660, "STOCK VALUE"],
+            [755, "STATUS"]
+        ];
+
+        columns.forEach(([x, title]) => {
+            drawText(x, 449, 7, title);
+        });
+
+        commands.push(
+            "0.4 w 35 439 m 807 439 l S"
+        );
+
+        let y = 423;
+
+        pageProducts.forEach(product => {
+            const name = String(product.name || "Unnamed Product").slice(0, 31);
+            const category = String(product.category || "Uncategorized").slice(0, 19);
+
+            const buying = numberValue(product.buyingPrice).toFixed(2);
+            const selling = numberValue(product.sellingPrice).toFixed(2);
+            const quantity = integer(product.stock);
+            const stockValue = numberValue(product.stockValue).toFixed(2);
+            const status = getStockLabel(getStockStatus(product));
+
+            drawText(35, y, 7, name);
+            drawText(235, y, 7, category);
+            drawText(360, y, 7, buying);
+            drawText(470, y, 7, selling);
+            drawText(590, y, 7, quantity);
+            drawText(660, y, 7, stockValue);
+            drawText(755, y, 7, status);
+
+            y -= 12;
+        });
+
+        commands.push(
+            "0.4 w 35 35 m 807 35 l S"
+        );
+
+        drawText(35, 22, 7, "SmartPOS Owner Portal - Joskev Developers");
+
+        const stream = commands.join("\n");
+
+        objects.push({
+            id: pageId,
+            body:
+                `<< /Type /Page /Parent 2 0 R ` +
+                `/MediaBox [0 0 842 595] ` +
+                `/Resources << /Font << /F1 3 0 R >> >> ` +
+                `/Contents ${contentId} 0 R >>`
+        });
+
+        objects.push({
+            id: contentId,
+            body:
+                `<< /Length ${stream.length} >>\n` +
+                `stream\n${stream}\nendstream`
+        });
+    });
+
+    objects.sort((a, b) => a.id - b.id);
+
+    let pdf = "%PDF-1.4\n";
+    const offsets = [];
+
+    for (const object of objects) {
+        offsets[object.id] = pdf.length;
+        pdf += `${object.id} 0 obj\n${object.body}\nendobj\n`;
+    }
+
+    const xrefOffset = pdf.length;
+    const objectCount = objects.length + 1;
+
+    pdf += `xref\n0 ${objectCount}\n`;
+    pdf += "0000000000 65535 f \n";
+
+    for (let id = 1; id < objectCount; id++) {
+        pdf += String(offsets[id]).padStart(10, "0") + " 00000 n \n";
+    }
+
+    pdf += "trailer\n";
+    pdf += `<< /Size ${objectCount} /Root 1 0 R >>\n`;
+    pdf += "startxref\n";
+    pdf += `${xrefOffset}\n`;
+    pdf += "%%EOF";
+
+    return new Blob([pdf], {
+        type: "application/pdf"
+    });
+}
+
+
+function downloadProductsReport() {
+    if (!allProducts.length) {
+        alert("There are no products available to download.");
+        return;
+    }
+
+    const button = $("downloadButton");
+
+    button.disabled = true;
+    button.textContent = "Preparing PDF...";
+
+    try {
+        const blob = buildProductsPDF(allProducts);
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        const date = new Date().toISOString().slice(0, 10);
+
+        link.href = url;
+        link.download = `SmartPOS_Products_Report_${date}.pdf`;
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+    } catch (error) {
+        console.error("PRODUCT PDF ERROR:", error);
+        alert("Unable to generate the products PDF. Please try again.");
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "↓ Download Products PDF";
+    }
+}
+
+
+
+/* ======================================================
+   LOGOUT
+====================================================== */
+
+function logout() {
+    const confirmed = confirm(
+        "Are you sure you want to log out of the Owner Portal?"
+    );
+
+    if (!confirmed) return;
+
+    clearSession();
+
+    window.location.replace("index.html");
+}
+
+
+/* ======================================================
+   EVENT LISTENERS
+====================================================== */
+
+$("refreshButton").addEventListener(
+    "click",
+    loadProducts
+);
+
+$("refreshTopButton").addEventListener(
+    "click",
+    loadProducts
+);
+
+$("logoutButton").addEventListener(
+    "click",
+    logout
+);
+
+$("downloadButton").addEventListener(
+    "click",
+    downloadProductsReport
+);
+
+$("searchInput").addEventListener(
+    "input",
+    applyFilters
+);
+
+$("categoryFilter").addEventListener(
+    "change",
+    applyFilters
+);
+
+$("stockFilter").addEventListener(
+    "change",
+    applyFilters
+);
+
+
+/* ======================================================
+   STARTUP
+====================================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+    loadSession();
+
+    if (!session?.token) {
+        window.location.replace("index.html");
+        return;
+    }
+
+    loadProducts();
+});
+</script>
+
+</body>
+</html>
