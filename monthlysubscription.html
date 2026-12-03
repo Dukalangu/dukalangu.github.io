@@ -689,6 +689,53 @@ a {
     display: none;
 }
 
+/* Mobile navigation icons — matched to index.html */
+.mobile-nav a {
+    justify-content: center;
+    text-decoration: none;
+    transition: transform .2s ease, color .2s ease;
+}
+
+.mobile-nav a:nth-child(1) { --icon-color: #6257e8; --icon-bg: #eeecff; }
+.mobile-nav a:nth-child(2) { --icon-color: #078ca8; --icon-bg: #e4f8fc; }
+.mobile-nav a:nth-child(3) { --icon-color: #159765; --icon-bg: #e5f8ee; }
+.mobile-nav a:nth-child(4) { --icon-color: #d88718; --icon-bg: #fff3df; }
+.mobile-nav a:nth-child(5) { --icon-color: #a04bd2; --icon-bg: #f5eaff; }
+
+.mobile-icon {
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    color: var(--icon-color);
+    background: var(--icon-bg);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.85);
+    transition: .2s ease;
+}
+
+.mobile-icon svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+}
+
+.mobile-nav a.active {
+    color: #5146d8;
+}
+
+.mobile-nav a.active .mobile-icon {
+    color: #fff;
+    background: linear-gradient(135deg, #7668f5, #5146d8);
+    box-shadow: 0 5px 13px rgba(91,85,231,.28);
+    transform: translateY(-3px);
+}
+
 /* ======================================================
    RESPONSIVE
 ====================================================== */
@@ -806,6 +853,236 @@ a {
         transition-duration: .01ms !important;
     }
 }
+
+/* ======================================================
+   SMARTPOS COLOUR THEME — MATCHES OWNER DASHBOARD
+   Visual-only overrides; subscription logic is unchanged.
+====================================================== */
+
+:root {
+    --navy2: #172338;
+    --cyan: #06b6d4;
+    --radius: 17px;
+}
+
+body {
+    background:
+        radial-gradient(circle at 94% 4%, rgba(99,91,255,.055), transparent 23%),
+        radial-gradient(circle at 4% 55%, rgba(6,182,212,.035), transparent 25%),
+        var(--bg);
+}
+
+.sidebar {
+    background: linear-gradient(180deg, var(--navy), var(--navy2));
+}
+
+.brand-mark {
+    background: linear-gradient(135deg, var(--primary), #8e5bea);
+    box-shadow: 0 9px 22px rgba(99,91,255,.28);
+}
+
+.nav-link.active {
+    background: linear-gradient(100deg, rgba(99,91,255,.28), rgba(6,182,212,.10));
+    box-shadow: inset 3px 0 0 #8177ff;
+}
+
+.top-button {
+    transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.top-button:hover {
+    border-color: #d8d5ff;
+    background: var(--primary-light);
+    transform: translateY(-1px);
+}
+
+.top-button.logout:hover {
+    border-color: #ffdadd;
+    background: var(--red-light);
+}
+
+.page-intro {
+    min-height: 155px;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(255,255,255,.16), transparent 25%),
+        linear-gradient(115deg, #33318d, #5852e9 58%, #7555df);
+    box-shadow: 0 13px 30px rgba(75,70,190,.16);
+}
+
+.page-intro::after {
+    content: "";
+    width: 230px;
+    height: 230px;
+    position: absolute;
+    right: 10%;
+    top: -145px;
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 50%;
+    box-shadow: 0 0 0 28px rgba(255,255,255,.035),
+                0 0 0 58px rgba(255,255,255,.025);
+    pointer-events: none;
+}
+
+.page-intro > div {
+    position: relative;
+    z-index: 1;
+}
+
+.intro-tag {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255,255,255,.14);
+}
+
+.intro-button {
+    transition: background .18s ease, transform .18s ease;
+}
+
+.intro-button:hover {
+    background: rgba(255,255,255,.22);
+    transform: translateY(-1px);
+}
+
+.status-panel,
+.summary-card,
+.panel {
+    box-shadow: var(--shadow);
+    transition: box-shadow .2s ease, transform .2s ease;
+}
+
+.status-panel {
+    border-top: 3px solid transparent;
+    border-image: linear-gradient(90deg, var(--primary), var(--cyan), #8e5bea) 1;
+}
+
+.summary-card {
+    position: relative;
+    overflow: hidden;
+    border-top: 3px solid var(--primary);
+}
+
+.summary-card::after {
+    content: "";
+    width: 90px;
+    height: 90px;
+    position: absolute;
+    top: -49px;
+    right: -35px;
+    border-radius: 50%;
+    background: rgba(99,91,255,.055);
+    pointer-events: none;
+}
+
+.summary-card:nth-child(2) {
+    border-top-color: var(--cyan);
+}
+.summary-card:nth-child(2)::after {
+    background: rgba(6,182,212,.075);
+}
+.summary-card:nth-child(3) {
+    border-top-color: var(--green);
+}
+.summary-card:nth-child(3)::after {
+    background: rgba(22,163,106,.07);
+}
+
+.summary-card:hover,
+.panel:hover,
+.status-panel:hover {
+    box-shadow: 0 13px 32px rgba(20,31,56,.09);
+    transform: translateY(-2px);
+}
+
+.summary-card:nth-child(1) .summary-value {
+    color: var(--primary);
+}
+.summary-card:nth-child(2) .summary-value {
+    color: #078ba7;
+}
+.summary-card:nth-child(3) .summary-value {
+    color: var(--green);
+}
+
+.status-badge.active {
+    color: #087e50;
+    background: linear-gradient(110deg, #e6f8ef, #d9f5e8);
+}
+.status-badge.expired {
+    color: #c33345;
+    background: linear-gradient(110deg, #fff0f1, #ffe3e6);
+}
+.status-badge.pending {
+    color: #a86a09;
+    background: linear-gradient(110deg, #fff5e7, #ffedcf);
+}
+
+.expiry-message {
+    border-color: #e7e5ff;
+    background: linear-gradient(110deg, #f8f7ff, #f5fbff);
+}
+
+.expiry-icon,
+.renewal-icon {
+    color: var(--primary);
+    background: linear-gradient(135deg, #eeedff, #e5f7ff);
+}
+
+.detail-row {
+    transition: background .15s ease;
+}
+.detail-row:hover {
+    background: #fafaff;
+}
+.detail-row strong {
+    color: #303b55;
+}
+
+.copy-button {
+    transition: background .18s ease, transform .18s ease;
+}
+.copy-button:hover {
+    background: var(--primary-light);
+    transform: scale(1.05);
+}
+
+.renewal-box {
+    background:
+        radial-gradient(circle at 100% 0%, rgba(99,91,255,.06), transparent 38%),
+        white;
+}
+.renewal-icon {
+    box-shadow: 0 8px 18px rgba(99,91,255,.10);
+}
+.renewal-note {
+    border-color: #e4e1ff;
+    color: #615a9e;
+    background: linear-gradient(110deg, #f8f7ff, #f1faff);
+}
+
+.mobile-nav {
+    box-shadow: 0 -7px 25px rgba(20,31,56,.045);
+}
+.mobile-nav a.active {
+    color: var(--primary);
+}
+
+.spinner {
+    border-top-color: var(--primary);
+}
+
+@media (max-width: 560px) {
+    .page-intro::after {
+        right: -90px;
+    }
+    .summary-card:hover,
+    .panel:hover,
+    .status-panel:hover {
+        transform: none;
+    }
+}
+
 </style>
 </head>
 
@@ -1076,28 +1353,28 @@ a {
 ====================================================== -->
 
 <nav class="mobile-nav">
-    <a href="index.html">
-        <span>⌂</span>
+    <a href="index.html" aria-label="Home">
+        <span class="mobile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></svg></span>
         Home
     </a>
 
-    <a href="Myproducts.html">
-        <span>▦</span>
+    <a href="Myproducts.html" aria-label="Products">
+        <span class="mobile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>
         Products
     </a>
 
-    <a href="Myfinance.html">
-        <span>↗</span>
+    <a href="Myfinance.html" aria-label="Sales">
+        <span class="mobile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/><path d="M15 6h5v5"/></svg></span>
         Sales
     </a>
 
-    <a href="registercashier.html">
-        <span>♙</span>
+    <a href="registercashier.html" aria-label="Cashiers">
+        <span class="mobile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/><path d="M18 8h3M19.5 6.5v3"/></svg></span>
         Cashiers
     </a>
 
-    <a href="smartpos-ai.html">
-        <span>✦</span>
+    <a href="smartpos-ai.html" aria-label="AI">
+        <span class="mobile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><path d="m7 7 2 2m6 6 2 2m0-10-2 2m-6 6-2 2"/><circle cx="12" cy="12" r="4"/><path d="m12 9 .8 2.2L15 12l-2.2.8L12 15l-.8-2.2L9 12l2.2-.8z"/></svg></span>
         AI
     </a>
 </nav>

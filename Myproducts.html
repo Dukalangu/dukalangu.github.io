@@ -730,8 +730,44 @@ tr:last-child td {
         color: var(--primary);
     }
 
-    .mobile-nav span:first-child {
-        font-size: 18px;
+    .mobile-icon {
+        width: 35px;
+        height: 35px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        color: var(--icon-color);
+        background: var(--icon-bg);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.85);
+        transition: .2s ease;
+    }
+
+    .mobile-nav .mobile-icon svg {
+        width: 19px;
+        height: 19px;
+        display: block;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+    }
+
+    .mobile-nav a:nth-child(1) { --icon-color: #6257e8; --icon-bg: #eeecff; }
+    .mobile-nav a:nth-child(2) { --icon-color: #078ca8; --icon-bg: #e4f8fc; }
+    .mobile-nav a:nth-child(3) { --icon-color: #159765; --icon-bg: #e5f8ee; }
+    .mobile-nav a:nth-child(4) { --icon-color: #d88718; --icon-bg: #fff3df; }
+    .mobile-nav a:nth-child(5) { --icon-color: #a04bd2; --icon-bg: #f5eaff; }
+
+    .mobile-nav a.active {
+        color: #5146d8;
+    }
+
+    .mobile-nav a.active .mobile-icon {
+        color: #fff;
+        background: linear-gradient(135deg, #7668f5, #5146d8);
+        box-shadow: 0 5px 13px rgba(91,85,231,.28);
+        transform: translateY(-3px);
     }
 }
 
@@ -1026,31 +1062,31 @@ tr:last-child td {
 <!-- MOBILE NAV -->
 
 <nav class="mobile-nav">
-    <a href="index.html">
-        <span>⌂</span>
-        Home
-    </a>
+        <a href="index.html" aria-label="Home">
+            <span class="mobile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></svg></span>
+            Home
+        </a>
 
-    <a class="active" href="Myproducts.html">
-        <span>▦</span>
-        Products
-    </a>
+        <a class="active" href="Myproducts.html" aria-label="Products">
+            <span class="mobile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>
+            Products
+        </a>
 
-    <a href="Myfinance.html">
-        <span>↗</span>
-        Sales
-    </a>
+        <a href="Myfinance.html" aria-label="Sales">
+            <span class="mobile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/><path d="M15 6h5v5"/></svg></span>
+            Sales
+        </a>
 
-    <a href="registercashier.html">
-        <span>♙</span>
-        Cashiers
-    </a>
+        <a href="registercashier.html" aria-label="Cashiers">
+            <span class="mobile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/><path d="M18 8h3M19.5 6.5v3"/></svg></span>
+            Cashiers
+        </a>
 
-    <a href="smartpos-ai.html">
-        <span>✦</span>
-        AI
-    </a>
-</nav>
+        <a href="smartpos-ai.html" aria-label="AI">
+            <span class="mobile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><path d="m7 7 2 2m6 6 2 2m0-10-2 2m-6 6-2 2"/><circle cx="12" cy="12" r="4"/><path d="m12 9 .8 2.2L15 12l-2.2.8L12 15l-.8-2.2L9 12l2.2-.8z"/></svg></span>
+            AI
+        </a>
+    </nav>
 
 
 <!-- LOADING -->

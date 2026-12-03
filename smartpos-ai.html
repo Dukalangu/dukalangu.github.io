@@ -962,6 +962,172 @@ a {
         transition-duration: .01ms !important;
     }
 }
+
+
+/* ======================================================
+   CONVERSATION-FIRST CHAT DESIGN
+   WhatsApp-inspired message layout, retaining SmartPOS branding
+====================================================== */
+:root {
+    --chat-green: #075e54;
+    --chat-green-soft: #d9fdd3;
+    --chat-wallpaper: #efeae2;
+}
+body { background: #f5f6f5; }
+.topbar { background: #fff; }
+.content { width: min(100%, 1180px); padding-top: 18px; }
+.page-intro {
+    padding: 0 2px 13px;
+    margin: 0;
+    border-radius: 0;
+    color: var(--text);
+    background: transparent;
+    box-shadow: none;
+}
+.page-intro .intro-tag { display: none; }
+.page-intro h1 { color: #172b2a; font-size: 21px; letter-spacing: -.4px; }
+.page-intro p { margin-top: 3px; color: #71807e; font-size: 11px; }
+.page-intro .intro-button { display: none; }
+.ai-workspace { display: block; margin-top: 0; }
+.side-panel { display: none !important; }
+.chat-panel {
+    width: 100%;
+    height: min(760px, calc(100dvh - 190px));
+    min-height: 520px;
+    border: 1px solid #dfe5e2;
+    border-radius: 13px;
+    background: #f7f8f6;
+    box-shadow: 0 8px 30px rgba(24,45,40,.08);
+}
+.chat-header {
+    min-height: 70px;
+    padding: 11px 18px;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+    color: white;
+    background: var(--chat-green);
+}
+.ai-logo {
+    width: 43px; height: 43px; border-radius: 50%;
+    background: #e4f4ed; color: var(--chat-green);
+    box-shadow: none; font-size: 20px;
+}
+.ai-identity strong { color: #fff; font-size: 14px; }
+.ai-identity small { color: #d0e8e1; font-size: 10px; }
+.ai-live-dot { background: #70e4a6; }
+.chat-small-button {
+    border-color: rgba(255,255,255,.28);
+    color: #fff; background: rgba(255,255,255,.1);
+}
+.chat-small-button:hover { background: rgba(255,255,255,.2); }
+.messages {
+    position: relative;
+    gap: 12px;
+    padding: 24px clamp(14px, 4vw, 48px);
+    background-color: var(--chat-wallpaper);
+    background-image:
+      radial-gradient(circle at 18px 18px, rgba(75,95,82,.045) 1.2px, transparent 1.5px),
+      radial-gradient(circle at 54px 54px, rgba(75,95,82,.035) 1.2px, transparent 1.5px);
+    background-size: 72px 72px;
+}
+.message-row { gap: 7px; }
+.message-avatar { display: none; }
+.message-bubble {
+    position: relative;
+    max-width: min(76%, 650px);
+    padding: 9px 12px 7px;
+    border: 0;
+    border-radius: 10px 10px 10px 2px;
+    color: #263331;
+    background: #fff;
+    box-shadow: 0 1px 1px rgba(0,0,0,.08);
+    font-size: 13px;
+    line-height: 1.55;
+}
+.message-row.user .message-bubble {
+    border: 0;
+    border-radius: 10px 10px 2px 10px;
+    color: #20352d;
+    background: var(--chat-green-soft);
+    box-shadow: 0 1px 1px rgba(0,0,0,.07);
+}
+.message-time {
+    margin-top: 4px;
+    color: #7e8b86;
+    opacity: 1;
+    font-size: 9px;
+    line-height: 1;
+    text-align: right;
+}
+.message-row.user .message-time { color: #5d8273; }
+.typing-bubble { min-width: 66px; }
+.welcome-message {
+    max-width: 520px;
+    padding: 25px 22px;
+    border: 1px solid rgba(255,255,255,.72);
+    border-radius: 16px;
+    background: rgba(255,255,255,.92);
+    box-shadow: 0 5px 22px rgba(40,60,50,.07);
+}
+.welcome-message .welcome-icon {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: #e1f3eb; color: var(--chat-green);
+    box-shadow: none; font-size: 22px;
+}
+.welcome-message h2 { color: #213b34; font-size: 17px; }
+.welcome-message p { color: #6f7d78; font-size: 12px; }
+.welcome-prompts {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 7px; margin-top: 16px;
+}
+.welcome-prompt {
+    padding: 8px 11px; border: 1px solid #d6e8df;
+    border-radius: 18px; color: #176b55; background: #f5fbf7;
+    font-size: 10px; font-weight: 700;
+}
+.welcome-prompt:hover { background: #e8f6ee; border-color: #acd7c2; }
+.chat-input-area { padding: 12px 16px; background: #f6f7f5; }
+.input-wrap {
+    align-items: center; gap: 10px; padding: 6px 7px 6px 15px;
+    border: 1px solid #e1e7e3; border-radius: 28px;
+    background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.04);
+}
+.input-wrap:focus-within { border-color: #8fc7ad; box-shadow: 0 0 0 3px rgba(7,94,84,.07); }
+#messageInput { min-height: 42px; padding: 11px 2px; font-size: 13px; }
+.send-button {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--chat-green); font-size: 18px;
+}
+.send-button:hover { background: #064d45; }
+.input-footer { padding: 7px 8px 0; font-size: 9px; }
+.page-footer { padding-top: 12px; }
+@media (max-width: 900px) {
+    .content { padding: 14px 12px 90px; }
+    .chat-panel { height: calc(100dvh - 205px); min-height: 430px; }
+}
+@media (max-width: 560px) {
+    .page-intro { padding: 0 3px 10px; }
+    .page-intro h1 { font-size: 18px; }
+    .chat-panel { height: calc(100dvh - 190px); min-height: 390px; border-radius: 12px; }
+    .chat-header { min-height: 62px; padding: 9px 12px; }
+    .messages { padding: 16px 10px; gap: 10px; }
+    .message-bubble { max-width: 86%; padding: 8px 10px 7px; font-size: 12px; }
+    .welcome-message { padding: 18px 13px; }
+    .welcome-message h2 { font-size: 15px; }
+    .welcome-message p { font-size: 11px; }
+    .welcome-prompt { font-size: 9px; padding: 7px 9px; }
+    .chat-input-area { padding: 9px 9px 8px; }
+    .input-footer { font-size: 8px; }
+    .mobile-nav .mobile-icon { width: 35px; height: 35px; display:grid; place-items:center; border-radius:12px; color:var(--icon-color); background:var(--icon-bg); box-shadow:inset 0 1px 0 rgba(255,255,255,.85); }
+    .mobile-nav .mobile-icon svg { width:19px; height:19px; display:block; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; fill:none; }
+    .mobile-nav a:nth-child(1) { --icon-color:#6257e8; --icon-bg:#eeecff; }
+    .mobile-nav a:nth-child(2) { --icon-color:#078ca8; --icon-bg:#e4f8fc; }
+    .mobile-nav a:nth-child(3) { --icon-color:#159765; --icon-bg:#e5f8ee; }
+    .mobile-nav a:nth-child(4) { --icon-color:#d88718; --icon-bg:#fff3df; }
+    .mobile-nav a:nth-child(5) { --icon-color:#a04bd2; --icon-bg:#f5eaff; }
+    .mobile-nav a.active { color:#5146d8; }
+    .mobile-nav a.active .mobile-icon { color:#fff; background:linear-gradient(135deg,#7668f5,#5146d8); box-shadow:0 5px 13px rgba(91,85,231,.28); transform:translateY(-3px); }
+}
+
 </style>
 </head>
 
@@ -1054,9 +1220,9 @@ a {
 
         <section class="page-intro">
             <div>
-                <div class="intro-tag">YOUR BUSINESS ASSISTANT</div>
-                <h1>Talk to SmartPOS AI</h1>
-                <p>Ask questions about business performance, sales, products, expenses and running your shop.</p>
+                <div class="intro-tag">SMARTPOS BUSINESS ASSISTANT</div>
+                <h1>SmartPOS AI</h1>
+                <p>Your business conversation, all in one place.</p>
             </div>
 
             <a href="index.html" class="intro-button">
@@ -1109,10 +1275,14 @@ a {
                         <h2>Hello! How can I help your business?</h2>
 
                         <p>
-                            Ask me about your sales, profits, inventory,
-                            expenses, cashiers or ways to improve your
-                            business. I am here to help.
+                            Ask me about sales, profits, inventory or running your shop.
+                            I can help you understand your business and decide what to do next.
                         </p>
+                        <div class="welcome-prompts">
+                            <button class="welcome-prompt" type="button" data-prompt="Analyse my business sales and explain how my business is performing.">Analyse my sales</button>
+                            <button class="welcome-prompt" type="button" data-prompt="Help me understand my business profits and how I can improve them.">Improve my profits</button>
+                            <button class="welcome-prompt" type="button" data-prompt="Help me identify products with low stock and explain what I should restock.">Check my stock</button>
+                        </div>
                     </div>
 
                 </div>
@@ -1262,30 +1432,21 @@ a {
      MOBILE NAV
 ====================================================== -->
 
-<nav class="mobile-nav">
-    <a href="index.html">
-        <span>⌂</span>
-        Home
+<nav class="mobile-nav" aria-label="Main navigation">
+    <a href="index.html" aria-label="Home">
+        <span class="mobile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></svg></span>Home
     </a>
-
-    <a href="Myproducts.html">
-        <span>▦</span>
-        Products
+    <a href="Myproducts.html" aria-label="Products">
+        <span class="mobile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>Products
     </a>
-
-    <a href="Myfinance.html">
-        <span>↗</span>
-        Sales
+    <a href="Myfinance.html" aria-label="Sales">
+        <span class="mobile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/><path d="M15 6h5v5"/></svg></span>Sales
     </a>
-
-    <a href="registercashier.html">
-        <span>♙</span>
-        Cashiers
+    <a href="registercashier.html" aria-label="Cashiers">
+        <span class="mobile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/><path d="M18 8h3M19.5 6.5v3"/></svg></span>Cashiers
     </a>
-
-    <a class="active" href="smartpos-ai.html">
-        <span>✦</span>
-        AI
+    <a class="active" href="smartpos-ai.html" aria-label="AI">
+        <span class="mobile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><path d="m7 7 2 2m6 6 2 2m0-10-2 2m-6 6-2 2"/><circle cx="12" cy="12" r="4"/><path d="m12 9 .8 2.2L15 12l-2.2.8L12 15l-.8-2.2L9 12l2.2-.8z"/></svg></span>AI
     </a>
 </nav>
 
@@ -1583,7 +1744,7 @@ function addMessage(message, type = "bot") {
     const time = document.createElement("span");
 
     time.className = "message-time";
-    time.textContent = getCurrentTime();
+    time.textContent = type === "user" ? `${getCurrentTime()}  ✓✓` : getCurrentTime();
 
     bubble.appendChild(messageText);
     bubble.appendChild(time);
@@ -1915,11 +2076,12 @@ function clearChat() {
 
             <h2>Hello! How can I help your business?</h2>
 
-            <p>
-                Ask me about your sales, profits, inventory,
-                expenses, cashiers or ways to improve your
-                business. I am here to help.
-            </p>
+            <p>Ask me about sales, profits, inventory or running your shop. I can help you understand your business and decide what to do next.</p>
+            <div class="welcome-prompts">
+                <button class="welcome-prompt" type="button" data-prompt="Analyse my business sales and explain how my business is performing.">Analyse my sales</button>
+                <button class="welcome-prompt" type="button" data-prompt="Help me understand my business profits and how I can improve them.">Improve my profits</button>
+                <button class="welcome-prompt" type="button" data-prompt="Help me identify products with low stock and explain what I should restock.">Check my stock</button>
+            </div>
         </div>
     `;
 }
@@ -1989,10 +2151,9 @@ $("backButton").addEventListener(
     }
 );
 
-document.querySelectorAll("[data-prompt]").forEach(button => {
-    button.addEventListener("click", () => {
-        useSuggestion(button.dataset.prompt || "");
-    });
+document.addEventListener("click", event => {
+    const button = event.target.closest("[data-prompt]");
+    if (button) useSuggestion(button.dataset.prompt || "");
 });
 
 

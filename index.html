@@ -1023,18 +1023,57 @@ tr:last-child td {
         display: flex;
         flex-direction: column;
         align-items: center;
+        justify-content: center;
         gap: 4px;
-        color: var(--muted);
-        font-size: 8px;
+        color: #7b8497;
+        font-size: 9px;
         font-weight: 800;
+        text-decoration: none;
+        transition: transform .2s ease, color .2s ease;
     }
+
+    .mobile-nav a:active {
+        transform: translateY(-2px) scale(.96);
+    }
+
+    .mobile-nav .mobile-icon {
+        width: 35px;
+        height: 35px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        color: var(--icon-color);
+        background: var(--icon-bg);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.85);
+        transition: .2s ease;
+    }
+
+    .mobile-nav .mobile-icon svg {
+        width: 19px;
+        height: 19px;
+        display: block;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+    }
+
+    .mobile-nav a:nth-child(1) { --icon-color: #6257e8; --icon-bg: #eeecff; }
+    .mobile-nav a:nth-child(2) { --icon-color: #078ca8; --icon-bg: #e4f8fc; }
+    .mobile-nav a:nth-child(3) { --icon-color: #159765; --icon-bg: #e5f8ee; }
+    .mobile-nav a:nth-child(4) { --icon-color: #d88718; --icon-bg: #fff3df; }
+    .mobile-nav a:nth-child(5) { --icon-color: #a04bd2; --icon-bg: #f5eaff; }
 
     .mobile-nav a.active {
-        color: var(--primary);
+        color: #5146d8;
     }
 
-    .mobile-nav span:first-child {
-        font-size: 18px;
+    .mobile-nav a.active .mobile-icon {
+        color: #fff;
+        background: linear-gradient(135deg, #7668f5, #5146d8);
+        box-shadow: 0 5px 13px rgba(91,85,231,.28);
+        transform: translateY(-3px);
     }
 }
 
@@ -1117,6 +1156,142 @@ tr:last-child td {
         scroll-behavior: auto !important;
     }
 }
+
+/* Colourful SmartPOS dashboard theme — presentation only */
+:root {
+    --bg: #eef2ff;
+    --primary: #5b55e7;
+    --primary-light: #eeedff;
+    --cyan: #06b6d4;
+    --green: #0eaa83;
+    --orange: #e99a27;
+    --border: #e3e8f5;
+    --shadow: 0 10px 30px rgba(46, 55, 110, .085);
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 12% 8%, rgba(99, 91, 255, .10), transparent 30%),
+        radial-gradient(ellipse at 88% 28%, rgba(6, 182, 212, .09), transparent 28%),
+        linear-gradient(135deg, #f4f5ff 0%, #eef8ff 52%, #f5f1ff 100%);
+}
+
+.sidebar {
+    background: linear-gradient(180deg, #171b3b 0%, #24265a 58%, #30306f 100%);
+    box-shadow: 8px 0 30px rgba(27, 31, 78, .12);
+}
+
+.brand-mark, .login-logo {
+    background: linear-gradient(135deg, #635bff, #06b6d4);
+}
+
+.nav-link.active {
+    background: linear-gradient(100deg, rgba(99,91,255,.34), rgba(6,182,212,.14));
+    box-shadow: inset 3px 0 0 #54d6e8;
+}
+
+.topbar {
+    background: rgba(250, 251, 255, .88);
+    border-bottom-color: #e2e7f4;
+}
+
+.content {
+    position: relative;
+}
+
+.welcome {
+    background:
+        radial-gradient(circle at 82% 18%, rgba(255,255,255,.22), transparent 24%),
+        linear-gradient(115deg, #4140a8 0%, #6556e8 52%, #0da9c4 115%);
+    box-shadow: 0 16px 34px rgba(83, 79, 190, .22);
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,.9);
+    background: linear-gradient(145deg, #ffffff 0%, #fbfcff 100%);
+    box-shadow: 0 9px 25px rgba(51, 65, 120, .075);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: linear-gradient(180deg, #635bff, #06b6d4);
+    opacity: .9;
+}
+
+.stat-card:nth-child(2)::after,
+.stat-card:nth-child(6)::after { background: linear-gradient(180deg, #10b981, #54d6b2); }
+.stat-card:nth-child(3)::after,
+.stat-card:nth-child(7)::after { background: linear-gradient(180deg, #06b6d4, #60d5ed); }
+.stat-card:nth-child(4)::after,
+.stat-card:nth-child(5)::after { background: linear-gradient(180deg, #f59e0b, #f8c56b); }
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(51, 65, 120, .12);
+}
+
+.stat-icon {
+    background: #eeedff;
+    color: #5b55e7;
+}
+.stat-icon.green { color: #07845f; background: #e2f8ef; }
+.stat-icon.cyan { color: #078ba7; background: #e1f7fc; }
+.stat-icon.orange { color: #b8750d; background: #fff2d9; }
+
+.panel, .quick-card {
+    border-color: rgba(220, 226, 242, .95);
+    background: rgba(255,255,255,.96);
+    box-shadow: 0 10px 28px rgba(46, 55, 110, .07);
+}
+
+.panel-header {
+    background: linear-gradient(100deg, #ffffff, #f7f8ff);
+}
+
+.quick-card {
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.quick-card:hover {
+    transform: translateY(-4px);
+    border-color: #bfc4ff;
+    box-shadow: 0 14px 28px rgba(83, 79, 190, .12);
+}
+.quick-card:nth-child(2) .quick-icon { color: #078ba7; background: #e1f7fc; }
+.quick-card:nth-child(3) .quick-icon { color: #07845f; background: #e2f8ef; }
+.quick-card:nth-child(4) .quick-icon { color: #b8750d; background: #fff2d9; }
+.quick-card:nth-child(5) .quick-icon { color: #a04bd2; background: #f5eaff; }
+
+.subscription-link {
+    background: linear-gradient(100deg, #5b55e7, #08a9c2);
+    box-shadow: 0 7px 16px rgba(91, 85, 231, .18);
+}
+
+th {
+    color: #69758d;
+    background: #f4f6ff;
+}
+tr:hover td { background: #f8faff; }
+
+#performanceChart {
+    height: 250px;
+    filter: drop-shadow(0 5px 7px rgba(14, 170, 131, .08));
+}
+
+@media (max-width: 850px) {
+    .mobile-nav {
+        background: rgba(249, 250, 255, .96);
+        border-top-color: #dfe5f5;
+        box-shadow: 0 -8px 25px rgba(46, 55, 110, .08);
+    }
+    .mobile-nav a.active { color: #5b55e7; }
+}
+
 </style>
 </head>
 
@@ -1349,19 +1524,14 @@ tr:last-child td {
                 <article class="panel">
                     <div class="panel-header">
                         <div>
-                            <h3>Sales & Profit Performance</h3>
-                            <p>Daily performance from available recent sales records</p>
+                            <h3>Daily Profit Trend</h3>
+                            <p>Actual profit earned each day over the last 7 days</p>
                         </div>
 
                         <div class="chart-legend">
                             <span class="legend-item">
-                                <span class="legend-dot"></span>
-                                Sales
-                            </span>
-
-                            <span class="legend-item">
                                 <span class="legend-dot profit"></span>
-                                Profit
+                                Daily Profit (KSh)
                             </span>
                         </div>
                     </div>
@@ -1372,7 +1542,7 @@ tr:last-child td {
                         </div>
 
                         <p class="chart-footnote">
-                            The graph uses actual sales records returned by your Owner Portal. It does not generate sample figures.
+                            The graph plots actual recorded profit against each day. No sample figures are generated.
                         </p>
                     </div>
                 </article>
@@ -1465,28 +1635,28 @@ tr:last-child td {
     <!-- MOBILE NAV -->
 
     <nav class="mobile-nav">
-        <a class="active" href="index.html">
-            <span>⌂</span>
+        <a class="active" href="index.html" aria-label="Home">
+            <span class="mobile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></svg></span>
             Home
         </a>
 
-        <a href="Myproducts.html">
-            <span>▦</span>
+        <a href="Myproducts.html" aria-label="Products">
+            <span class="mobile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>
             Products
         </a>
 
-        <a href="Myfinance.html">
-            <span>↗</span>
+        <a href="Myfinance.html" aria-label="Sales">
+            <span class="mobile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/><path d="M15 6h5v5"/></svg></span>
             Sales
         </a>
 
-        <a href="registercashier.html">
-            <span>♙</span>
+        <a href="registercashier.html" aria-label="Cashiers">
+            <span class="mobile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/><path d="M18 8h3M19.5 6.5v3"/></svg></span>
             Cashiers
         </a>
 
-        <a href="smartpos-ai.html">
-            <span>✦</span>
+        <a href="smartpos-ai.html" aria-label="AI">
+            <span class="mobile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><path d="m7 7 2 2m6 6 2 2m0-10-2 2m-6 6-2 2"/><circle cx="12" cy="12" r="4"/><path d="m12 9 .8 2.2L15 12l-2.2.8L12 15l-.8-2.2L9 12l2.2-.8z"/></svg></span>
             AI
         </a>
     </nav>
@@ -1910,6 +2080,7 @@ function renderPerformanceChart(sales) {
         return;
     }
 
+    // Aggregate actual profit by local calendar day for the last seven days.
     const days = [];
 
     for (let offset = 6; offset >= 0; offset--) {
@@ -1920,16 +2091,14 @@ function renderPerformanceChart(sales) {
         days.push({
             key: localDateKey(date),
             label: date.toLocaleDateString("en-KE", {
-                weekday: "short"
+                weekday: "short",
+                day: "numeric"
             }),
-            sales: 0,
             profit: 0
         });
     }
 
-    const lookup = new Map(
-        days.map(day => [day.key, day])
-    );
+    const lookup = new Map(days.map(day => [day.key, day]));
 
     sales.forEach(sale => {
         if (!sale?.date) return;
@@ -1937,140 +2106,73 @@ function renderPerformanceChart(sales) {
         const date = new Date(sale.date);
         if (Number.isNaN(date.getTime())) return;
 
-        const key = localDateKey(date);
-        const day = lookup.get(key);
-
-        if (!day) return;
-
-        day.sales += numberValue(sale.amount);
-        day.profit += numberValue(sale.profit);
+        const day = lookup.get(localDateKey(date));
+        if (day) day.profit += numberValue(sale.profit);
     });
 
     const width = 760;
-    const height = 220;
-    const left = 42;
-    const right = 15;
-    const top = 18;
-    const bottom = 35;
-
+    const height = 250;
+    const left = 76;
+    const right = 22;
+    const top = 24;
+    const bottom = 43;
     const chartWidth = width - left - right;
     const chartHeight = height - top - bottom;
 
-    const maxSales = Math.max(
-        1,
-        ...days.map(day => day.sales)
-    );
+    const maxProfit = Math.max(1, ...days.map(day => day.profit));
+    const scaleMax = maxProfit * 1.15;
 
-    const maxProfit = Math.max(
-        1,
-        ...days.map(day => day.profit)
-    );
+    const x = index => left + chartWidth * index / (days.length - 1);
+    const y = value => top + chartHeight - (Math.max(0, value) / scaleMax) * chartHeight;
 
-    const x = index =>
-        left + (chartWidth * index / 6);
+    const points = days.map((day, index) => `${x(index)},${y(day.profit)}`).join(" ");
+    const areaPoints = `${left},${top + chartHeight} ${points} ${x(days.length - 1)},${top + chartHeight}`;
 
-    const ySales = value =>
-        top + chartHeight -
-        (value / maxSales) * chartHeight;
-
-    const yProfit = value =>
-        top + chartHeight -
-        (value / maxProfit) * chartHeight;
-
-    const salesPoints = days.map((day, index) =>
-        `${x(index)},${ySales(day.sales)}`
-    ).join(" ");
-
-    const profitPoints = days.map((day, index) =>
-        `${x(index)},${yProfit(day.profit)}`
-    ).join(" ");
-
-    const gridLines = [0, 1, 2, 3].map(index => {
-        const y = top + (chartHeight * index / 3);
-
+    const grid = [0, 1, 2, 3, 4].map(index => {
+        const value = scaleMax * (4 - index) / 4;
+        const lineY = top + chartHeight * index / 4;
         return `
-            <line
-                x1="${left}"
-                y1="${y}"
-                x2="${width - right}"
-                y2="${y}"
-                stroke="#edf0f6"
-                stroke-width="1"
-                stroke-dasharray="4 5"
-            />
+            <line x1="${left}" y1="${lineY}" x2="${width - right}" y2="${lineY}"
+                  stroke="#e8eaf4" stroke-width="1" stroke-dasharray="4 6"/>
+            <text x="${left - 12}" y="${lineY + 4}" text-anchor="end"
+                  fill="#8490a8" font-size="10">${integer(value)}</text>
         `;
     }).join("");
 
     const labels = days.map((day, index) => `
-        <text
-            x="${x(index)}"
-            y="${height - 9}"
-            fill="#929bad"
-            text-anchor="middle"
-            font-size="10"
-        >${escapeHTML(day.label)}</text>
+        <text x="${x(index)}" y="${height - 13}" text-anchor="middle"
+              fill="#69758d" font-size="10" font-weight="600">${escapeHTML(day.label)}</text>
     `).join("");
 
-    const salesDots = days.map((day, index) => `
-        <circle
-            cx="${x(index)}"
-            cy="${ySales(day.sales)}"
-            r="4"
-            fill="#635bff"
-            stroke="white"
-            stroke-width="2"
-        >
-            <title>${escapeHTML(day.label)}: Sales ${money(day.sales)}</title>
-        </circle>
-    `).join("");
-
-    const profitDots = days.map((day, index) => `
-        <circle
-            cx="${x(index)}"
-            cy="${yProfit(day.profit)}"
-            r="4"
-            fill="#06b6d4"
-            stroke="white"
-            stroke-width="2"
-        >
+    const dots = days.map((day, index) => `
+        <circle cx="${x(index)}" cy="${y(day.profit)}" r="5"
+                fill="#ffffff" stroke="#0eaa83" stroke-width="3">
             <title>${escapeHTML(day.label)}: Profit ${money(day.profit)}</title>
         </circle>
     `).join("");
 
     container.innerHTML = `
-        <svg
-            id="performanceChart"
-            viewBox="0 0 ${width} ${height}"
-            role="img"
-            aria-label="Seven day sales and profit trend"
-        >
-            ${gridLines}
-
-            <polyline
-                points="${salesPoints}"
-                fill="none"
-                stroke="#635bff"
-                stroke-width="3"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-            />
-
-            <polyline
-                points="${profitPoints}"
-                fill="none"
-                stroke="#06b6d4"
-                stroke-width="3"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-            />
-
-            ${salesDots}
-            ${profitDots}
+        <svg id="performanceChart" viewBox="0 0 ${width} ${height}"
+             role="img" aria-label="Daily profit in Kenyan shillings over the last seven days">
+            <defs>
+                <linearGradient id="profitAreaGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#10b981" stop-opacity=".28"/>
+                    <stop offset="100%" stop-color="#10b981" stop-opacity=".015"/>
+                </linearGradient>
+                <linearGradient id="profitLineGradient" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#06b6d4"/>
+                    <stop offset="100%" stop-color="#10b981"/>
+                </linearGradient>
+            </defs>
+            ${grid}
+            <polygon points="${areaPoints}" fill="url(#profitAreaGradient)"/>
+            <polyline points="${points}" fill="none" stroke="url(#profitLineGradient)"
+                      stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            ${dots}
             ${labels}
         </svg>
     `;
 }
-
 
 /* ======================================================
    SUBSCRIPTION
